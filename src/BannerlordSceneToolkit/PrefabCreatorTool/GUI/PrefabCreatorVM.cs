@@ -752,7 +752,7 @@ namespace PrefabCreatorTool.GUI
 
                 BackupManager.BackupNow("before-apply");
                 row.Group.Anchor.Name = PrefabNaming.AnchorName(row.BaseNameInput);
-                row.Group.Anchor.AddTag(PrefabCreatorEngine.ReselectTagPrefix + PrefabNaming.SanitizeBaseName(row.BaseNameInput));
+                row.Group.Anchor.AddTag(BannerlordSceneToolkit.SafeTags.Clamp(PrefabCreatorEngine.ReselectTagPrefix + PrefabNaming.SanitizeBaseName(row.BaseNameInput)));
 
                 var names = new List<string> { row.Group.Anchor.Name };
                 int i = 2;
@@ -761,7 +761,7 @@ namespace PrefabCreatorTool.GUI
                     var material = diffs.FirstOrDefault(d => d.MaterialDiffers)?.VariantMaterial;
                     var tag = PrefabNaming.NextVariantTag(i, material);
                     entity.Name = PrefabNaming.VariantName(row.BaseNameInput, tag);
-                    entity.AddTag(PrefabCreatorEngine.ReselectTagPrefix + PrefabNaming.SanitizeBaseName(row.BaseNameInput));
+                    entity.AddTag(BannerlordSceneToolkit.SafeTags.Clamp(PrefabCreatorEngine.ReselectTagPrefix + PrefabNaming.SanitizeBaseName(row.BaseNameInput)));
                     names.Add(entity.Name);
                     i++;
                 }

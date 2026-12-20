@@ -121,6 +121,47 @@ risk:
    (75-154 rules each). Worth spot-checking one preset apply against a real scene
    before trusting the bulk-generated rules.
 
+## merchant_stand_market: why a live link crashes MP clients (analysis 2026-12-02, NOT yet proven)
+
+User report 2026-12-02: `merchant_stand_market` is "cursed" in MP unless the prefab is broken,
+even though nothing marks it single-player only. Offline analysis of the files, no new in-game
+test yet:
+
+- The prefab is defined in `SandBox\Prefabs\merchant_sets.xml` (159 child entities, plain
+  meshes, NO scripts). MP loads prefabs only from `Native\Prefabs` and the workshop CCModule, so
+  on a client the link does not resolve. There is also an EMPTY prefab with the same name in
+  `SandBoxCore\Prefabs\Fief_Empire_Misc.xml` (line 22096), a name collision worth removing.
+- In the crash map (`FiefMaps\CC_battle_84_test`) it is the ONLY live link out of 236 that MP
+  cannot resolve.
+- An unresolved live link alone does not crash. Played event maps carry some and loaded:
+  `area_marker` x5 (SandBox, CC_85_siege), `Imp_house_4` (CC_84_siege, with a child transform
+  override), `yalda_aserai_wall_1` x2 (CC_90_siege), `Yalda_cart_2_v2`, `Ladder_deploy_1`.
+- What the crashing instance has that those lack: the scene stores a child override that adds
+  a component, `<game_entity _index_="7"><components><cloth_simulator/>`. The editor writes
+  that for cloth children (this stand holds two street tents and a cloth stick).
+- Working hypothesis: unresolved prefab link + a stored `cloth_simulator` child override. The
+  client builds an empty entity, then sets up a cloth simulator on a child that does not exist.
+  The dedicated server does no cloth, so it loads fine. This also fits the old note that
+  meshless `<cloth_simulator/>` is harmless when the prefab resolves (50 in CC_84_battle).
+- Test that would settle it (two small maps, client load): (A) a live link to a SandBox-only
+  prefab WITH cloth other than the stand, e.g. `merchant_stand_mix`; (B) the market stand
+  scene with the `<children>` override block deleted by hand. A crashes + B loads = proven.
+- If proven, the rule is by signature, not by name: any live link whose prefab is not in
+  Native/CCModule and whose saved element has a child `<components>` override. That can be
+  read straight from the scene file or the live scene, so the "cursed prefab" name list in
+  `CrashChecks.cs` could become a general check.
+
+- Scan of 408 local scenes (FiefMaps, Multiplayer, toolkit SceneObj) for the same signature
+  (live link + child `cloth_simulator` override). 21 prefabs are saved that way; 13 resolve in
+  MP (flags: `bd_flag_1..4`, `flag_rope_cloth`, ...; harmless). The 8 that do NOT resolve:
+  `merchant_stand_market` (16 scenes, incl. CC_82_battle_testing, CC_83_5_battle and bisect
+  maps D, E, H), `hart_fief_roman_statue_a_physics` (14 scenes, Aserai_Sturgia_7..12),
+  `hart_fief_imperial_statue_a` (7, incl. CC_74_battle_alt), `hart_fief_sturgian_statue_b` (7),
+  `fief_empire_city_mod_01`, `fief_empire_city_mod_01_2`, `fief_scandi_longhous` (6 each, the
+  fief_prefab_renames test scenes), `fief_port_prefab` (3, CC_WIP_11). Whether any of those
+  maps was ever loaded by an MP client with the link still live is not known; if one was and
+  it loaded, the hypothesis is wrong.
+
 ## Open questions for the user
 
 - **FiefMaps is deselected in the launcher**, which is why it does not appear in the

@@ -1964,6 +1964,47 @@ risk:
    (75-154 rules each). Worth spot-checking one preset apply against a real scene
    before trusting the bulk-generated rules.
 
+## merchant_stand_market: why a live link crashes MP clients (analysis 2026-12-02, NOT yet proven)
+
+User report 2026-12-02: `merchant_stand_market` is "cursed" in MP unless the prefab is broken,
+even though nothing marks it single-player only. Offline analysis of the files, no new in-game
+test yet:
+
+- The prefab is defined in `SandBox\Prefabs\merchant_sets.xml` (159 child entities, plain
+  meshes, NO scripts). MP loads prefabs only from `Native\Prefabs` and the workshop CCModule, so
+  on a client the link does not resolve. There is also an EMPTY prefab with the same name in
+  `SandBoxCore\Prefabs\Fief_Empire_Misc.xml` (line 22096), a name collision worth removing.
+- In the crash map (`FiefMaps\CC_battle_84_test`) it is the ONLY live link out of 236 that MP
+  cannot resolve.
+- An unresolved live link alone does not crash. Played event maps carry some and loaded:
+  `area_marker` x5 (SandBox, CC_85_siege), `Imp_house_4` (CC_84_siege, with a child transform
+  override), `yalda_aserai_wall_1` x2 (CC_90_siege), `Yalda_cart_2_v2`, `Ladder_deploy_1`.
+- What the crashing instance has that those lack: the scene stores a child override that adds
+  a component, `<game_entity _index_="7"><components><cloth_simulator/>`. The editor writes
+  that for cloth children (this stand holds two street tents and a cloth stick).
+- Working hypothesis: unresolved prefab link + a stored `cloth_simulator` child override. The
+  client builds an empty entity, then sets up a cloth simulator on a child that does not exist.
+  The dedicated server does no cloth, so it loads fine. This also fits the old note that
+  meshless `<cloth_simulator/>` is harmless when the prefab resolves (50 in CC_84_battle).
+- Test that would settle it (two small maps, client load): (A) a live link to a SandBox-only
+  prefab WITH cloth other than the stand, e.g. `merchant_stand_mix`; (B) the market stand
+  scene with the `<children>` override block deleted by hand. A crashes + B loads = proven.
+- If proven, the rule is by signature, not by name: any live link whose prefab is not in
+  Native/CCModule and whose saved element has a child `<components>` override. That can be
+  read straight from the scene file or the live scene, so the "cursed prefab" name list in
+  `CrashChecks.cs` could become a general check.
+
+- Scan of 408 local scenes (FiefMaps, Multiplayer, toolkit SceneObj) for the same signature
+  (live link + child `cloth_simulator` override). 21 prefabs are saved that way; 13 resolve in
+  MP (flags: `bd_flag_1..4`, `flag_rope_cloth`, ...; harmless). The 8 that do NOT resolve:
+  `merchant_stand_market` (16 scenes, incl. CC_82_battle_testing, CC_83_5_battle and bisect
+  maps D, E, H), `hart_fief_roman_statue_a_physics` (14 scenes, Aserai_Sturgia_7..12),
+  `hart_fief_imperial_statue_a` (7, incl. CC_74_battle_alt), `hart_fief_sturgian_statue_b` (7),
+  `fief_empire_city_mod_01`, `fief_empire_city_mod_01_2`, `fief_scandi_longhous` (6 each, the
+  fief_prefab_renames test scenes), `fief_port_prefab` (3, CC_WIP_11). Whether any of those
+  maps was ever loaded by an MP client with the link still live is not known; if one was and
+  it loaded, the hypothesis is wrong.
+
 ## Open questions for the user
 
 - **FiefMaps is deselected in the launcher**, which is why it does not appear in the
@@ -2595,6 +2636,39 @@ Alright guys, it's your favorite YouTuber here. Got a very cool new mod to show 
 Source: `docs/scene-toolkit/CHANGELOG.md`
 
 # Changelog
+
+## v0.9.1 - 2026-12-20 (GitHub release, for Bannerlord v1.5.7)
+
+- Version bumped to v0.9.1 (`_Module/SubModule.xml`). Bug-fix release: v0.9.0 plus the two entries below
+  (2026-12-07 tag length, 2026-12-03 siege machines). No other code change.
+- New `WHATS-NEW-v0.9.1.txt` in the zip. README release table has a v0.9.1 row.
+
+## 2026-12-07 - Tags made by the toolkit are kept under 64 characters
+
+- Editor crash (0xC0000409, strcpy_s) on Isolate restore (Shift+O): the game's native RemoveTag copies each tag
+  into a 64-byte buffer, so removing any tag from an entity that holds a tag of 64 or more characters crashes
+  the editor. The tag in that scene was `distributed_fief_quarry_scaffold_mod_04x_ramp_small_alt_mirrored`
+  (exactly 64 characters), made by the toolkit from a long prefab name.
+- New `Core/SafeTags.cs`: `Clamp` keeps a tag to 63 characters at most and logs a `[SafeTags]` line when it
+  shortens one.
+- Applied wherever a tag is built from a name: PrefabDistributor, PileGenerator, PrefabCreatorEngine,
+  PrefabCreatorVM, MaterialSwapEngine (uid tag and the ChangeTag setter), CrashChecks.
+- Not added: a guard for entities that ALREADY carry a 64+ character tag (from an older toolkit build or typed by
+  hand), and a scene check that lists them. Such a scene still crashes; shorten the tag in the .xscene file.
+
+## 2026-12-03 - Transform watcher ignores siege machines and spawners (deployed 20:42; no crash on ladder moves since, short test only)
+
+- Editor crash (access violation in TaleWorlds.Native.dll, no managed exception) while placing and resizing a
+  siege ladder with the toolkit loaded; the same placement without the toolkit did not crash (one try). No dump.
+- New `PrefabSwapperTool/Core/SiegeGuard.cs`: an entity counts as siege-related when it or a parent has a script
+  whose class name contains Spawner / SiegeWeapon / SiegeLadder / SiegeTower / BatteringRam / UsableMachine, or a
+  name containing siege, ladder, spawner, ballista, mangonel, trebuchet, catapult or battering ram.
+- `ManipulationWatcher.SampleSelection`: with such an entity selected the watcher drops every entity reference
+  (its lists and SelectionMemory), reads no frames, does not run the duplicate "cleanse at birth" flag clearing
+  and records nothing. Cost: typing a number after a drag, Shift+R repeat and remembered-selection hotkeys do not
+  work on those entities.
+- Cause not proven: the fix covers the two suspects (stale references to rebuilt spawner children, flag clearing on
+  the copy of a spawner). Previous DLL: `BannerlordModArchivedll-backupsBannerlordSceneToolkit.dll.20261203-before-siegeguard`.
 
 ## v0.9.0 - 2026-11-12 (GitHub release, for Bannerlord v1.5.7)
 

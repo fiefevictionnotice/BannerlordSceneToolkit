@@ -39,7 +39,7 @@ namespace PrefabCreatorTool.Core
 
             var pivot = PivotMath.ComputeBottomCenterPivot(selection);
             var anchorName = PrefabNaming.AnchorName(baseName);
-            var reselectTag = ReselectTagPrefix + PrefabNaming.SanitizeBaseName(baseName);
+            var reselectTag = BannerlordSceneToolkit.SafeTags.Clamp(ReselectTagPrefix + PrefabNaming.SanitizeBaseName(baseName));
 
             GameEntity anchor;
             try
@@ -128,7 +128,7 @@ namespace PrefabCreatorTool.Core
             }
 
             var anchorName = PrefabNaming.AnchorName(baseName);
-            var reselectTag = ReselectTagPrefix + PrefabNaming.SanitizeBaseName(baseName);
+            var reselectTag = BannerlordSceneToolkit.SafeTags.Clamp(ReselectTagPrefix + PrefabNaming.SanitizeBaseName(baseName));
 
             GameEntity anchor;
             try

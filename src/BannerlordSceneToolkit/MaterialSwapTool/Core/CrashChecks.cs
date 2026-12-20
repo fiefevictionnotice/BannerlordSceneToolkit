@@ -115,7 +115,7 @@ namespace MaterialSwapTool.Core
                 catch (Exception ex) { Log.Error($"FixDestructibleReferences: CreateEmpty failed for '{m.Entity.Name}': {ex.Message}"); continue; }
                 if (holder == null) continue;
                 holder.Name = "debris_holder";
-                holder.AddTag(m.Tag);
+                holder.AddTag(BannerlordSceneToolkit.SafeTags.Clamp(m.Tag));
                 var frame = m.Entity.GetGlobalFrame();
                 holder.SetGlobalFrame(ref frame, true);
                 m.Entity.AddChild(holder, true);                            // keep world transform

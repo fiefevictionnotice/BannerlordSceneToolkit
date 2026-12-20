@@ -10,7 +10,8 @@ namespace MaterialSwapTool.Core
     {
         public bool DryRun { get; set; }
         public bool TagChangedEntities { get; set; }
-        public string ChangeTag { get; set; } = "MST_Changed";
+        public string ChangeTag { get => _changeTag; set => _changeTag = BannerlordSceneToolkit.SafeTags.Clamp(value); }
+        private string _changeTag = "MST_Changed";
         public bool RenameChangedEntities { get; set; }
         public string RenameSuffix { get; set; } = "mst";
         public bool AssignTrackingUid { get; set; }
@@ -423,7 +424,7 @@ namespace MaterialSwapTool.Core
             }
 
             var uid = Guid.NewGuid().ToString("N").Substring(0, 10);
-            entity.AddTag(UidTagPrefix + uid);
+            entity.AddTag(BannerlordSceneToolkit.SafeTags.Clamp(UidTagPrefix + uid));
             return uid;
         }
     }

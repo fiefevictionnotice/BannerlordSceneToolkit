@@ -203,7 +203,7 @@ namespace PrefabCreatorTool.Core
             anchor.Name = anchorName;
             anchor.SetGlobalFrame(ref anchorFrame, true);
             EditorFrameSync.Sync(anchor);
-            reselectTag = ReselectTagPrefix + SafeTag(anchorName);
+            reselectTag = BannerlordSceneToolkit.SafeTags.Clamp(ReselectTagPrefix + SafeTag(anchorName));
             anchor.AddTag(reselectTag);
             error = null;
             return true;
@@ -438,7 +438,7 @@ namespace PrefabCreatorTool.Core
             // losing the reselect tag would break the tool's own "select what I just made".
             if (!string.IsNullOrWhiteSpace(placementTag))
             {
-                try { instance.AddTag(placementTag.Trim()); result.Tagged++; }
+                try { instance.AddTag(BannerlordSceneToolkit.SafeTags.Clamp(placementTag.Trim())); result.Tagged++; }
                 catch (Exception ex) { Log.Warn($"Could not tag '{entry.PrefabName}' instance {instanceIndex}: {ex.Message}"); }
             }
 

@@ -50,6 +50,7 @@ namespace PrefabSwapperTool.Core
         private static float _stillFor;
         private static bool _inMotion;
         private static bool _wasDuplicate;
+        private static bool _ignoringSiege; // a siege machine or spawner is selected (SiegeGuard)
 
         private static float _sinceSettled = float.MaxValue;
         private static bool _haveOperation;
@@ -429,6 +430,39 @@ namespace PrefabSwapperTool.Core
             if (!MaterialSwapTool.Core.EntitySelector.HasOpenScene) return list;
 
             var selection = MaterialSwapTool.Core.EntitySelector.GetLiveManualSelection();
+
+            // SIEGE MACHINES AND SPAWNERS ARE NOT WATCHED (2026-12-03, engine crash while placing
+            // a siege ladder with the toolkit loaded - see SiegeGuard). With one in the selection
+            // the watcher lets go of every entity reference it holds (its own lists and the
+            // selection memory) and reports nothing, so no frame is read, no duplicate is
+            // "cleansed" and nothing is recorded until the selection is something else.
+            if (selection.Count > 0 && selection.Count <= 64)
+            {
+                bool siege = false;
+                foreach (var e in selection)
+                    if (SiegeGuard.IsSiegeRelated(e)) { siege = true; break; }
+                if (siege)
+                {
+                    if (!_ignoringSiege)
+                    {
+                        _ignoringSiege = true;
+                        MaterialSwapTool.Log.Info("[Manipulation] siege machine / spawner selected - not watching it (typing a number after a drag is off for it).");
+                    }
+                    Before.Clear();
+                    LastStable.Clear();
+                    _inMotion = false;
+                    _wasDuplicate = false;
+                    _lastSettleWasDuplicate = false;
+                    _stillFor = 0f;
+                    MaterialSwapTool.Core.SelectionMemory.Clear();
+                    return list;
+                }
+                if (_ignoringSiege)
+                {
+                    _ignoringSiege = false;
+                    MaterialSwapTool.Log.Info("[Manipulation] watching again.");
+                }
+            }
 
             // Feeds SelectionMemory while we are here. Hotkeys cannot read the selection at the
             // moment they fire - the editor clears it on the keypress first - so they read this

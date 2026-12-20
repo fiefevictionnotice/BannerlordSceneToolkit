@@ -1344,7 +1344,7 @@ namespace PrefabSwapperTool.Core
             Log.Info($"[NativeTrace] SetGlobalFrame (anchor '{anchorName}')");
             anchor.SetGlobalFrame(ref anchorFrame, true);
             EditorFrameSync.Sync(anchor);
-            var reselectTag = ReselectTagPrefix + SafeTag(anchorName);
+            var reselectTag = BannerlordSceneToolkit.SafeTags.Clamp(ReselectTagPrefix + SafeTag(anchorName));
             anchor.AddTag(reselectTag);
             result.AnchorEntity = anchor;
 

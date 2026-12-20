@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.9.1 - 2026-12-20 (GitHub release, for Bannerlord v1.5.7)
+
+- Version bumped to v0.9.1 (`_Module/SubModule.xml`). Bug-fix release: v0.9.0 plus the two entries below
+  (2026-12-07 tag length, 2026-12-03 siege machines). No other code change.
+- New `WHATS-NEW-v0.9.1.txt` in the zip. README release table has a v0.9.1 row.
+
+## 2026-12-07 - Tags made by the toolkit are kept under 64 characters
+
+- Editor crash (0xC0000409, strcpy_s) on Isolate restore (Shift+O): the game's native RemoveTag copies each tag
+  into a 64-byte buffer, so removing any tag from an entity that holds a tag of 64 or more characters crashes
+  the editor. The tag in that scene was `distributed_fief_quarry_scaffold_mod_04x_ramp_small_alt_mirrored`
+  (exactly 64 characters), made by the toolkit from a long prefab name.
+- New `Core/SafeTags.cs`: `Clamp` keeps a tag to 63 characters at most and logs a `[SafeTags]` line when it
+  shortens one.
+- Applied wherever a tag is built from a name: PrefabDistributor, PileGenerator, PrefabCreatorEngine,
+  PrefabCreatorVM, MaterialSwapEngine (uid tag and the ChangeTag setter), CrashChecks.
+- Not added: a guard for entities that ALREADY carry a 64+ character tag (from an older toolkit build or typed by
+  hand), and a scene check that lists them. Such a scene still crashes; shorten the tag in the .xscene file.
+
+## 2026-12-03 - Transform watcher ignores siege machines and spawners (deployed 20:42; no crash on ladder moves since, short test only)
+
+- Editor crash (access violation in TaleWorlds.Native.dll, no managed exception) while placing and resizing a
+  siege ladder with the toolkit loaded; the same placement without the toolkit did not crash (one try). No dump.
+- New `PrefabSwapperTool/Core/SiegeGuard.cs`: an entity counts as siege-related when it or a parent has a script
+  whose class name contains Spawner / SiegeWeapon / SiegeLadder / SiegeTower / BatteringRam / UsableMachine, or a
+  name containing siege, ladder, spawner, ballista, mangonel, trebuchet, catapult or battering ram.
+- `ManipulationWatcher.SampleSelection`: with such an entity selected the watcher drops every entity reference
+  (its lists and SelectionMemory), reads no frames, does not run the duplicate "cleanse at birth" flag clearing
+  and records nothing. Cost: typing a number after a drag, Shift+R repeat and remembered-selection hotkeys do not
+  work on those entities.
+- Cause not proven: the fix covers the two suspects (stale references to rebuilt spawner children, flag clearing on
+  the copy of a spawner). Previous DLL: `BannerlordModArchivedll-backupsBannerlordSceneToolkit.dll.20261203-before-siegeguard`.
+
 ## v0.9.0 - 2026-11-12 (GitHub release, for Bannerlord v1.5.7)
 
 - Version bumped to v0.9.0 (`_Module/SubModule.xml`). Contains every entry below down to v0.8.1.
