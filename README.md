@@ -1,5 +1,9 @@
 # Bannerlord Scene Toolkit
 
+New here? The [quick start](#installing) covers which release to download for your game version and the three install steps.
+The [hotkeys](#hotkeys) table lists every panel key (F5 through F9) and the editing shortcuts.
+For what each button does, see the [User Guide](docs/scene-toolkit/in-editor/USER-GUIDE.md) or the [tutorial video](#tutorial-video).
+
 ## End of Support Notice - Nov 17th, 2026.
 
 I recently released updates to both the Bannerlord Scene Toolkit (update compatibility, new features) and the Blenderlord reference files.
