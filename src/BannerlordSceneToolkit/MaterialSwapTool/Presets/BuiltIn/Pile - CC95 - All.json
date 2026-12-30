@@ -1,0 +1,150 @@
+{
+  "Name": "Pile - CC95 - All",
+  "Rules": [
+    {
+      "FromMaterial": "stone_wall_14",
+      "ToMaterial": "",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "stone_wall_2a_noparallax",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "pict_floor_stone",
+      "ToMaterial": "castle_floor_a_nrm",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "stone_wall_2a",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "stone_wall_new_b_np",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "castle_floor_a_nrm",
+      "ToMaterial": "",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "wall_castle_a_detail",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "stone_desert_a_np",
+      "ToMaterial": "nord_terrain_rock",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_new_a_noalpha",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "ground_path",
+      "ToMaterial": "castle_floor_a_nrm",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "floor_2",
+      "ToMaterial": "castle_floor_a_nrm",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "stone_wall_new_b",
+      "ToMaterial": "castle_floor_a_nrm",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#a6b6b0"
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#bcd1d1"
+    },
+    {
+      "FromMaterial": "sturgia_wall_a",
+      "ToMaterial": "",
+      "ColorFactor": "#c0c0c0"
+    },
+    {
+      "FromMaterial": "sturgia_wall_c",
+      "ToMaterial": "",
+      "ColorFactor": "#c0c0c0"
+    },
+    {
+      "FromMaterial": "stone_wall_11",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "adobe_stone_wall_a_noparallax",
+      "ToMaterial": "nord_terrain_rock",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "wall_damaged_a",
+      "ToMaterial": "",
+      "ColorFactor": "#cfd2dc"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "outermesh_mountains_c_mat",
+      "ToMaterial": "outermesh_mountains_c_winter_mat",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#a6b6b0"
+    },
+    {
+      "FromMaterial": "torch_flame_base",
+      "ToMaterial": "",
+      "ColorFactor": "#ffa65c"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "all"
+  ]
+}

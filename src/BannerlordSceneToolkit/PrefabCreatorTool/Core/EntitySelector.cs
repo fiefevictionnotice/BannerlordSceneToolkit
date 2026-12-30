@@ -10,7 +10,7 @@ namespace PrefabCreatorTool.Core
     // duplicated rather than shared, per the decision to keep this mod fully independent.
     public static class EntitySelector
     {
-        public static Scene CurrentScene => MBEditor._editorScene;
+        public static Scene CurrentScene => BannerlordSceneToolkit.LiveScene.Current;
 
         public static bool HasOpenScene => CurrentScene != null && CurrentScene.Pointer != UIntPtr.Zero;
 

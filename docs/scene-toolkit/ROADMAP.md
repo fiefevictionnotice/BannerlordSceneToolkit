@@ -108,7 +108,8 @@ Decisions made 2026-08-22; the survivors stay here as candidates.
 
 Still open, in rough order of value:
 
-1. **Align selection** (Blender Object > Align): line up selected entities on an
+1. **Align selection** (Blender Object > Align) - PARTLY DONE 2026-12-29 on F4: align, snap and distribute along
+   a stored line (see CHANGELOG). Still open is the bounding-box min/center/max variant: line up selected entities on an
    axis - min/center/max of their bounding boxes. Straightforward with
    SetGlobalFrame + GetGlobalBoundingBox. Would live on F6 (Prefab Swapper), next to
    Rotate/Mirror in the transform section - same selection plumbing, same undo
@@ -165,6 +166,9 @@ from any button - so everything below is still revivable, and this section is wh
 read before trying.
 
 ### Snap to Surface / Snap Into Pile - Prefab Swapper (retired 2026-08-18)
+REPLACED 2026-12-29 by Drop / Settle / Pile on the F4 Placement panel (`Core/PlacementEngine.cs`), which
+does not use this code. The header comment of that file lists why this version fell short. Do not revive it.
+
 Drop selected entities onto whatever is below them via raycast; Snap Into Pile added
 scatter and spin. Buttons removed from `PrefabSwapperPanel.xml`; logic intact in
 `PrefabSwapperTool/Core/RaycastPlacement.cs` and the VM's ExecuteSnapToSurface /

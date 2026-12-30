@@ -23,6 +23,37 @@ namespace PrefabCreatorTool.Core
         // physics is invisible to that raycast, so stripping early would drop everything above it
         // straight through to the terrain. See PileGenerator.StripPhysics.
         public bool DeletePhysics { get; set; } = false;
+
+        // Size of this row's pieces: "" = the pile's own Scale box, "1.5" = that size,
+        // "0.8-1.2" = a random size between the two for each piece.
+        public string Scale { get; set; } = "";
+
+        // null when the text is fine. given is false for a blank box (lo and hi are then 1).
+        public static string ParseScale(string text, out float lo, out float hi, out bool given)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var num = System.Globalization.NumberStyles.Float;
+            lo = hi = 1f; given = false;
+            text = (text ?? "").Trim();
+            if (text.Length == 0) return null;
+            var parts = text.Split(new[] { '-', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 1 && float.TryParse(parts[0], num, inv, out lo)) hi = lo;
+            else if (parts.Length != 2 || !float.TryParse(parts[0], num, inv, out lo) || !float.TryParse(parts[1], num, inv, out hi))
+            { lo = hi = 1f; return $"Scale '{text}' should be one number (1.5) or two with a dash for a random size (0.8-1.2)."; }
+            if (lo < 0.05f || hi < 0.05f || lo > 20f || hi > 20f) { lo = hi = 1f; return "Scale must stay between 0.05 and 20."; }
+            if (lo > hi) { var t = lo; lo = hi; hi = t; }
+            given = true;
+            return null;
+        }
+
+        // This row's own size if it has a usable one, else the fallback range.
+        public float PickScale(Random rng, float fallbackLo, float fallbackHi)
+        {
+            float lo = Math.Min(fallbackLo, fallbackHi), hi = Math.Max(fallbackLo, fallbackHi);
+            if (ParseScale(Scale, out var rLo, out var rHi, out var given) == null && given) { lo = rLo; hi = rHi; }
+            float v = lo + (float)rng.NextDouble() * (hi - lo);
+            return v > 0.01f && v < 100f ? v : 1f;
+        }
     }
 
     public class PileRecipe
@@ -35,6 +66,12 @@ namespace PrefabCreatorTool.Core
         // later stays findable without retyping it every time.
         public string PlacementTag { get; set; } = "";
         public List<PileEntry> Entries { get; set; } = new List<PileEntry>();
+
+        // Size of each piece, picked at random between the two (1 and 1 = prefab size).
+        public float ScaleMin { get; set; } = 1f;
+        public float ScaleMax { get; set; } = 1f;
+        // Material swaps and colour for the whole pile. See PileLook.
+        public PileLook Look { get; set; } = new PileLook();
     }
 
     public static class PileRecipeStore

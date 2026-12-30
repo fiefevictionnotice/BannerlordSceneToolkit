@@ -17,7 +17,7 @@ namespace PrefabSwapperTool.Core
     // MBEditor._editorScene reference - the live scene the plain Qt editor currently has open.
     public static class EntitySelector
     {
-        public static Scene CurrentScene => MBEditor._editorScene;
+        public static Scene CurrentScene => BannerlordSceneToolkit.LiveScene.Current;
 
         public static bool HasOpenScene => CurrentScene != null && CurrentScene.Pointer != UIntPtr.Zero;
 

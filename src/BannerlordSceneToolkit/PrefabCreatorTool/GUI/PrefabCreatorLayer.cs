@@ -95,12 +95,12 @@ namespace PrefabCreatorTool.GUI
             _dataSource = null;
             _rootWidget = null;
 
-            // Both flyouts are opened FROM this panel and make no sense floating around on their
+            // These flyouts are opened FROM this panel and make no sense floating around on their
             // own once it's gone - closing the parent closes its children, same as any other
-            // window manager.
+            // window manager. The Pile Generator is NOT one of them any more: it has its own
+            // F3 key and stays open when F5 closes.
             TextureSetBrowserLayer.Close();
             PairingBrowserLayer.Close();
-            PileGeneratorLayer.Close();
             FamilyBrowserLayer.Close();
         }
 
@@ -141,6 +141,7 @@ namespace PrefabCreatorTool.GUI
             }
 
             bool exit = _layer.Input.IsHotKeyReleased("Exit") || _layer.Input.IsKeyReleased(InputKey.Escape);
+            if (exit && BannerlordSceneToolkit.EscGuard.Active) exit = false;   // Esc was used by a tool (Pick 2 Points)
             if (exit) Close();
         }
     }

@@ -61,6 +61,12 @@
                     <TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Cycles how Choose loads a preset. Overwrite replaces the rules list. Add appends the preset rules and asks about conflicting ones. Merge only fills the empty To fields of rules you already have." />
                   </Children>
                 </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="230" Brush="Popup.Cancel.Button" Command.Click="ExecuteTogglePileLooks" MarginRight="8">
+                  <Children>
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PileLooksLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Looks saved from the Pile Generator (F3) are stored with these presets. Hidden: they are left out of this list. Shown: they are listed too and can be loaded as rules like any preset; their whole-pile color is not carried over. The other way round needs no switch: the F3 panel always offers every preset from here." />
+                  </Children>
+                </ButtonWidget>
                 <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="130" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleInvert" MarginRight="8">
                   <Children>
                     <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@InvertLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" />

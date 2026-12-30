@@ -1,0 +1,60 @@
+{
+  "Name": "Pile - Wood Tint 1 (#cecece)",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "woodsection_a",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "tint used on 14906 meshes"
+  ]
+}

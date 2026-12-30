@@ -1,0 +1,110 @@
+{
+  "Name": "Pile - Nord (CC88, Nord Frontline) - Wood",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#6a6562"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#6a6562"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "plank_d",
+      "ColorFactor": "#a48c8a"
+    },
+    {
+      "FromMaterial": "woodsection_a",
+      "ToMaterial": "plank_b",
+      "ColorFactor": "#ababab"
+    },
+    {
+      "FromMaterial": "woodsection_a_alpha",
+      "ToMaterial": "",
+      "ColorFactor": "#ababab"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#d3d3d3"
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#3d3d3d"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#d7d7d7"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#a8998f"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "burned_wood_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roof_normal_np",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "timber_frame",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    },
+    {
+      "FromMaterial": "trunk_d",
+      "ToMaterial": "bark_d",
+      "ColorFactor": "#383838"
+    },
+    {
+      "FromMaterial": "woodends_a",
+      "ToMaterial": "",
+      "ColorFactor": "#818181"
+    },
+    {
+      "FromMaterial": "trunks_d",
+      "ToMaterial": "",
+      "ColorFactor": "#818181"
+    },
+    {
+      "FromMaterial": "plank_floor_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    },
+    {
+      "FromMaterial": "plank_floor_a_bleached",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "wood"
+  ]
+}

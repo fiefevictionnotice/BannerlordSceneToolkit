@@ -426,6 +426,7 @@ namespace MaterialSwapTool.Backup
         public static void OnEditorScreenTearingDown()
         {
             Log.Info("[SceneGuard] editor screen tearing down - dropping cached state and closing panels.");
+            BannerlordSceneToolkit.LiveScene.Invalidate();
             // DO NOT null _lastSeenSceneName here. This same HandleDeactivate hook fires when the
             // editor screen deactivates to ENTER TEST MODE, not only on a real scene close - the two
             // are indistinguishable at this hook. Nulling the remembered scene name made LEAVING test

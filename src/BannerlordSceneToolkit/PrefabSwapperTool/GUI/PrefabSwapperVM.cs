@@ -1096,11 +1096,14 @@ namespace PrefabSwapperTool.GUI
                 // leaves an empty one behind that looks like a real object (see EditUndo).
                 if (result.Success)
                     BannerlordSceneToolkit.EditUndo.CaptureCreated($"Mirror group ({result.Placed.Count})",
-                        result.Placed.Concat(new[] { result.AnchorEntity }));
+                        result.Placed.Concat(new[] { result.AnchorEntity, result.ExtraAnchorEntity }));
 
                 if (!result.Success) { MirrorStatus = "Failed: " + result.Error; return; }
                 var msg = $"Created '{result.AnchorEntity.Name}', mirrored {result.Placed.Count - result.AutoPlacedSecondaryCount} of {selection.Count} entit(y/ies).";
                 if (result.AutoPlacedSecondaryCount > 0) msg += $" Plus {result.AutoPlacedSecondaryCount} auto-placed paired secondary(ies).";
+                if (result.ExtraAnchorEntity != null)
+                    msg += $" The flipped copies are under a second anchor, '{result.ExtraAnchorEntity.Name}': skewed pieces " +
+                           "of both kinds cannot share one anchor and still save correctly.";
                 if (result.Failed.Count > 0) msg += " " + PrefabDistributor.FailureSummary(result.Failed);
                 if (alreadyMirrored > 0)
                     msg += $" WARNING: the source already contained {alreadyMirrored} mirror-flipped piece(s) nested in it " +
@@ -1199,6 +1202,58 @@ namespace PrefabSwapperTool.GUI
             var (ok, message) = BannerlordSceneToolkit.EditUndo.UndoLast();
             MirrorStatus = message;
             if (!ok) Log.Info("[EditUndo] " + message);
+        }
+
+        // "Reparent, Save Scale" - see PrefabDistributor.RemoveParentScale.
+        public void ExecuteReparentSaveScale()
+        {
+            try
+            {
+                if (!EntitySelector.HasOpenScene) { MirrorStatus = "No scene is currently open."; return; }
+                var selection = EntitySelector.GetTargets(SelectionMode.Manual);
+                if (selection.Count == 0) { MirrorStatus = "Nothing selected - select the scaled parent(s) first."; return; }
+
+                BackupManager.BackupNow("before-apply");
+                ManipulationWatcher.SuppressSelfEdit();
+
+                // Parent first, then its children: undo puts the frames back in this order.
+                var toRemember = new List<GameEntity>();
+                foreach (var parent in selection)
+                {
+                    toRemember.Add(parent);
+                    try { foreach (var child in parent.GetChildren()) toRemember.Add(child); } catch { }
+                }
+                BannerlordSceneToolkit.EditUndo.CaptureFrames("Reparent, Save Scale", toRemember);
+
+                var result = PrefabDistributor.RemoveParentScale(EntitySelector.CurrentScene, selection);
+                if (!result.Success)
+                {
+                    BannerlordSceneToolkit.EditUndo.DiscardLast();
+                    MirrorStatus = "Failed: " + result.Error;
+                    return;
+                }
+
+                // A run that only made new empties moved no frames - an undo step for it would
+                // do nothing and read as if it had worked.
+                if (result.CreatedCount == result.Placed.Count) BannerlordSceneToolkit.EditUndo.DiscardLast();
+
+                var msg = $"Removed the scale from {result.Placed.Count - result.CreatedCount} parent(s); their children kept their place, rotation and size.";
+                if (result.CreatedCount > 0)
+                    msg = (result.CreatedCount == result.Placed.Count ? "" : msg + " ") +
+                          $"{result.CreatedCount} parent(s) with their own mesh or script got a new unscaled empty " +
+                          $"('{result.Placed[result.Placed.Count - 1].Name}'): the old parent and its children are now under it, " +
+                          "nothing moved. That part has no undo - a backup was taken first.";
+                if (result.Failed.Count > 0) msg += " Skipped: " + PrefabDistributor.FailureSummary(result.Failed);
+                if (result.UnsaveableCount > 0)
+                    msg += $" WARNING: {result.UnsaveableCount} flipped piece(s) are now also skewed, which a scene file cannot " +
+                           "store - they will change on reload. Use Undo Last Rotation to put this back.";
+                MirrorStatus = msg;
+            }
+            catch (Exception ex)
+            {
+                MirrorStatus = "Reparent, Save Scale failed: " + ex.Message;
+                Log.Error("ExecuteReparentSaveScale failed: " + ex);
+            }
         }
 
         private void RotateSelectedGroup(float angleDegrees)

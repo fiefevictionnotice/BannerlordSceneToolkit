@@ -1,0 +1,25 @@
+{
+  "Name": "Pile - CC74 - Wood",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#acacac"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#acacac"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": ""
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "wood"
+  ]
+}

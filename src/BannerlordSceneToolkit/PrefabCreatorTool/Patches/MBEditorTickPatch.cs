@@ -34,10 +34,18 @@ namespace PrefabCreatorTool.Patches
             if (Input.IsKeyPressed(ToggleKey))
                 PrefabCreatorLayer.Toggle();
 
+            // F3: the Pile Generator on its own key (it used to open only from a button on F5,
+            // which is still there). Plain F3 only, so Ctrl/Shift/Alt+F3 stay free.
+            if (Input.IsKeyPressed(InputKey.F3) && !Input.IsKeyDown(InputKey.LeftControl) && !Input.IsKeyDown(InputKey.RightControl)
+                && !Input.IsKeyDown(InputKey.LeftShift) && !Input.IsKeyDown(InputKey.RightShift) && !Input.IsKeyDown(InputKey.LeftAlt) && !Input.IsKeyDown(InputKey.RightAlt))
+                PileGeneratorLayer.Toggle();
+
             PrefabCreatorLayer.Tick(dt);
             TextureSetBrowserLayer.Tick(dt);
             PairingBrowserLayer.Tick(dt);
             PileGeneratorLayer.Tick(dt);
+            try { PrefabSwapperTool.Core.ScatterBrush.Tick(dt, PileGeneratorLayer.IsFocusedOnInput || PrefabCreatorLayer.IsFocusedOnInput || PileGeneratorLayer.IsMouseOverPanel); }
+            catch (System.Exception ex) { Log.Warn("[Brush] tick failed: " + ex.Message); }
             FamilyBrowserLayer.Tick(dt);
             BackupManager.Tick(dt);
             BannerlordSceneToolkit.ToolkitHints.Tick();

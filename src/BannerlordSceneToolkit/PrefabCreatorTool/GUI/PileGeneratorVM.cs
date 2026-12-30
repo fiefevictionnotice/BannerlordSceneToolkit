@@ -6,6 +6,8 @@ using PrefabCreatorTool.Core;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 
+using Brush = PrefabSwapperTool.Core.ScatterBrush;
+
 namespace PrefabCreatorTool.GUI
 {
     // Pile Generator - whitelist a set of prefabs (with count, optional texture set, optional
@@ -31,14 +33,444 @@ namespace PrefabCreatorTool.GUI
         private MBBindingList<PileRecipeRowVM> _recipeRows;
         private string _recipeStatus = "";
 
+        // scatter brush (PrefabSwapperTool.Core.ScatterBrush paints these rows)
+        private string _brushCountInput = "3";
+        private string _brushScaleInput = "0.9-1.1";
+        private string _brushArmLabel = "Brush: Off";
+        private string _brushKeyLabel = "Paint Key: Left Ctrl";
+        private string _brushLandLabel = "Land: Settle";
+        private string _brushCollisionLabel = "Collision: Per Row";
+        private string _brushSurfaceLabel = "Lands On: Everything";
+        private string _lastBrushMessage = "";
+        private int _lastRadiusKeyEdits = Brush.RadiusKeyEdits;
+        private string _liveBrushText = "";
+        private int _lastRecipeCount = -1;
+
         public PileGeneratorVM(Action closeAction, Action beginDragAction)
         {
             _closeAction = closeAction;
             _beginDragAction = beginDragAction;
             _entries = new MBBindingList<PileEntryRowVM>();
             _recipeRows = new MBBindingList<PileRecipeRowVM>();
+            _lookRows = new MBBindingList<PileLookRowVM>();
+            _lookPresets = new MBBindingList<PileLookPresetRowVM>();
             RefreshRecipes();
+
+            // A brush left on by an earlier panel instance is switched off: its rows are gone.
+            Brush.Armed = false;
+            _brushCountInput = Brush.PerStamp.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _brushScaleInput = ScaleText(Brush.ScaleMin, Brush.ScaleMax);
+            _lastBrushMessage = Brush.LastMessage;
+            RefreshBrushLabels();
+            LoadSections();
+            RefreshSectionHeaders();
+            RefreshLookLabel();
         }
+
+        // ---------------------------------------------------------------- folding sections
+        //
+        // The panel was 1508 tall with everything laid out at once. The less used parts now
+        // fold behind header buttons and the panel is as tall as what is showing. Which
+        // sections are open is kept between sessions in a small file.
+
+        private static bool _showBrush, _showExtras, _showRecipes;
+        private static bool _sectionsLoaded;
+        private string _brushHeader = "", _extrasHeader = "", _recipesHeader = "";
+
+        private static string SectionsFile => System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Mount and Blade II Bannerlord", "PrefabCreatorTool", "pile_panel_sections.txt");
+
+        private static void LoadSections()
+        {
+            if (_sectionsLoaded) return;
+            _sectionsLoaded = true;
+            try
+            {
+                if (!System.IO.File.Exists(SectionsFile)) return;
+                var t = System.IO.File.ReadAllText(SectionsFile);
+                _showBrush = t.Contains("brush"); _showExtras = t.Contains("extras"); _showRecipes = t.Contains("recipes");
+            }
+            catch { }
+        }
+
+        private static void SaveSections()
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(SectionsFile));
+                System.IO.File.WriteAllText(SectionsFile, (_showBrush ? "brush " : "") + (_showExtras ? "extras " : "") + (_showRecipes ? "recipes" : ""));
+            }
+            catch { }
+        }
+
+        private void RefreshSectionHeaders()
+        {
+            BrushHeader = (ShowBrush ? "[-]  Brush" : "[+]  Brush") + (Brush.Armed ? "  (ON)" : "");
+            ExtrasHeader = _showExtras ? "[-]  Tag, Random Rotation, Saved Physics" : "[+]  Tag, Random Rotation, Saved Physics";
+            RecipesHeader = (_showRecipes ? "[-]  Saved Recipes" : "[+]  Saved Recipes") + $"  ({_recipeRows?.Count ?? 0})";
+            OnPropertyChangedWithValue(ShowBrush, nameof(ShowBrush));
+            OnPropertyChangedWithValue(_showExtras, nameof(ShowExtras));
+            OnPropertyChangedWithValue(_showRecipes, nameof(ShowRecipes));
+        }
+
+        public void ExecuteToggleBrushSection() { _showBrush = !ShowBrush; if (!_showBrush) Brush.Armed = false; SaveSections(); RefreshSectionHeaders(); }
+        public void ExecuteToggleExtrasSection() { _showExtras = !_showExtras; SaveSections(); RefreshSectionHeaders(); }
+        public void ExecuteToggleRecipesSection() { _showRecipes = !_showRecipes; SaveSections(); RefreshSectionHeaders(); }
+
+        // The brush settings are always in view while the brush is on.
+        [DataSourceProperty] public bool ShowBrush => _showBrush || Brush.Armed;
+        [DataSourceProperty] public bool ShowExtras => _showExtras;
+        [DataSourceProperty] public bool ShowRecipes => _showRecipes;
+        [DataSourceProperty] public string BrushHeader { get => _brushHeader; set { if (value != _brushHeader) { _brushHeader = value; OnPropertyChangedWithValue(value, nameof(BrushHeader)); } } }
+        [DataSourceProperty] public string ExtrasHeader { get => _extrasHeader; set { if (value != _extrasHeader) { _extrasHeader = value; OnPropertyChangedWithValue(value, nameof(ExtrasHeader)); } } }
+        [DataSourceProperty] public string RecipesHeader { get => _recipesHeader; set { if (value != _recipesHeader) { _recipesHeader = value; OnPropertyChangedWithValue(value, nameof(RecipesHeader)); } } }
+
+        // Rows in the entry list, for the layer to size the list box.
+        public int EntryCount => _entries?.Count ?? 0;
+
+        // ---------------------------------------------------------------- scatter brush
+        //
+        // The brush paints THIS panel's rows: each row's prefab, its count as how often it comes
+        // up, its texture set, its Physics setting and its Snap setting. Scatter Radius is the
+        // brush radius. Everything is read again at the start of every stroke, so editing a row
+        // or a number takes effect on the next stroke.
+
+        private void RefreshBrushLabels()
+        {
+            BrushArmLabel = Brush.Armed ? "Brush: ON" : "Brush: Off";
+            switch (Brush.Key)
+            {
+                case Brush.PaintKey.LeftAlt: BrushKeyLabel = "Paint Key: Left Alt"; break;
+                case Brush.PaintKey.B: BrushKeyLabel = "Paint Key: B"; break;
+                case Brush.PaintKey.MiddleMouse: BrushKeyLabel = "Paint Key: Middle Mouse"; break;
+                default: BrushKeyLabel = "Paint Key: Left Ctrl"; break;
+            }
+            BrushLandLabel = Brush.Settle ? "Land: Settle" : "Land: Upright";
+            BrushCollisionLabel = Brush.RemoveCollision ? "Collision: Remove All" : "Collision: Per Row";
+            BrushSurfaceLabel = Brush.TerrainOnly ? "Lands On: Terrain Only" : "Lands On: Everything";
+        }
+
+        // Copies rows and numbers into the brush. Returns what is wrong, or null.
+        private string ReadBrush()
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var num = System.Globalization.NumberStyles.Float;
+            var entries = ToEntries().Where(e => e.Count >= 1).ToList();
+            if (entries.Count == 0) return "No valid rows - add at least one row with a prefab name typed in.";
+            if (!float.TryParse((ScatterRadiusInput ?? "").Trim(), num, inv, out var radius) || radius < 0f || radius > 100f)
+                return $"Scatter Radius '{ScatterRadiusInput}' is not a number of metres between 0 and 100.";
+            if (!int.TryParse((BrushCountInput ?? "").Trim(), System.Globalization.NumberStyles.Integer, inv, out var count) || count < 1 || count > 50)
+                return $"Per Stamp '{BrushCountInput}' is not a whole number between 1 and 50.";
+
+            var scaleProblem = ReadScale(out float lo, out float hi);
+            if (scaleProblem != null) return scaleProblem;
+
+            Brush.Palette = entries;
+            Brush.PaletteSource = "the Pile Generator rows";
+            Brush.Radius = radius;
+            Brush.PerStamp = count;
+            Brush.ScaleMin = Math.Min(lo, hi);
+            Brush.ScaleMax = Math.Max(lo, hi);
+            PileGenerator.Look = BuildLook();
+            return null;
+        }
+
+        // The Scale box: one number, or two with a dash for a random size per piece. Blank = 1.
+        private string ReadScale(out float lo, out float hi)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var num = System.Globalization.NumberStyles.Float;
+            lo = hi = 1f;
+            var text = (BrushScaleInput ?? "").Trim();
+            if (text.Length == 0) return null;
+            var parts = text.Split(new[] { '-', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 1 && float.TryParse(parts[0], num, inv, out lo)) hi = lo;
+            else if (parts.Length != 2 || !float.TryParse(parts[0], num, inv, out lo) || !float.TryParse(parts[1], num, inv, out hi))
+                return $"Scale '{BrushScaleInput}' should be one number (1.5) or two with a dash for a random size (0.8-1.2).";
+            if (lo < 0.05f || hi < 0.05f || lo > 20f || hi > 20f) return "Scale must stay between 0.05 and 20.";
+            // The rows' own Size boxes are checked here too, so Generate, the brush and Save
+            // all refuse a bad one instead of quietly falling back to the pile's Scale.
+            foreach (var row in Entries)
+            {
+                if (string.IsNullOrWhiteSpace(row.PrefabName)) continue;
+                var problem = PileEntry.ParseScale(row.ScaleText, out _, out _, out _);
+                if (problem != null) return $"Row '{row.PrefabName.Trim()}' size: {problem}";
+            }
+            return null;
+        }
+
+        private static string ScaleText(float lo, float hi)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return Math.Abs(lo - hi) < 0.0001f ? lo.ToString("0.##", inv) : lo.ToString("0.##", inv) + "-" + hi.ToString("0.##", inv);
+        }
+
+        // ---------------------------------------------------------------- pile look (fly-out)
+        //
+        // Material swaps and one colour for the WHOLE pile - see Core/PileLook.cs for why this
+        // replaced the per-row texture sets as the way to restyle a pile.
+
+        private MBBindingList<PileLookRowVM> _lookRows;
+        private string _lookStatus = "", _lookButtonLabel = "";
+        private static bool _showLook;
+
+        [DataSourceProperty] public MBBindingList<PileLookRowVM> LookRows { get => _lookRows; set { if (value != _lookRows) { _lookRows = value; OnPropertyChangedWithValue(value, nameof(LookRows)); } } }
+        [DataSourceProperty] public bool ShowLook => _showLook;
+        [DataSourceProperty] public string LookStatus { get => _lookStatus; set { if (value != _lookStatus) { _lookStatus = value; OnPropertyChangedWithValue(value, nameof(LookStatus)); } } }
+        [DataSourceProperty] public string LookButtonLabel { get => _lookButtonLabel; set { if (value != _lookButtonLabel) { _lookButtonLabel = value; OnPropertyChangedWithValue(value, nameof(LookButtonLabel)); } } }
+
+        private PileLook BuildLook()
+        {
+            var look = new PileLook();
+            foreach (var r in _lookRows)
+                if (!string.IsNullOrWhiteSpace(r.From) || !string.IsNullOrWhiteSpace(r.To) || !string.IsNullOrWhiteSpace(r.Color))
+                    look.Materials.Add(new PileMaterialSwap { From = (r.From ?? "").Trim(), To = (r.To ?? "").Trim(), Color = (r.Color ?? "").Trim() });
+            return look;
+        }
+
+        private void SetLook(PileLook look)
+        {
+            _lookRows.Clear();
+            foreach (var m in look?.Materials ?? new List<PileMaterialSwap>()) _lookRows.Add(new PileLookRowVM(m.From, m.To, m.Color, OnRemoveLookRow));
+            RefreshLookLabel();
+        }
+
+        private void RefreshLookLabel() => LookButtonLabel = "Pile Look: " + BuildLook().Describe() + (_showLook ? "   <<" : "   >>");
+
+        // Called every tick by the layer: rows are typed into, so the button text follows.
+        public void RefreshLookLive()
+        {
+            if (!_showLook) return;
+            RefreshLookLabel();
+            // The list follows what is typed in the box. The name of the preset just loaded
+            // or saved is not a search: the list stays as it was.
+            var typed = (LookPresetInput ?? "").Trim();
+            var term = string.Equals(typed, _lookPresetLoadedName, StringComparison.OrdinalIgnoreCase) ? _lookListTerm ?? "" : typed;
+            if (_lookListTerm == null || !string.Equals(term, _lookListTerm, StringComparison.OrdinalIgnoreCase)) RefreshLookPresetList(term);
+        }
+
+        // ---- preset list in the fly-out
+        private MBBindingList<PileLookPresetRowVM> _lookPresets;
+        private string _lookListTerm = null, _lookListTitle = "";
+        [DataSourceProperty] public MBBindingList<PileLookPresetRowVM> LookPresets { get => _lookPresets; set { if (value != _lookPresets) { _lookPresets = value; OnPropertyChangedWithValue(value, nameof(LookPresets)); } } }
+        [DataSourceProperty] public string LookListTitle { get => _lookListTitle; set { if (value != _lookListTitle) { _lookListTitle = value; OnPropertyChangedWithValue(value, nameof(LookListTitle)); } } }
+
+        private void RefreshLookPresetList(string term)
+        {
+            _lookListTerm = term ?? "";
+            try
+            {
+                var all = MaterialSwapTool.Core.MaterialSwapPreset.ListPresetSummaries()
+                    .Where(p => p.Rules != null && p.Rules.Count > 0 || p.Tags.Contains(PileLook.PresetTag))
+                    .GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
+                var shown = all
+                    .Where(p => _lookListTerm.Length == 0 || p.Name.IndexOf(_lookListTerm, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .OrderByDescending(p => p.Tags.Contains(PileLook.PresetTag)).ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+                    .Take(300).ToList();
+                _lookPresets.Clear();
+                foreach (var p in shown)
+                    _lookPresets.Add(new PileLookPresetRowVM(p.Name, p.Tags.Contains(PileLook.PresetTag) ? "pile look" : "F8", OnLoadLookPresetRow));
+                int looks = all.Count(p => p.Tags.Contains(PileLook.PresetTag));
+                LookListTitle = _lookListTerm.Length == 0
+                    ? $"Presets: {looks} pile look(s), {all.Count - looks} from F8. Click one to load it."
+                    : $"Presets with '{_lookListTerm}' in the name: {shown.Count} of {all.Count}. Click one to load it.";
+            }
+            catch (Exception ex) { LookListTitle = "Could not list the presets: " + ex.Message; Log.Error("RefreshLookPresetList failed: " + ex); }
+        }
+
+        private void OnLoadLookPresetRow(PileLookPresetRowVM row)
+        {
+            try
+            {
+                var preset = MaterialSwapTool.Core.MaterialSwapPreset.Load(row.Name);
+                SetLook(PileLook.FromPreset(preset));
+                _lookPresetLoadedName = row.Name;
+                LookPresetInput = row.Name;
+                LookStatus = $"Loaded '{row.Name}' ({(row.Kind == "F8" ? "F8 preset" : "pile look")}, {_lookRows.Count} line(s)). Nothing in the scene changed yet: Generate, paint, or press Apply.";
+            }
+            catch (Exception ex) { LookStatus = "Load failed: " + ex.Message; Log.Error("OnLoadLookPresetRow failed: " + ex); }
+        }
+
+        private void OnRemoveLookRow(PileLookRowVM row) { _lookRows.Remove(row); RefreshLookLabel(); }
+
+        public void ExecuteToggleLook() { _showLook = !_showLook; OnPropertyChangedWithValue(_showLook, nameof(ShowLook)); RefreshLookLabel(); }
+        public void ExecuteAddLookRow() { _lookRows.Add(new PileLookRowVM("", "", "", OnRemoveLookRow)); RefreshLookLabel(); }
+        public void ExecuteClearLook() { SetLook(new PileLook()); LookStatus = "Look cleared: new piles keep their own materials and colors. Nothing already in the scene changed."; }
+
+        // ---- F8 preset bridge. The box is both the search text for Load and the name for Save.
+        private string _lookPresetInput = "";
+        private int _lookPresetIndex = -1;
+        private string _lookPresetTerm = null;
+        [DataSourceProperty] public string LookPresetInput { get => _lookPresetInput; set { if (value != _lookPresetInput) { _lookPresetInput = value; OnPropertyChangedWithValue(value, nameof(LookPresetInput)); } } }
+
+        // Loads the next preset whose name contains the typed text (all of them when the box
+        // is empty), so repeated presses walk through the matches. F8 presets and saved pile
+        // looks are both offered; pile looks come first.
+        public void ExecuteLoadLookPreset()
+        {
+            try
+            {
+                var term = (LookPresetInput ?? "").Trim();
+                // After a load the box holds the loaded name; keep walking the earlier search.
+                if (_lookPresetTerm != null && _lookPresetIndex >= 0 && string.Equals(term, _lookPresetLoadedName, StringComparison.OrdinalIgnoreCase)) term = _lookPresetTerm;
+                else { _lookPresetTerm = term; _lookPresetIndex = -1; }
+
+                var all = MaterialSwapTool.Core.MaterialSwapPreset.ListPresetSummaries()
+                    .Where(p => p.Rules != null && p.Rules.Count > 0 || p.Tags.Contains(PileLook.PresetTag))
+                    .Where(p => term.Length == 0 || p.Name.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase).Select(g => g.First())
+                    .OrderByDescending(p => p.Tags.Contains(PileLook.PresetTag)).ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                if (all.Count == 0) { LookStatus = term.Length == 0 ? "No Material Swap (F8) presets or pile looks saved yet." : $"No preset name contains '{term}'. Empty the box to walk through all of them."; return; }
+
+                _lookPresetIndex = (_lookPresetIndex + 1) % all.Count;
+                var pick = all[_lookPresetIndex];
+                var preset = MaterialSwapTool.Core.MaterialSwapPreset.Load(pick.Name);
+                SetLook(PileLook.FromPreset(preset));
+                _lookPresetLoadedName = pick.Name;
+                LookPresetInput = pick.Name;
+                bool own = pick.Tags.Contains(PileLook.PresetTag);
+                LookStatus = $"Loaded {_lookPresetIndex + 1} of {all.Count}: '{pick.Name}' ({(own ? "pile look" : "F8 preset")}, {_lookRows.Count} line(s)). Press Load again for the next match.";
+            }
+            catch (Exception ex) { LookStatus = "Load failed: " + ex.Message; Log.Error("LoadLookPreset failed: " + ex); }
+        }
+        private string _lookPresetLoadedName = "";
+
+        public void ExecuteSaveLookPreset()
+        {
+            try
+            {
+                var name = (LookPresetInput ?? "").Trim();
+                if (name.Length == 0) { LookStatus = "Type a name for this look in the box first."; return; }
+                var look = BuildLook();
+                if (look.IsEmpty) { LookStatus = "Nothing to save: a line needs a From material and a To material, a color, or both."; return; }
+                var existing = MaterialSwapTool.Core.MaterialSwapPreset.ListPresetSummaries().FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+                if (existing != null && !existing.Tags.Contains(PileLook.PresetTag))
+                {
+                    LookStatus = $"'{name}' is a Material Swap (F8) preset. Saving here would turn it into a pile look and hide it on F8, so pick another name.";
+                    return;
+                }
+                look.ToPreset(name).Save();
+                _lookPresetLoadedName = name; _lookPresetTerm = null; _lookPresetIndex = -1;
+                RefreshLookPresetList(_lookListTerm ?? "");
+                LookStatus = $"Saved pile look '{name}'. It is in the Material Swap preset folder, and hidden on F8 unless Pile Looks is switched to Shown there.";
+            }
+            catch (Exception ex) { LookStatus = "Save failed: " + ex.Message; Log.Error("SaveLookPreset failed: " + ex); }
+        }
+
+        // What the look acts on when asked directly: the selection, or the last pile made here.
+        private List<GameEntity> LookTargets(out string source)
+        {
+            var selection = EntitySelector.HasOpenScene ? EntitySelector.GetManualSelection() : new List<GameEntity>();
+            if (selection.Count > 0) { source = $"{selection.Count} selected"; return selection; }
+            var last = _lastPlaced.Where(e => e != null && e.Pointer != UIntPtr.Zero).ToList();
+            source = "the last pile made here";
+            return last;
+        }
+
+        // Lists the materials found on the selection (or the last pile) as From lines, so only
+        // the To side has to be typed.
+        public void ExecuteReadLookMaterials()
+        {
+            try
+            {
+                var targets = LookTargets(out var source);
+                if (targets.Count == 0) { LookStatus = "Select a piece or a pile first (or generate one), then press this."; return; }
+                var names = PileLook.MaterialsOn(targets);
+                var have = new HashSet<string>(_lookRows.Select(r => (r.From ?? "").Trim()), StringComparer.OrdinalIgnoreCase);
+                int added = 0;
+                foreach (var n in names.Take(24)) if (have.Add(n)) { _lookRows.Add(new PileLookRowVM(n, "", "", OnRemoveLookRow)); added++; }
+                LookStatus = $"Found {names.Count} material(s) on {source}; added {added} line(s). On each line you want changed, type a replacement material, a color, or both; a line with neither does nothing.";
+                RefreshLookLabel();
+            }
+            catch (Exception ex) { LookStatus = "Could not read materials: " + ex.Message; Log.Error("ReadLookMaterials failed: " + ex); }
+        }
+
+        // Puts the look on things that already exist.
+        public void ExecuteApplyLook()
+        {
+            try
+            {
+                var look = BuildLook();
+                if (look.IsEmpty) { LookStatus = "Nothing to apply: a line needs a From material and a To material, a color, or both."; return; }
+                var badColor = look.BadColor();
+                if (badColor != null) { LookStatus = $"Color '{badColor}' is not a hex color like #8a6f4d."; return; }
+                var targets = LookTargets(out var source);
+                if (targets.Count == 0) { LookStatus = "Select the pieces or the pile parent first (or generate a pile)."; return; }
+                BackupManager.BackupNow("before-apply");
+                int meshes = 0;
+                foreach (var t in targets) meshes += look.Apply(t);
+                LookStatus = meshes == 0
+                    ? $"Applied to {source}: nothing matched. None of the From materials are on those pieces."
+                    : $"Applied to {source}: {meshes} mesh(es) changed. This is not undoable with the Undo button; a backup was taken first.";
+            }
+            catch (Exception ex) { LookStatus = "Apply failed: " + ex.Message; Log.Error("ApplyLook failed: " + ex); }
+        }
+
+        // Selects every piece made with this panel, in the whole scene.
+        public void ExecuteSelectPainted() => GenerateStatus = PrefabSwapperTool.Core.PlacementActions.SelectPilePieces().Replace("Drop, Settle and Pile now act on each piece.", "Re-Settle here, or Drop / Settle / Pile on F4, now act on each piece.");
+
+        public void ExecuteBrushArm()
+        {
+            if (Brush.Armed)
+            {
+                Brush.Armed = false;
+                GenerateStatus = "Brush off.";
+                RefreshBrushLabels();
+                return;
+            }
+            var problem = ReadBrush();
+            if (problem != null) { GenerateStatus = problem; return; }
+            Brush.BeforeStroke = ReadBrush;
+            Brush.OwnerOpen = () => PileGeneratorLayer.IsOpen;
+            Brush.Armed = true;
+            RefreshBrushLabels();
+            GenerateStatus = $"Brush on: hold {BrushKeyLabel.Substring("Paint Key: ".Length)} and move the mouse over the scene. It paints the {Brush.Palette.Count} row(s) above at scale {BrushScaleInput}, within {ScatterRadiusInput} m ([ smaller, ] larger, or type in Radius). Each stroke is one undo step under its own Brush_ anchor.";
+        }
+
+        public void ExecuteBrushKey() { Brush.Key = (Brush.PaintKey)(((int)Brush.Key + 1) % 4); RefreshBrushLabels(); }
+        public void ExecuteBrushSurface() { Brush.TerrainOnly = !Brush.TerrainOnly; RefreshBrushLabels(); GenerateStatus = Brush.TerrainOnly ? "Brush lands on terrain only: painted pieces ignore every entity, each other included, and follow the ground." : "Brush lands on everything: terrain, collision, props and other painted pieces."; }
+        public void ExecuteBrushLand() { Brush.Settle = !Brush.Settle; RefreshBrushLabels(); }
+        public void ExecuteBrushCollision() { Brush.RemoveCollision = !Brush.RemoveCollision; RefreshBrushLabels(); }
+
+        // Every tick from the layer: a finished stroke, or the brush switching itself off,
+        // reports in the status line.
+        public void RefreshBrushLive()
+        {
+            // [ and ] changed the radius: show it in the Radius boxes (they are what is read back).
+            if (Brush.RadiusKeyEdits != _lastRadiusKeyEdits)
+            {
+                _lastRadiusKeyEdits = Brush.RadiusKeyEdits;
+                ScatterRadiusInput = Brush.Radius.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                _liveBrushText = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput;
+                GenerateStatus = $"Brush radius {ScatterRadiusInput} m.  [ smaller, ] larger.";
+            }
+            // Typing in Radius, Per Stamp or Scale while the brush is on applies at once (the ring
+            // follows). A half-typed value is ignored until it reads as a number again.
+            if (Brush.Armed)
+            {
+                var text = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput;
+                if (text != _liveBrushText) { _liveBrushText = text; try { ReadBrush(); } catch { } }
+            }
+            if (Brush.LastMessage != _lastBrushMessage)
+            {
+                _lastBrushMessage = Brush.LastMessage;
+                if (!string.IsNullOrEmpty(_lastBrushMessage)) GenerateStatus = _lastBrushMessage;
+                if (Brush.LastStrokePieces.Count > 0) _lastPlaced = Brush.LastStrokePieces.ToList();
+            }
+            var arm = Brush.Armed ? "Brush: ON" : "Brush: Off";
+            if (arm != _brushArmLabel) { BrushArmLabel = arm; RefreshSectionHeaders(); }
+            int recipes = _recipeRows?.Count ?? 0;
+            if (recipes != _lastRecipeCount) { _lastRecipeCount = recipes; RefreshSectionHeaders(); }
+        }
+
+        [DataSourceProperty] public string BrushCountInput { get => _brushCountInput; set { if (value != _brushCountInput) { _brushCountInput = value; OnPropertyChangedWithValue(value, nameof(BrushCountInput)); } } }
+        [DataSourceProperty] public string BrushScaleInput { get => _brushScaleInput; set { if (value != _brushScaleInput) { _brushScaleInput = value; OnPropertyChangedWithValue(value, nameof(BrushScaleInput)); } } }
+        [DataSourceProperty] public string BrushArmLabel { get => _brushArmLabel; set { if (value != _brushArmLabel) { _brushArmLabel = value; OnPropertyChangedWithValue(value, nameof(BrushArmLabel)); } } }
+        [DataSourceProperty] public string BrushKeyLabel { get => _brushKeyLabel; set { if (value != _brushKeyLabel) { _brushKeyLabel = value; OnPropertyChangedWithValue(value, nameof(BrushKeyLabel)); } } }
+        [DataSourceProperty] public string BrushLandLabel { get => _brushLandLabel; set { if (value != _brushLandLabel) { _brushLandLabel = value; OnPropertyChangedWithValue(value, nameof(BrushLandLabel)); } } }
+        [DataSourceProperty] public string BrushSurfaceLabel { get => _brushSurfaceLabel; set { if (value != _brushSurfaceLabel) { _brushSurfaceLabel = value; OnPropertyChangedWithValue(value, nameof(BrushSurfaceLabel)); } } }
+        [DataSourceProperty] public string BrushCollisionLabel { get => _brushCollisionLabel; set { if (value != _brushCollisionLabel) { _brushCollisionLabel = value; OnPropertyChangedWithValue(value, nameof(BrushCollisionLabel)); } } }
 
         public void ExecuteClose() => _closeAction?.Invoke();
         public void ExecuteDragStart() => _beginDragAction?.Invoke();
@@ -112,9 +544,9 @@ namespace PrefabCreatorTool.GUI
         public void ExecuteTogglePlacementMode()
         {
             _isAreaMode = !_isAreaMode;
-            PlacementModeLabel = _isAreaMode ? "Mode: Scatter Area (selected footprint)" : "Mode: Single Pile (point + radius)";
+            PlacementModeLabel = _isAreaMode ? "Mode: Scatter Area (on the selection)" : "Mode: Single Pile (point + radius)";
             GenerateStatus = _isAreaMode
-                ? "Select the floor entity/entities (one or more) whose combined top-down footprint should be covered, then Generate."
+                ? "Select the floor entity/entities (one or more) to scatter onto, then Generate. Pieces only go where a selected entity is under them."
                 : "Select ONE placed entity as the pile's center, then Generate.";
         }
 
@@ -122,7 +554,7 @@ namespace PrefabCreatorTool.GUI
 
         private PileEntryRowVM MakeRow(PileEntry entry) =>
             new PileEntryRowVM(entry.PrefabName, entry.Count, entry.PresetName, entry.SnapToSurface, OnMoveUp, OnMoveDown, OnRemoveRow, OnCyclePreset)
-            { DeletePhysics = entry.DeletePhysics };
+            { DeletePhysics = entry.DeletePhysics, ScaleText = entry.Scale ?? "" };
 
         private void OnMoveUp(PileEntryRowVM row)
         {
@@ -179,7 +611,11 @@ namespace PrefabCreatorTool.GUI
                 ScatterRadius = radius,
                 Entries = ToEntries(),
                 PlacementTag = PlacementTagInput?.Trim() ?? "",
+                Look = BuildLook(),
             };
+            var scaleProblem = ReadScale(out var sLo, out var sHi);
+            if (scaleProblem != null) { RecipeStatus = scaleProblem; return; }
+            recipe.ScaleMin = Math.Min(sLo, sHi); recipe.ScaleMax = Math.Max(sLo, sHi);
             PileRecipeStore.Save(recipe);
             RecipeStatus = $"Saved recipe '{recipe.Name}' ({recipe.Entries.Count} entry(ies)).";
             RefreshRecipes();
@@ -251,6 +687,8 @@ namespace PrefabCreatorTool.GUI
             ScatterRadiusInput = row.Recipe.ScatterRadius.ToString("F2");
             RecipeNameInput = row.Recipe.Name;
             PlacementTagInput = row.Recipe.PlacementTag ?? "";
+            BrushScaleInput = ScaleText(row.Recipe.ScaleMin > 0f ? row.Recipe.ScaleMin : 1f, row.Recipe.ScaleMax > 0f ? row.Recipe.ScaleMax : 1f);
+            SetLook(row.Recipe.Look);
             RecipeStatus = $"Loaded recipe '{row.Recipe.Name}' ({row.Recipe.Entries.Count} entry(ies)).";
         }
 
@@ -268,6 +706,7 @@ namespace PrefabCreatorTool.GUI
             PresetName = r.PresetName,
             SnapToSurface = r.SnapToSurface,
             DeletePhysics = r.DeletePhysics,
+            Scale = r.ScaleText?.Trim() ?? "",
         }).Where(e => !string.IsNullOrWhiteSpace(e.PrefabName)).ToList();
 
         // Optional tag written onto every piece as it is placed. Set BEFORE generating - it is
@@ -474,10 +913,19 @@ namespace PrefabCreatorTool.GUI
                 var anchorName = string.IsNullOrWhiteSpace(AnchorNameInput) ? "Pile" : AnchorNameInput.Trim();
                 var totalRequested = entries.Sum(e => e.Count);
 
+                var scaleProblem = ReadScale(out var sLo, out var sHi);
+                if (scaleProblem != null) { GenerateStatus = scaleProblem; return; }
+                PileGenerator.ScaleMin = Math.Min(sLo, sHi);
+                PileGenerator.ScaleMax = Math.Max(sLo, sHi);
+                var look = BuildLook();
+                var badLookColor = look.BadColor();
+                if (badLookColor != null) { GenerateStatus = $"Pile Look color '{badLookColor}' is not a hex color like #8a6f4d."; return; }
+                PileGenerator.Look = look;
+
                 PileGenerator.GenerateResult result;
                 if (_isAreaMode)
                 {
-                    if (selection.Count == 0) { GenerateStatus = "Select the floor entity/entities whose footprint should be covered first."; return; }
+                    if (selection.Count == 0) { GenerateStatus = "Select the floor entity/entities to scatter onto first."; return; }
                     BackupManager.BackupNow("before-apply");
                     result = PileGenerator.GenerateInArea(EntitySelector.CurrentScene, selection, entries, anchorName, PlacementTagInput);
                 }
@@ -488,7 +936,10 @@ namespace PrefabCreatorTool.GUI
 
                     BackupManager.BackupNow("before-apply");
                     var referenceFrame = selection[0].GetGlobalFrame();
-                    result = PileGenerator.Generate(EntitySelector.CurrentScene, referenceFrame, entries, radius, anchorName, PlacementTagInput);
+                    // Pieces fall from the top of the reference entity (its origin if it is an empty).
+                    float startHeight = float.NaN;
+                    try { startHeight = selection[0].GetGlobalBoundingBox().max.z; } catch { }
+                    result = PileGenerator.Generate(EntitySelector.CurrentScene, referenceFrame, entries, radius, anchorName, PlacementTagInput, startHeight);
                 }
 
                 if (!result.Success) { GenerateStatus = "Failed: " + result.Error; return; }
@@ -498,6 +949,8 @@ namespace PrefabCreatorTool.GUI
                 if (result.Failed.Count > 0) msg += $" {result.Failed.Count} failed: {string.Join("; ", result.Failed.Take(3))}{(result.Failed.Count > 3 ? "; ..." : "")}";
                 if (result.Tagged > 0) msg += $" Tagged {result.Tagged} with '{PlacementTagInput.Trim()}'.";
                 if (result.PhysicsCleared > 0) msg += $" Cleared physics on {result.PhysicsCleared} body/bodies.";
+                if (Math.Abs(sLo - 1f) > 0.0001f || Math.Abs(sHi - 1f) > 0.0001f) msg += $" Scale {ScaleText(Math.Min(sLo, sHi), Math.Max(sLo, sHi))}.";
+                if (!look.IsEmpty) msg += $" Look: {look.Describe()}.";
 
                 _lastPlaced = result.Placed.ToList();
 

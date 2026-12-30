@@ -383,10 +383,15 @@
                  leave the extra entities behind and look like it had worked. -->
             <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
               <Children>
-                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="220" Brush="Popup.Cancel.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteUndoTransform">
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="190" Brush="Popup.Cancel.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteUndoTransform">
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Undo Last Rotation" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Undoes the most recent undoable step from any toolkit panel, not only rotations: moved entities are put back, and entities created by Distribute, Mirror or a pile are removed. Up to 10 steps, this session only." /></Children>
                 </ButtonWidget>
-                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Up to 10 steps, this session only." Brush="Popup.Description.Text" VerticalAlignment="Center" MarginLeft="8" DoNotAcceptEvents="true" />
+                <!-- Reparent, Save Scale (2026-12-29) rides on the Undo row for the same reason Close
+                     rides on the Rotate row: an extra row overflows this panel's fixed height. -->
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="200" Brush="Popup.Done.Button.NineGrid" Color="#3ba1c9FF" Command.Click="ExecuteReparentSaveScale" MarginLeft="6">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Reparent, Save Scale" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="For each selected parent that has scale: the parent becomes an unscaled empty at the same position and heading, and every child keeps its exact world position, rotation and size (the scale moves into the children). A parent with its own mesh or script gets a new unscaled empty named name_Reparented instead, and it and its children move under that; this case has no undo. A backup is taken first and it does not ask. Otherwise undo with Undo Last Rotation." /></Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Up to 10 steps." Brush="Popup.Description.Text" VerticalAlignment="Center" MarginLeft="8" DoNotAcceptEvents="true" />
               </Children>
             </ListPanel>
 

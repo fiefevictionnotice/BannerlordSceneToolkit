@@ -1,0 +1,210 @@
+{
+  "Name": "Pile - Desert (CC84, Mahgreb Frontline) - All",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "stone_desert_a_np",
+      "ToMaterial": "stone_a",
+      "ColorFactor": "#ffc8c0"
+    },
+    {
+      "FromMaterial": "floor_1",
+      "ToMaterial": "stone_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_a",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_b",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_hippodrome_details",
+      "ToMaterial": "adobe_wall_1",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_brick",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_gatehouse_floor",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_11",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "pediment_set_1",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_hippodrome_wall_plaster",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_2a_noparallax",
+      "ToMaterial": "adobe_wall_white",
+      "ColorFactor": "#ffe2c5"
+    },
+    {
+      "FromMaterial": "roman_hippodrome_floor",
+      "ToMaterial": "desert_soil",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_hippodrome_wall_brick",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_new_b_np",
+      "ToMaterial": "stone_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "rubble_stone",
+      "ToMaterial": "adobe_wall_1",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_brick_b",
+      "ToMaterial": "stone_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_inside",
+      "ToMaterial": "",
+      "ColorFactor": "#e6f5ff"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#d3d3d3"
+    },
+    {
+      "FromMaterial": "roman_brick",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "adobe_wall_4",
+      "ToMaterial": "adobe_wall_1",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "arab_keep_details_a",
+      "ToMaterial": "",
+      "ColorFactor": "#fcffea"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "roman_column_c_shaft",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "wall_castle_a_detail",
+      "ToMaterial": "stone_a",
+      "ColorFactor": "#ffd3ca"
+    },
+    {
+      "FromMaterial": "arab_tavern_floor_b",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "adobe_wall_3_floor_connection",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_desert_b",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_desert_b_np",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "trunk_d",
+      "ToMaterial": "bark_d",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_aqueduct_bricks_b",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffd3ca"
+    },
+    {
+      "FromMaterial": "castle_floor_a",
+      "ToMaterial": "stone_wall_desert_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#c8c8c8"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#c8c8c8"
+    },
+    {
+      "FromMaterial": "wall_damaged_a",
+      "ToMaterial": "stone_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_road_floor_a",
+      "ToMaterial": "arab_tavern_floor_b",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "tent_vlandia_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffddb3"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#ffddb3"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "empire_statue_bust_base_a_wood",
+      "ColorFactor": "#888888"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "all"
+  ]
+}

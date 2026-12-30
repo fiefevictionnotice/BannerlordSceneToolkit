@@ -1,23 +1,22 @@
 <Prefab>
   <Window>
-    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="700" SuggestedHeight="1426" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="700" SuggestedHeight="430" HorizontalAlignment="Center" VerticalAlignment="Center">
       <Children>
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas" IsEnabled="false" />
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas_gradient" IsEnabled="false" />
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="frame_9" ExtendLeft="18" ExtendTop="18" ExtendRight="18" ExtendBottom="18" IsEnabled="false" />
 
-        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" StackLayout.LayoutMethod="VerticalTopToBottom" MarginLeft="18" MarginRight="18" MarginTop="16" MarginBottom="16" DoNotAcceptEvents="true">
+        <ListPanel WidthSizePolicy="Fixed" SuggestedWidth="664" HorizontalAlignment="Left" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" MarginLeft="18" MarginTop="16" MarginBottom="16" DoNotAcceptEvents="true">
           <Children>
 
             <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" MarginBottom="6" Command.MouseDown="ExecuteDragStart">
               <Children>
-                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Pile Generator / Surface Scattering" Brush="Popup.Title.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Pile Generator (F3)" Brush="Popup.Title.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Rows are read top to bottom as layers - the TOP row is the top of the pile, the BOTTOM row is the base. Generation actually happens base-first so each layer has something to land on. Scatter Area mode spreads over the selected entities themselves instead of one point. Hold the mouse over any button for what it does." />
               </Children>
             </Widget>
 
-            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="72" Text="Rows are read top to bottom as layers - the TOP row is the top of the pile, the BOTTOM row is the base. Generation actually happens base-first so each layer has something to land on. Scatter Area mode spreads across the selected entities' combined footprint instead of one point." Brush="Popup.Description.Text" CanBreakWords="true" MarginBottom="6" DoNotAcceptEvents="true" />
-
-            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="400" MarginBottom="4">
+            <Widget Id="PileEntriesBox" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="120" MarginBottom="4">
               <Children>
                 <ScrollablePanel Id="PileEntriesScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="PileEntriesClipRect" InnerPanel="PileEntriesClipRect\PileEntriesListPanel" VerticalScrollbar="..\PileEntriesScrollbar">
                   <Children>
@@ -34,6 +33,9 @@
                                     </Widget>
                                     <Widget WidthSizePolicy="Fixed" SuggestedWidth="72" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
                                       <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@CountText" Brush="PrefabCreatorTool.InputText" MarginLeft="4" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="How many of this row's prefab to place. Blank, zero or unreadable values count as 1." /></Children>
+                                    </Widget>
+                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="96" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
+                                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@ScaleText" Brush="PrefabCreatorTool.InputText" MarginLeft="4" DefaultSearchText="size" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Size of THIS row's pieces only, for Generate and for the brush. Leave it blank to use the Scale box below. One number makes every piece of the row that size (1 is the prefab's own size, 2 is double); two numbers with a dash give each piece a random size between them: 0.8-1.2. Saved with the recipe." /></Children>
                                     </Widget>
                                     <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="28" Brush="Popup.Cancel.Button" Command.Click="ExecuteMoveUp" MarginRight="1">
                                       <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="^" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Moves this row one layer up, toward the top of the pile." /></Children>
@@ -81,142 +83,22 @@
             </ButtonWidget>
 
             <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" Brush="Popup.Cancel.Button.NineGrid" Color="#3ba1c9FF" Command.Click="ExecuteTogglePlacementMode" MarginBottom="4">
-              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PlacementModeLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Single Pile: scatters around the one selected entity within Scatter Radius. Scatter Area: spreads across the combined top-down footprint of all selected entities." /></Children>
+              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PlacementModeLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Single Pile: scatters around the one selected entity within Scatter Radius. Scatter Area: spreads over the selected entities themselves; a spot is only used where one of them is really underneath (collision if it has any, else its bounding box)." /></Children>
             </ButtonWidget>
 
             <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
               <Children>
                 <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="120" HeightSizePolicy="StretchToParent" Text="Scatter Radius:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="Fixed" SuggestedWidth="70" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
+                <Widget WidthSizePolicy="Fixed" SuggestedWidth="86" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
                   <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@ScatterRadiusInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Radius in scene units around the selected entity within which Single Pile scatters the pieces. Must be above zero. Not used in Scatter Area mode." /></Children>
                 </Widget>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="100" HeightSizePolicy="StretchToParent" Text="Anchor Name:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="50" HeightSizePolicy="StretchToParent" Text="Scale:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" SuggestedWidth="116" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@BrushScaleInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Size of every piece this panel places, for Generate and for the brush, except rows that have a size of their own typed in their size box. One number makes every piece that size: 1 is the prefab's own size, 2 is double, 0.5 is half. Two numbers with a dash give each piece a random size between them: 0.8-1.2. Saved with the recipe." /></Children>
+                </Widget>
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="92" HeightSizePolicy="StretchToParent" Text="Anchor:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
                 <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
                   <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@AnchorNameInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Name for the empty parent entity created to hold the generated pieces. Left blank, it is Pile." /></Children>
-                </Widget>
-              </Children>
-            </ListPanel>
-
-            <!-- ===================== Saved Recipes ===================== -->
-            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="20" Text="Saved Recipes" Brush="Popup.Title.Text" HorizontalAlignment="Left" MarginBottom="2" DoNotAcceptEvents="true" />
-
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
-              <Children>
-                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="4">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RecipeNameInput" Brush="PrefabCreatorTool.InputText" MarginLeft="8" DefaultSearchText="recipe name" /></Children>
-                </Widget>
-                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="120" Brush="Popup.Done.Button" Command.Click="ExecuteSaveRecipe">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Save Recipe" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Saves the rows, scatter radius and placement tag under the typed recipe name, to disk, without asking. A recipe with the same name is overwritten." /></Children>
-                </ButtonWidget>
-              </Children>
-            </ListPanel>
-
-            <!-- Export / Import: same Exports-folder convention as the Material Swap tool's
-                 presets and palettes, but under PrefabCreatorTool - a pile recipe belongs to this
-                 tool. Import keeps your copy on a name clash rather than overwriting. -->
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
-              <Children>
-                <!-- Four Fixed buttons totalled 708px in a ~650px usable row - the last one hung
-                     off the edge. StretchToParent shares the row evenly instead; the labels all
-                     fit at a quarter-width each. -->
-                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#3ba1c9FF" Command.Click="ExecuteExportRecipes" MarginRight="4">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Export All Recipes" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Writes every saved recipe as a .json file into Documents, Mount and Blade II Bannerlord, PrefabCreatorTool, Exports, PileRecipes, replacing files of the same name there." /></Children>
-                </ButtonWidget>
-                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#4fb96aFF" Command.Click="ExecuteImportRecipes" MarginRight="4">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Import Recipes" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Reads the .json files in the PileRecipes export folder into your saved recipes. A recipe whose name you already have is skipped, so your copy is kept." /></Children>
-                </ButtonWidget>
-                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteOpenRecipeFolder" MarginRight="4">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Open Folder" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Opens the PileRecipes export folder in the file browser, creating it if needed." /></Children>
-                </ButtonWidget>
-                <!-- The Texture cell on each row cycles saved texture sets, but the browser that
-                     CREATES them was only reachable from the Prefab Creator panel. -->
-                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#8a5fc9FF" Command.Click="ExecuteOpenTextureBrowser">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Texture Overrides" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Opens the Texture Sets browser, where the texture sets offered by each row's Texture button are created and edited." /></Children>
-                </ButtonWidget>
-              </Children>
-            </ListPanel>
-
-            <!-- The persistence half of Delete Physics: the SAVED file always re-emits
-                 <physics> for prefab-derived pieces (no runtime API clears the shape
-                 reference), so this strips pile_nophys-tagged entities' physics nodes from
-                 scene.xscene directly. Workflow: save -> click -> reload. -->
-            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" Brush="Popup.Cancel.Button.NineGrid" Color="#c9484eFF" Command.Click="ExecuteStripSavedPhysics" MarginBottom="6">
-              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Strip Physics From SAVED Scene - manual fallback (runs automatically after every save)" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Edits the saved scene.xscene on disk: removes the physics nodes of entities tagged pile_nophys, after copying the file to a .bak. Normally automatic after each save. Save first, click, then reload the scene." /></Children>
-            </ButtonWidget>
-
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
-              <Children>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="60" HeightSizePolicy="StretchToParent" Text="Search:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RecipeSearchTerm" Brush="PrefabCreatorTool.InputText" MarginLeft="8" /></Children>
-                </Widget>
-                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="90" Brush="Popup.Done.Button" Command.Click="ExecuteRefreshRecipes">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Refresh" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Reloads the saved recipes from disk, filtered by the search text." /></Children>
-                </ButtonWidget>
-              </Children>
-            </ListPanel>
-
-            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@RecipeStatus" Brush="Popup.Description.Text" CanBreakWords="true" MarginBottom="2" DoNotAcceptEvents="true" />
-
-            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="300" MarginBottom="6">
-              <Children>
-                <ScrollablePanel Id="RecipeRowsScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="RecipeRowsClipRect" InnerPanel="RecipeRowsClipRect\RecipeRowsListPanel" VerticalScrollbar="..\RecipeRowsScrollbar">
-                  <Children>
-                    <Widget Id="RecipeRowsClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true">
-                      <Children>
-                        <ListPanel Id="RecipeRowsListPanel" DataSource="{RecipeRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" ClipContents="true">
-                          <ItemTemplate>
-                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Sprite="BlankWhiteSquare_9" Color="#241f1aFF" MarginBottom="6">
-                              <Children>
-                                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" MarginLeft="8" MarginTop="6" MarginRight="8" MarginBottom="6" DoNotAcceptEvents="true">
-                                  <Children>
-                                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="2">
-                                      <Children>
-                                        <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="70" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteLoad" MarginRight="6">
-                                          <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Load" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Replaces the rows, scatter radius, recipe name and placement tag above with this recipe's, without asking. Nothing is placed in the scene." /></Children>
-                                        </ButtonWidget>
-                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@Name" Brush="Popup.Title.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" MarginRight="6" />
-                                        <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="80" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Command.Click="ExecuteDelete">
-                                          <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Delete" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Deletes this saved recipe file from disk at once, without asking. Cannot be undone. Piles already generated are not affected." /></Children>
-                                        </ButtonWidget>
-                                      </Children>
-                                    </ListPanel>
-                                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@SummaryText" Brush="Popup.Description.Text" MarginBottom="2" DoNotAcceptEvents="true" />
-                                    <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="120" HeightSizePolicy="Fixed" SuggestedHeight="22" Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteToggleExpand" MarginBottom="2">
-                                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@ExpandButtonText" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides this recipe's rows." /></Children>
-                                    </ButtonWidget>
-                                    <ListPanel DataSource="{EntrySummaries}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@IsExpanded">
-                                      <ItemTemplate>
-                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@EntryText" Brush="Popup.Description.Text" HorizontalAlignment="Left" DoNotAcceptEvents="true" />
-                                      </ItemTemplate>
-                                    </ListPanel>
-                                  </Children>
-                                </ListPanel>
-                              </Children>
-                            </Widget>
-                          </ItemTemplate>
-                        </ListPanel>
-                      </Children>
-                    </Widget>
-                  </Children>
-                </ScrollablePanel>
-                <ScrollbarWidget Id="RecipeRowsScrollbar" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" AlignmentAxis="Vertical" Handle="RecipeRowsScrollbarHandle" MaxValue="100" MinValue="0">
-                  <Children>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="4" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" AlphaFactor="0.2" />
-                    <ImageWidget Id="RecipeRowsScrollbarHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="10" SuggestedWidth="8" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
-                  </Children>
-                </ScrollbarWidget>
-              </Children>
-            </Widget>
-
-            <!-- Tag is read at placement time, so it has to be set BEFORE Generate - it is not
-                 retro-fitted onto an existing pile. Left blank, nothing extra is tagged (the
-                 internal pile_<anchor> reselect tag is always applied either way). -->
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
-              <Children>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="200" HeightSizePolicy="StretchToParent" Text="Tag placed entities (optional):" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@PlacementTagInput" Brush="PrefabCreatorTool.InputText" MarginLeft="8" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Extra tag added to every piece as it is placed. Set it before Generate; changing it later does not retag an existing pile. It is saved with the recipe." /></Children>
                 </Widget>
               </Children>
             </ListPanel>
@@ -224,7 +106,7 @@
             <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
               <Children>
                 <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button" Command.Click="ExecuteGenerate" MarginRight="4">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Generate" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Places all rows as a pile under a new anchor entity, base row first: around the one selected entity, or across the selected footprint in Scatter Area mode. Backup first, no prompt. Undo with the Undo button here." /></Children>
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Generate" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Places all rows as a pile under a new anchor entity, base row first: around the one selected entity, or over the selected entities in Scatter Area mode. Backup first, no prompt. Undo with the Undo button here." /></Children>
                 </ButtonWidget>
                 <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="190" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteResettle" MarginRight="4">
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Re-Settle (force down)" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Drops pieces straight down onto whatever is beneath them now. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. Backup first; undoable." /></Children>
@@ -235,36 +117,344 @@
               </Children>
             </ListPanel>
 
-            <!-- Randomize Rotation: per-axis max degrees, each piece draws its own angles.
-                 Acts on the selection (anchors expand to children), or the last generated
-                 pile when nothing is selected - same target rule as Re-Settle. -->
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
               <Children>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="150" HeightSizePolicy="StretchToParent" Text="Randomize (max deg):" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="X" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomXInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
-                </Widget>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="Y" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomYInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
-                </Widget>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="Z" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
-                <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
-                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomZInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
-                </Widget>
-                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#3bc98aFF" Command.Click="ExecuteRandomizeRotation">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Randomize Rotation" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Gives each targeted piece its own random rotation within the typed X, Y and Z limits. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. Backup first; undoable." /></Children>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="250" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteSelectPainted" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Select All Pile + Brush Pieces" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Selects every piece in the scene that this panel made: generated piles and brush strokes. The pieces are selected, not their parent empties, so Re-Settle here and Drop, Settle and Pile on the F4 panel act on each piece." /></Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#c9a23bFF" Command.Click="ExecuteToggleLook">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@LookButtonLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Opens the Pile Look side panel: material swaps and one color for the whole pile, whatever prefabs it is made of. It is used by Generate and by the brush and is saved with the recipe." /></Children>
                 </ButtonWidget>
               </Children>
             </ListPanel>
 
             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="50" Text="@GenerateStatus" Brush="Popup.Description.Text" CanBreakWords="true" MarginBottom="8" DoNotAcceptEvents="true" />
 
+            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleBrushSection" MarginBottom="4">
+              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushHeader" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides the scatter brush settings. The brush paints the rows above around the cursor while the paint key is held. This section opens by itself while the brush is on." /></Children>
+            </ButtonWidget>
+
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@ShowBrush">
+              <Children>
+                <!-- Scatter brush: paints the rows above around the cursor while the paint key is held.
+                     Code: PrefabSwapperTool/Core/ScatterBrush.cs. Scatter Radius is the brush radius. -->
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="58" HeightSizePolicy="StretchToParent" Text="Radius:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="76" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@ScatterRadiusInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Brush size in metres (the green ring). Same value as Scatter Radius above. While the brush is on, typing here applies at once, and the [ and ] keys make it smaller and larger." /></Children>
+                    </Widget>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="80" HeightSizePolicy="StretchToParent" Text="Per Stamp:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="44" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="10">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@BrushCountInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="How many pieces are thrown each time the brush stamps. The brush stamps once when you start and again every three quarters of a Scatter Radius you move." /></Children>
+                    </Widget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteBrushKey">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushKeyLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="The key to hold while painting. Change it if the current one gets in the way of something else in the editor. With Left Ctrl or Left Alt, painting waits a moment and stops if another key or mouse button is pressed, so shortcuts such as Ctrl+S do not paint." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+                  <Children>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteBrushLand" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushLandLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Settle: each painted piece falls and tips until it rests, like Settle on the F4 panel. Upright: pieces fall straight down and stay upright. Rows with Snap off do not fall at all." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteBrushSurface" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushSurfaceLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Everything: pieces land on terrain, collision, props and each other, so they stack. Terrain Only: pieces ignore every entity, each other included, and sit on the ground. Use it for floor pieces (planks, rugs, straw) that would otherwise climb onto each other and tip. With Land: Settle they follow the slope, with Upright they stay level." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteBrushCollision" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushCollisionLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Per Row: a row set to Physics: Delete paints pieces without collision, the other rows keep theirs. Remove All: every painted piece loses its collision. Either way the removal happens when the stroke ends, the same way as in a generated pile." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#4fb96aFF" Command.Click="ExecuteBrushArm">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushArmLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Turns the brush on or off. While it is on, hold the paint key and move the mouse over the scene: the rows above are thrown down inside the ring (Scatter Radius) and land on terrain, collision and each other. Row counts set how often each prefab comes up. One stroke, key down to key up, is one undo step under its own Brush_ anchor. Closing this panel turns the brush off." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+              </Children>
+            </ListPanel>
+
+            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleExtrasSection" MarginBottom="4">
+              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@ExtrasHeader" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides the less used settings: a tag for placed pieces, random rotation, and stripping physics from the saved scene." /></Children>
+            </ButtonWidget>
+
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@ShowExtras">
+              <Children>
+                <!-- Tag is read at placement time, so it has to be set BEFORE Generate - it is not
+                     retro-fitted onto an existing pile. Left blank, nothing extra is tagged (the
+                     internal pile_<anchor> reselect tag is always applied either way). -->
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="200" HeightSizePolicy="StretchToParent" Text="Tag placed entities (optional):" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@PlacementTagInput" Brush="PrefabCreatorTool.InputText" MarginLeft="8" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Extra tag added to every piece as it is placed. Set it before Generate; changing it later does not retag an existing pile. It is saved with the recipe." /></Children>
+                    </Widget>
+                  </Children>
+                </ListPanel>
+
+                <!-- Randomize Rotation: per-axis max degrees, each piece draws its own angles.
+                     Acts on the selection (anchors expand to children), or the last generated
+                     pile when nothing is selected - same target rule as Re-Settle. -->
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="150" HeightSizePolicy="StretchToParent" Text="Randomize (max deg):" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="X" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomXInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
+                    </Widget>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="Y" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomYInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
+                    </Widget>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="20" HeightSizePolicy="StretchToParent" Text="Z" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="55" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RandomZInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /></Children>
+                    </Widget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#3bc98aFF" Command.Click="ExecuteRandomizeRotation">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Randomize Rotation" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Gives each targeted piece its own random rotation within the typed X, Y and Z limits. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. Backup first; undoable." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+                <!-- The persistence half of Delete Physics: the SAVED file always re-emits physics for
+                     prefab-derived pieces, so this strips pile_nophys-tagged entities' physics nodes from
+                     scene.xscene directly. Workflow: save, click, reload. -->
+                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" Brush="Popup.Cancel.Button.NineGrid" Color="#c9484eFF" Command.Click="ExecuteStripSavedPhysics" MarginBottom="6">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Strip Physics From SAVED Scene - manual fallback (runs automatically after every save)" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Edits the saved scene.xscene on disk: removes the physics nodes of entities tagged pile_nophys, after copying the file to a .bak. Normally automatic after each save. Save first, click, then reload the scene." /></Children>
+                </ButtonWidget>
+              </Children>
+            </ListPanel>
+
+            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleRecipesSection" MarginBottom="4">
+              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@RecipesHeader" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides saved recipes: save the rows above under a name, load one back, export and import." /></Children>
+            </ButtonWidget>
+
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@ShowRecipes">
+              <Children>
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                  <Children>
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="4">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RecipeNameInput" Brush="PrefabCreatorTool.InputText" MarginLeft="8" DefaultSearchText="recipe name" /></Children>
+                    </Widget>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="120" Brush="Popup.Done.Button" Command.Click="ExecuteSaveRecipe">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Save Recipe" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Saves the rows, scatter radius and placement tag under the typed recipe name, to disk, without asking. A recipe with the same name is overwritten." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+
+                <!-- Export / Import: same Exports-folder convention as the Material Swap tool's
+                     presets and palettes, but under PrefabCreatorTool - a pile recipe belongs to this
+                     tool. Import keeps your copy on a name clash rather than overwriting. -->
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+                  <Children>
+                    <!-- Four Fixed buttons totalled 708px in a ~650px usable row - the last one hung
+                         off the edge. StretchToParent shares the row evenly instead; the labels all
+                         fit at a quarter-width each. -->
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#3ba1c9FF" Command.Click="ExecuteExportRecipes" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Export All Recipes" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Writes every saved recipe as a .json file into Documents, Mount and Blade II Bannerlord, PrefabCreatorTool, Exports, PileRecipes, replacing files of the same name there." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#4fb96aFF" Command.Click="ExecuteImportRecipes" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Import Recipes" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Reads the .json files in the PileRecipes export folder into your saved recipes. A recipe whose name you already have is skipped, so your copy is kept." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteOpenRecipeFolder" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Open Folder" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Opens the PileRecipes export folder in the file browser, creating it if needed." /></Children>
+                    </ButtonWidget>
+                    <!-- The Texture cell on each row cycles saved texture sets, but the browser that
+                         CREATES them was only reachable from the Prefab Creator panel. -->
+                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#8a5fc9FF" Command.Click="ExecuteOpenTextureBrowser">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Texture Overrides" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Opens the Texture Sets browser, where the texture sets offered by each row's Texture button are created and edited." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="60" HeightSizePolicy="StretchToParent" Text="Search:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RecipeSearchTerm" Brush="PrefabCreatorTool.InputText" MarginLeft="8" /></Children>
+                    </Widget>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="90" Brush="Popup.Done.Button" Command.Click="ExecuteRefreshRecipes">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Refresh" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Reloads the saved recipes from disk, filtered by the search text." /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@RecipeStatus" Brush="Popup.Description.Text" CanBreakWords="true" MarginBottom="2" DoNotAcceptEvents="true" />
+
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="240" MarginBottom="6">
+                  <Children>
+                    <ScrollablePanel Id="RecipeRowsScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="RecipeRowsClipRect" InnerPanel="RecipeRowsClipRect\RecipeRowsListPanel" VerticalScrollbar="..\RecipeRowsScrollbar">
+                      <Children>
+                        <Widget Id="RecipeRowsClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true">
+                          <Children>
+                            <ListPanel Id="RecipeRowsListPanel" DataSource="{RecipeRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" ClipContents="true">
+                              <ItemTemplate>
+                                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Sprite="BlankWhiteSquare_9" Color="#241f1aFF" MarginBottom="6">
+                                  <Children>
+                                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" MarginLeft="8" MarginTop="6" MarginRight="8" MarginBottom="6" DoNotAcceptEvents="true">
+                                      <Children>
+                                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="2">
+                                          <Children>
+                                            <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="70" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteLoad" MarginRight="6">
+                                              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Load" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Replaces the rows, scatter radius, recipe name and placement tag above with this recipe's, without asking. Nothing is placed in the scene." /></Children>
+                                            </ButtonWidget>
+                                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@Name" Brush="Popup.Title.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" MarginRight="6" />
+                                            <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="80" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Command.Click="ExecuteDelete">
+                                              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Delete" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Deletes this saved recipe file from disk at once, without asking. Cannot be undone. Piles already generated are not affected." /></Children>
+                                            </ButtonWidget>
+                                          </Children>
+                                        </ListPanel>
+                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@SummaryText" Brush="Popup.Description.Text" MarginBottom="2" DoNotAcceptEvents="true" />
+                                        <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="120" HeightSizePolicy="Fixed" SuggestedHeight="22" Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteToggleExpand" MarginBottom="2">
+                                          <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@ExpandButtonText" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides this recipe's rows." /></Children>
+                                        </ButtonWidget>
+                                        <ListPanel DataSource="{EntrySummaries}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@IsExpanded">
+                                          <ItemTemplate>
+                                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@EntryText" Brush="Popup.Description.Text" HorizontalAlignment="Left" DoNotAcceptEvents="true" />
+                                          </ItemTemplate>
+                                        </ListPanel>
+                                      </Children>
+                                    </ListPanel>
+                                  </Children>
+                                </Widget>
+                              </ItemTemplate>
+                            </ListPanel>
+                          </Children>
+                        </Widget>
+                      </Children>
+                    </ScrollablePanel>
+                    <ScrollbarWidget Id="RecipeRowsScrollbar" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" AlignmentAxis="Vertical" Handle="RecipeRowsScrollbarHandle" MaxValue="100" MinValue="0">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="4" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" AlphaFactor="0.2" />
+                        <ImageWidget Id="RecipeRowsScrollbarHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="10" SuggestedWidth="8" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                      </Children>
+                    </ScrollbarWidget>
+                  </Children>
+                </Widget>
+              </Children>
+            </ListPanel>
+
             <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="110" SuggestedHeight="30" Brush="Popup.Cancel.Button.NineGrid" Color="#c9484eFF" Command.Click="ExecuteClose">
               <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Close" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /></Children>
             </ButtonWidget>
 
+          </Children>
+        </ListPanel>
+
+        <!-- Pile Look fly-out: sits to the right of the main column. The layer widens PanelRoot
+             by 578 while ShowLook is on. Code: PileGeneratorVM (pile look), Core/PileLook.cs. -->
+        <Widget WidthSizePolicy="Fixed" SuggestedWidth="2" HeightSizePolicy="StretchToParent" HorizontalAlignment="Left" MarginLeft="690" MarginTop="18" MarginBottom="18" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" IsVisible="@ShowLook" IsEnabled="false" />
+        <ListPanel Id="LookFlyout" WidthSizePolicy="Fixed" SuggestedWidth="560" HeightSizePolicy="CoverChildren" HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="18" MarginTop="16" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@ShowLook">
+          <Children>
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" MarginBottom="6" Text="Pile Look (whole pile)" Brush="Popup.Title.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="66" MarginBottom="4" Text="One line per material, for every piece of the pile whatever its prefab: give it a replacement material, a color, or both. From * means every other material. Used by Generate and the brush; saved with the recipe." Brush="Popup.Description.Text" CanBreakWords="true" DoNotAcceptEvents="true" />
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+              <Children>
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="6">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@LookPresetInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="preset name or search" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Type part of a name to narrow the preset list below, or the full name to save this look under." /></Children>
+                </Widget>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="110" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteLoadLookPreset" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Load" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Loads a preset into the lines below: saved pile looks first, then every Material Swap (F8) preset, all of them on offer by default. It takes the next preset whose name contains the text in the box, so pressing again walks through the matches. With the box empty it walks through all of them. The lines you had are replaced." /></Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="110" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button" Command.Click="ExecuteSaveLookPreset">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Save" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Saves the lines and the color as a pile look under the name in the box. It goes into the same folder as the Material Swap (F8) presets but is marked as a pile look, so the F8 browser does not list it unless its Pile Looks switch is set to Shown. A recipe also keeps its own copy of the look, so saving here is only needed to reuse a look across recipes." /></Children>
+                </ButtonWidget>
+              </Children>
+            </ListPanel>
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="20" MarginBottom="2" Text="@LookListTitle" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="156" MarginBottom="8">
+              <Children>
+                <ScrollablePanel Id="LookPresetsScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="LookPresetsClipRect" InnerPanel="LookPresetsClipRect\LookPresetsListPanel" VerticalScrollbar="..\LookPresetsScrollbar">
+                  <Children>
+                    <Widget Id="LookPresetsClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true">
+                      <Children>
+                        <ListPanel Id="LookPresetsListPanel" DataSource="{LookPresets}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" ClipContents="true">
+                          <ItemTemplate>
+                            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="24" Brush="Popup.Cancel.Button" Command.Click="ExecuteLoad" MarginBottom="2">
+                              <Children>
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="8" MarginRight="84" Text="@Label" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="76" HeightSizePolicy="StretchToParent" HorizontalAlignment="Right" MarginRight="6" Text="@Kind" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                                <TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Loads this preset into the lines below. Pile look: saved from this fly-out. F8: a Material Swap preset. Nothing in the scene changes until you Generate, paint, or press Apply." />
+                              </Children>
+                            </ButtonWidget>
+                          </ItemTemplate>
+                        </ListPanel>
+                      </Children>
+                    </Widget>
+                  </Children>
+                </ScrollablePanel>
+                <ScrollbarWidget Id="LookPresetsScrollbar" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" AlignmentAxis="Vertical" Handle="LookPresetsScrollbarHandle" MaxValue="100" MinValue="0">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="4" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" AlphaFactor="0.2" />
+                    <ImageWidget Id="LookPresetsScrollbarHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="10" SuggestedWidth="8" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                  </Children>
+                </ScrollbarWidget>
+              </Children>
+            </Widget>
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="22" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="2">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="186" HeightSizePolicy="StretchToParent" Text="From material" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="184" HeightSizePolicy="StretchToParent" Text="becomes material" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="color (hex)" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+              </Children>
+            </ListPanel>
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="186" MarginBottom="4">
+              <Children>
+                <ScrollablePanel Id="LookRowsScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="LookRowsClipRect" InnerPanel="LookRowsClipRect\LookRowsListPanel" VerticalScrollbar="..\LookRowsScrollbar">
+                  <Children>
+                    <Widget Id="LookRowsClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true">
+                      <Children>
+                        <ListPanel Id="LookRowsListPanel" DataSource="{LookRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" ClipContents="true">
+                          <ItemTemplate>
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="3">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" SuggestedWidth="180" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="6">
+                                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@From" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="material on the pieces" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="The material name the pieces have now. Read Materials From Selection fills these in for you. A single * stands for every material that has no line of its own." /></Children>
+                                </Widget>
+                                <Widget WidthSizePolicy="Fixed" SuggestedWidth="178" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="6">
+                                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@To" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="keep" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="The material to use instead. Leave it empty to keep the material and only color it. The name has to be a real material; a name the game does not know is not checked here. A weighted list from an F8 preset (matA:4, matB:1) picks one per piece." /></Children>
+                                </Widget>
+                                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="4">
+                                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@Color" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="none" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Tint for the meshes that use this line's From material, as a hex color like #8a6f4d. Empty leaves their color alone. Type white to reset them to no tint." /></Children>
+                                </Widget>
+                                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="28" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteRemove">
+                                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="X" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Removes this line." /></Children>
+                                </ButtonWidget>
+                              </Children>
+                            </ListPanel>
+                          </ItemTemplate>
+                        </ListPanel>
+                      </Children>
+                    </Widget>
+                  </Children>
+                </ScrollablePanel>
+                <ScrollbarWidget Id="LookRowsScrollbar" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" AlignmentAxis="Vertical" Handle="LookRowsScrollbarHandle" MaxValue="100" MinValue="0">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="4" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" AlphaFactor="0.2" />
+                    <ImageWidget Id="LookRowsScrollbarHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="10" SuggestedWidth="8" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                  </Children>
+                </ScrollbarWidget>
+              </Children>
+            </Widget>
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="30" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+              <Children>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="130" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteAddLookRow" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Add Line" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Adds an empty line to type a From and a To material into." /></Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteReadLookMaterials">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Read Materials From Selection" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Lists every material used by the selected entities and their children (or by the last pile made here when nothing is selected) as From lines, most used first, up to 24. You then type only the replacements you want." /></Children>
+                </ButtonWidget>
+              </Children>
+            </ListPanel>
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="32" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+              <Children>
+                <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button" Command.Click="ExecuteApplyLook" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Apply To Selection / Last Pile" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Puts this look on things that already exist: the selected entities and everything under them, or the last pile made here when nothing is selected. A backup is taken first; the Undo button does not undo it. New piles and brush strokes get the look by themselves." /></Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="140" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#c9484eFF" Command.Click="ExecuteClearLook">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Clear Look" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Removes every line. Nothing already in the scene changes." /></Children>
+                </ButtonWidget>
+              </Children>
+            </ListPanel>
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="66" Text="@LookStatus" Brush="Popup.Description.Text" CanBreakWords="true" DoNotAcceptEvents="true" />
           </Children>
         </ListPanel>
       </Children>

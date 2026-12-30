@@ -1,0 +1,210 @@
+{
+  "Name": "Pile - Nord (CC88, Nord Frontline) - All",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#6a6562"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#6a6562"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "plank_d",
+      "ColorFactor": "#a48c8a"
+    },
+    {
+      "FromMaterial": "sturgia_wall_a",
+      "ToMaterial": "",
+      "ColorFactor": "#e2d2d1"
+    },
+    {
+      "FromMaterial": "sturgia_wall_c",
+      "ToMaterial": "",
+      "ColorFactor": "#e2d2d1"
+    },
+    {
+      "FromMaterial": "stone_desert_a_np",
+      "ToMaterial": "nord_terrain_rock",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "woodsection_a",
+      "ToMaterial": "plank_b",
+      "ColorFactor": "#ababab"
+    },
+    {
+      "FromMaterial": "woodsection_a_alpha",
+      "ToMaterial": "",
+      "ColorFactor": "#ababab"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#d3d3d3"
+    },
+    {
+      "FromMaterial": "wall_castle_a_detail",
+      "ToMaterial": "nord_terrain_rock",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#3d3d3d"
+    },
+    {
+      "FromMaterial": "empire_wall_b",
+      "ToMaterial": "roman_hippodrome_wall_a",
+      "ColorFactor": "#c4cad3"
+    },
+    {
+      "FromMaterial": "empire_wall_inside",
+      "ToMaterial": "nord_terrain_rock",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "adobe_wall_1",
+      "ToMaterial": "roman_hippodrome_wall_a",
+      "ColorFactor": "#c4cad2"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#d7d7d7"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#a8998f"
+    },
+    {
+      "FromMaterial": "lights_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a8998f"
+    },
+    {
+      "FromMaterial": "sturgia_shield_a",
+      "ToMaterial": "sturgia_shield_b2",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "burned_wood_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "adobe_wall_relief",
+      "ToMaterial": "roman_hippodrome_wall_b",
+      "ColorFactor": "#c4cad2"
+    },
+    {
+      "FromMaterial": "roof_normal_np",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "lights_b",
+      "ToMaterial": "",
+      "ColorFactor": "#000000"
+    },
+    {
+      "FromMaterial": "empire_wall_brick",
+      "ToMaterial": "",
+      "ColorFactor": "#e4b9aa"
+    },
+    {
+      "FromMaterial": "stone_wall_11",
+      "ToMaterial": "",
+      "ColorFactor": "#e4b9aa"
+    },
+    {
+      "FromMaterial": "empire_gatehouse_floor",
+      "ToMaterial": "roman_hippodrome_floor",
+      "ColorFactor": "#e4b9aa"
+    },
+    {
+      "FromMaterial": "wall_bottom_dirt",
+      "ToMaterial": "",
+      "ColorFactor": "#e4b9aa"
+    },
+    {
+      "FromMaterial": "rubble_stone",
+      "ToMaterial": "terrain_ground_grass_stone_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_aqueduct_leakings",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "desert_border_mat_c",
+      "ToMaterial": "outer_ls_05_im",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "tent_vlandia_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffddb3"
+    },
+    {
+      "FromMaterial": "timber_frame",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    },
+    {
+      "FromMaterial": "trunk_d",
+      "ToMaterial": "bark_d",
+      "ColorFactor": "#383838"
+    },
+    {
+      "FromMaterial": "woodends_a",
+      "ToMaterial": "",
+      "ColorFactor": "#818181"
+    },
+    {
+      "FromMaterial": "trunks_d",
+      "ToMaterial": "",
+      "ColorFactor": "#818181"
+    },
+    {
+      "FromMaterial": "plank_floor_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    },
+    {
+      "FromMaterial": "plank_floor_a_bleached",
+      "ToMaterial": "",
+      "ColorFactor": "#a5a5a5"
+    },
+    {
+      "FromMaterial": "kitchen",
+      "ToMaterial": "",
+      "ColorFactor": "#78706f"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "all"
+  ]
+}

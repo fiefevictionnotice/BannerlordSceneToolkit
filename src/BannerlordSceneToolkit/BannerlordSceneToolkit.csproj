@@ -148,6 +148,7 @@
       <BrushFiles Include="$(MSBuildProjectDirectory)\PrefabCreatorTool\GUI\Brushes\*.xml" />
 
       <ReferenceDataFiles Include="$(MSBuildProjectDirectory)\MaterialSwapTool\ReferenceData\*.*" />
+      <MeshShapeFiles Include="$(MSBuildProjectDirectory)\PrefabSwapperTool\MeshShapes\*.bshape" />
       <BuiltInPresetFiles Include="$(MSBuildProjectDirectory)\MaterialSwapTool\Presets\BuiltIn\*.json" Condition="Exists('$(MSBuildProjectDirectory)\MaterialSwapTool\Presets\BuiltIn')" />
       <!-- Entity/scene prefabs (game_entity definitions) - only MaterialSwapTool ships any. -->
       <EntityPrefabFiles Include="$(MSBuildProjectDirectory)\MaterialSwapTool\Prefabs\*.xml" Condition="Exists('$(MSBuildProjectDirectory)\MaterialSwapTool\Prefabs')" />
@@ -157,6 +158,7 @@
     <Copy SourceFiles="@(PrefabFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\GUI\Prefabs" />
     <Copy SourceFiles="@(BrushFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\GUI\Brushes" Condition="'@(BrushFiles)' != ''" />
     <Copy SourceFiles="@(ReferenceDataFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\ReferenceData" />
+    <Copy SourceFiles="@(MeshShapeFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\MeshShapes" SkipUnchangedFiles="true" Condition="'@(MeshShapeFiles)' != ''" />
     <Copy SourceFiles="@(BuiltInPresetFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\Presets\BuiltIn" Condition="'@(BuiltInPresetFiles)' != ''" />
     <Copy SourceFiles="@(EntityPrefabFiles)" DestinationFolder="$(BannerlordDir)\Modules\BannerlordSceneToolkit\Prefabs" Condition="'@(EntityPrefabFiles)' != ''" />
 

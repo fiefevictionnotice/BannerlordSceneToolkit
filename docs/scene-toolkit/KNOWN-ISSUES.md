@@ -162,6 +162,19 @@ test yet:
   maps was ever loaded by an MP client with the link still live is not known; if one was and
   it loaded, the hypothesis is wrong.
 
+## Editor crash while deleting decals in CC_95_battle (2026-12-29 01:54, cause NOT proven)
+
+- Access violation in TaleWorlds.Native.dll (`WotsMainNativeCoreCLR+0x3853ca`, `call [rax+0A8h]` with rax = 0) on
+  a native worker thread. The code walks a list of `rglIntrusive_ptr` objects at `[entity+188h]` and calls a
+  virtual function on one whose first 8 bytes are zero, i.e. an object already destroyed. Main thread was idle.
+  No toolkit or managed code on the crashing thread.
+- Timeline from the logs: 01:52:25 save; 01:52:12 and 01:52:35 shift-drag copies (watcher "duplicate detected");
+  01:53:41 Origin to Anchor on a `fief_battania_house_01` copy (27 children); 01:53:50-52 fourteen outliner
+  refreshes in 2.5 s (the deletes); log ends 01:53:59.
+- Second crash on delete in CC_95 in four days (see CHANGELOG 2026-12-25, crash in the Qt entity tree). Both
+  came shortly after toolkit work on the same parent. Not proven to be related.
+- Dump: `C:\ProgramData\Mount and Blade II Bannerlord\crashes\2026-12-29_07.54.29`.
+
 ## Open questions for the user
 
 - **FiefMaps is deselected in the launcher**, which is why it does not appear in the

@@ -1,5 +1,388 @@
 # Changelog
 
+## 2026-12-30 - v0.10.0 preparation (NOT deployed: editor open; compiles)
+
+- Settle with Supports: Separate Things now warns in the status line when a piece could not be
+  tipped onto a second thing (Max Lean reached or it kept slipping off), and says when only one
+  thing was under it. Before, this was only in the log.
+- Built-in pile looks (module `Presets\BuiltIn`): Pile - CC74 / CC95 / Desert / Nord / Winter, each as
+  Wood and All, Empire Wood (planks_6 #c1ac8f), Wood Tint 1 to 6. The siege looks are not shipped.
+- Version v0.10.0; README quick FAQ with install steps and shortcuts; F3 / F4 in the hotkey tables.
+
+## 2026-12-30 - Brush and Pick 2 Points aim at outer meshes (deployed 2026-12-30 02:50; scripted strokes in ct_winter: 48 pieces on two outermesh_012 slopes, none below the surface, checked against an independent height calculation and a screenshot; real mouse not tested)
+
+- `ScatterBrush.TryCursor` and `SurfaceBelow` also ask the baked outer mesh surfaces
+  (`MeshShapes.RayCast` / `TopBelow`): the mouse ray is marched over each surface as a height
+  field and the nearer of that and the engine's hit wins. The scene's outer meshes are listed
+  again every 10 s while in use.
+
+## 2026-12-30 - Settle onto outer meshes (deployed 2026-12-30; scripted test in ct_winter)
+
+- The engine only ray-tests collision bodies; outer meshes have none. Their LOD 0 triangles are
+  now baked from the asset packages into `.bshape` files (`Tools/MeshShapes/Bake-MeshShapes.ps1`,
+  152 Native meshes, 7.7 MB, in `PrefabSwapperTool/MeshShapes`, deployed to `<module>\MeshShapes`).
+  `MeshShapes.cs` loads them, places them in the world by the entity frame and answers vertical
+  rays from a flat grid. Used by `World.SupportAt` (Drop / Settle / Pile / generated piles) and
+  by Scatter Area, for any part without collision whose metamesh has a file, regardless of the
+  Bodyless setting.
+- Tested: barrels dropped over outermesh_012 (rotated, non-uniform scale) rest on its slope
+  ("its outer mesh surface"), Settle tilts on it; a piece starting below the surface goes to
+  the terrain (things above a piece are ignored, as before).
+- Not covered: the brush cursor and Pick 2 Points (engine raycast), custom outer meshes
+  without a baked file.
+- Test results for the batch below: end-to-end fit laid 3 poles ending at 2 / 4 / 6 m of a 6 m
+  line (keep shape and stretch); Separate Things put a pole on rack + terrain, fell back for a
+  shovel and a pickaxe (Max Lean 60 reached) and for a crate on bare ground. Esc guard and the
+  preset list were only checked on a screenshot, not by key press or click.
+
+## 2026-12-30 - End-to-end fit, separate supports, Esc guard, F3 look preset list (deployed 2026-12-30 02:20; scripted tests passed, see below)
+
+- F4 Align + Snap + Resize, several pieces: new toggle "Several: End To End / Each Fills Line"
+  (default End To End). End to end = one size change for all, laid box end to box end in the
+  order they lie along the line (`PlacementEngine.FitEndToEnd`).
+- F4 Settle: new toggle "Supports: Any / Separate Things" (default Any). Separate Things needs
+  contacts on two different entities (terrain is one). Samples now carry the owner of their
+  support. Falls back to the ordinary contact settle when only one thing is below or the second
+  cannot be reached.
+- Esc used to cancel Pick 2 Points also closed every open panel: new `EscGuard`, asked by all
+  30 panel layers before they close on Esc.
+- F3 Pile Look fly-out: clickable preset list (pile looks first, then F8 presets), filtered by
+  the name box. Load/Save buttons unchanged.
+- Docs: Settle Children only opens empty parents (no mesh, no collision), direct children only;
+  houses and towers move as one piece.
+
+## 2026-12-30 - F3 rows have their own size box (deployed 2026-12-30 02:06; not tested in the editor)
+
+- Each Pile Generator row has a size box after its count: blank = the pile's Scale box, `1.5`
+  or `0.8-1.2` = that row only. Used by Generate, Scatter Area and the brush; saved with the
+  recipe (`PileEntry.Scale`). A bad value is refused with the row named.
+
+## 2026-12-30 - Scatter Area scatters onto the selection, not its bounding box (deployed 2026-12-30 02:06; not tested in the editor)
+
+- Scatter Area used to pick random spots inside the combined world box of the selection and
+  land pieces on whatever was there, terrain included. It now asks the selected entities
+  (and their children) whether one of them is under the spot: collision where a part has it,
+  the oriented bounding box where it has none. New `PlacementEngine.Surface`; spots are drawn
+  per part by area, 40 tries per piece. A piece that is not snapped now sits on the surface
+  instead of at half the height of the box.
+
+## 2026-12-30 - Closing F5 no longer closes the F3 Pile Generator (deployed 2026-12-30 02:06; not tested in the editor)
+
+- The Pile Generator used to open only from a button on F5, so closing F5 closed it too.
+  It has its own F3 key now, so `PrefabCreatorLayer.Close` no longer closes it. The texture
+  set, pairing and family browsers still close with F5.
+
+## 2026-12-30 - Crash guard: Shift+End froze the editor (deployed 2026-12-30 02:06; not tested in the editor)
+
+- 00:19, CC_88_battle_testing, second Shift+End on 9 sturgia_castle_log_a: access violation at 0xf8 inside the native `GetLocalBoundingBox`,
+  called from `PlacementEngine.Part.From` (stack from a snapshot of the frozen process; entity pointer was valid). Why that entity had no box is not known.
+- The read now sits in `SafeLocalBox` with HandleProcessCorruptedStateExceptions: the piece is skipped and a warning logged.
+- Whether the catch really fires for this engine fault has not been reproduced.
+
+## 2026-12-29 - F4 To Ground leans a piece that rests on an entity (deployed 23:42; untested)
+
+- Reported (CC_88_battle_testing, shovel on weapon_rack_a): Settle left the shovel only on the rack, To Ground only on the terrain.
+- Log: both counted contacts were on the rack, so Settle stopped at once; To Ground then moved it straight down through the rack.
+- To Ground now keeps the contact on the entity and swings the far end down to the terrain (up to 85 degrees); straight push only when that fails or the piece rests on terrain.
+- Not changed: Settle still counts two contacts on the same object as two.
+- Fix: To Ground ran after the Align / Snap / Distribute / Resize buttons too and pulled aligned pieces to the terrain. It now runs only after Drop, Settle and Pile.
+
+## 2026-12-29 - F4 Align + Snap + Resize (deployed 22:41; untested)
+
+- New button: aligns the piece, then resizes it so its box spans the two line points. Toggle Resize: Keep Shape / Stretch Length.
+- Shortcut Shift+Home (not checked against native editor keys).
+- Defaults changed: Settle: 3 Contacts, Bodyless: Ignore.
+
+## 2026-12-29 - F4 Pick 2 Points: only Esc cancels (deployed 22:18; not tested)
+
+- Right click no longer cancels the pick, because right mouse is used to move the view while picking.
+
+## 2026-12-29 - Pile Look, pile scale, child settling, To Ground %, pile selection (deployed about 21:50; scripted tests only)
+
+- **F3 Pile Look** (button under Generate opens a column on the right): one line per material for the whole pile -
+  From, becomes, color (hex). Empty "becomes" keeps the material; From `*` covers every other material. Read Materials
+  From Selection, Apply To Selection / Last Pile (backup first, not undoable). Used by Generate and the brush, saved in
+  the recipe. The per-row Texture sets still work and are applied first.
+- **Look presets shared with F8**: Load walks through every Material Swap preset plus saved pile looks (name search);
+  Save writes a preset tagged `pile-look`. The F8 preset browser hides those unless "Pile Looks (F3)" is set to Shown.
+  Save will not overwrite an F8 preset. Weighted F8 targets pick one material per piece.
+- **F3 Scale** box (one number or a-b) for single piles and the brush; saved in the recipe. Brush default is now 1.
+- **F3 / F4 Select Pile + Brush Pieces**.
+- **F4 Parents: Move As One / Settle Children**, with a warning when an empty parent with more than 10 children is
+  moved as one piece.
+- **F4 To Ground %**: after Drop / Settle / Pile, that share of pieces is pushed down into the terrain (terrain only).
+- **F4 Pile Button Spin**: renamed, tooltip says it is for the Pile button only. Pile Radius box widened.
+- Fix: F3 used a stale selection when F5 was closed (its selection cache was only refreshed by the F5 window).
+- Tested by script in ct_winter (generate with scale and look, brush stroke, child settle, To Ground 100% -> 0 floating,
+  selection of 38 pieces, look read / apply / save / load, 39 presets walked). Not tested: real clicks, the F8 browser
+  button on screen, recipe save and reload of scale + look.
+
+## 2026-12-29 - Brush: "Lands On: Everything / Terrain Only" (deployed 21:12, tested by script)
+
+- Reported: floor entities painted with the brush land on each other and tip away from the terrain.
+- New button in the Brush part. Terrain Only: painted pieces ignore every entity (collision, props, each other) and rest
+  on the terrain; Land: Settle follows the slope, Upright stays level. One random spot per piece instead of lowest-of-four.
+- Test (ct_winter, 16 carpets per stroke): Everything stacked them up to 1 m high; Terrain Only left all 16 on the ground.
+- Engine: `PlacementEngine.Options.TerrainOnly` (empties the support list; the piece's own underside is still measured).
+
+## 2026-12-29 - Brush: resize with [ and ], Radius box, live number boxes (deployed 21:12; keys and typing untested by hand)
+
+- The brush had no size control of its own: it used Scatter Radius and only read it when switched on.
+- New **Radius** box in the Brush part (same value as Scatter Radius).
+- **[** shrinks and **]** grows the brush while it is on (about 15% a press, at least 0.1 m, hold to repeat, 0.1-100 m).
+  The boxes and the status line show the new radius.
+- Radius, Per Stamp and Scale now apply as you type while the brush is on; a half-typed value is ignored.
+- Unchecked: whether [ or ] is also a native editor shortcut.
+
+## 2026-12-29 - Crash fix: un-isolate (H / Shift+O) on a scene with a 64+ character tag (deployed 19:55, tested)
+
+- Cause (crash dump, 19:52): `IsolationManager.Unhide` -> `GameEntity.RemoveTag` -> native `strcpy_s` into a 64-byte slot,
+  0xC0000409. Same bug as 2026-12-07. CC_88_battle still holds two entities tagged
+  `distributed_fief_quarry_scaffold_mod_04x_ramp_small_alt_mirrored` (64 characters).
+- New `SafeTags.HasLongTag(entity)` and `SafeTags.Remove(entity, tag)`: the toolkit no longer calls RemoveTag on an entity
+  that carries a 64+ character tag (it logs `[SafeTags] did NOT remove tag ...` instead). All 8 RemoveTag call sites use it
+  (Isolate, undo of tags, the Live Scene Checks tag clean-ups, Solidify).
+- Isolate no longer adds its `mst_isolated` tag to such an entity (it is still hidden and restored from memory; it only
+  will not survive a reload while isolated).
+- Tested in CC_88_battle_backuptag (still has the long tag): isolate / un-isolate twice, 20,572 entities hidden and restored,
+  the 2 long-tag entities reported as "could not be tagged", no crash. Test hook command `isolate` added.
+- The tag was also shortened in the saved `BannerlordSceneToolkit\SceneObj\CC_88_battle\scene.xscene` (to
+  `distributed_fief_quarry_scaffold_ramp_small_alt_mirrored`; backup in BannerlordModArchive\scene-backups).
+
+## 2026-12-29 - F5: Help button replaces the Pile Generator button (deployed; not yet looked at in an editor)
+
+- The green Pile Generator button is gone from the Prefab Creator panel (the tool is on F3). Panel height 1116 -> 1078.
+- New **Help** button at the top right of the F5 title bar, like the Documentation buttons on F7 / F8. It calls the
+  new `DocumentationLayer.ShowTopics(...)`, which opens the Documentation window with the named pages moved to the
+  top (`DocumentationVM.BringToTop`): "Prefab Creator (F5)" unfolded, "Pile Generator (F3)" right under it.
+- The Prefab Creator page now starts by saying where the Pile Generator went and what is on the panel top to
+  bottom; the old sentence saying this panel has no Documentation button is removed.
+- Not looked at in an editor yet: the button's place in the title bar and the reordered topic list.
+
+## 2026-12-29 - Pile Generator on F3, folding panel (deployed 2026-12-29, looked at in screenshots; never clicked by hand)
+
+- **F3** opens the Pile Generator (plain F3 only; hotkey in `PrefabCreatorTool/Patches/MBEditorTickPatch.cs`). The
+  button on the Prefab Creator stays. Whether the editor itself uses F3 was not checked. Title is now
+  "Pile Generator (F3)".
+- The panel was 1508 tall. It is now as tall as what it shows: 430 with everything folded and no rows.
+  - Row list: one row per entry up to six (57 each), then it scrolls (`PileGeneratorLayer.SizeEntryList`).
+  - Three folding parts behind header buttons: Brush; Tag, Random Rotation, Saved Physics; Saved Recipes (count
+    shown). State is kept in `Documents\Mount and Blade II Bannerlord\PrefabCreatorTool\pile_panel_sections.txt`.
+    The Brush part is forced open while the brush is on; folding it switches the brush off.
+  - The 72-high help paragraph moved into the title bar's hover hint. The recipe list is 240 high (was 300).
+  - Order is now: rows, Add Entry, mode, radius / anchor, Generate / Re-Settle / Undo, status, then the folds.
+- Two things learned: a root widget with `HeightSizePolicy="CoverChildren"` did not shrink (the frame ran to the
+  bottom of the screen), so the height is computed in the layer from the row heights; and the panel is centred on
+  its position, so its offset is shifted by half of each height change to keep the title bar still.
+- A widget with `IsVisible` false takes no room in a vertical ListPanel (seen in screenshots).
+- Fault made and fixed while doing this: moving a block cut a multi-line XML comment in half; the tail became
+  loose text under `<Children>` and the panel failed to open with a NullReferenceException in
+  `WidgetTemplate.LoadAttributeCollection`. Comments are ignored by the loader, loose text is not. The build's
+  XML check does not catch it.
+- Checked in a test editor: four fold states screenshot, a generated pile (12 of 12 landed) and a brush stroke
+  (12 pieces) after the change.
+- Also in this build: the F4 title reads "Placement: Align and Drop (F4)", and after Drop / Settle of ONE piece the
+  status line says what it is resting on and whether its own shape came from collision or its bounding box
+  (`PlacementEngine.RestingOn`), added after a sword appeared to hover over a rack with scythes on it.
+- Previous source and DLL: `...-20261229-before-f3-pile`.
+
+## 2026-12-29 - F4 Settle: 2 Contacts / 3 Contacts modes (deployed 2026-12-29, tested by script)
+
+- New cycle button on the F4 panel, **Settle: Balanced / 2 Contacts / 3 Contacts** (`PlacementActions.SettleContacts`,
+  `Options.MinContacts`, `PlacementEngine.SettleToContacts`). Asked for after a tool aligned to a ground-to-beam
+  line on a weapon rack ended touching in one place only.
+- Balanced is the old rule (stop when the middle is over the support). The new modes ignore balance: with one
+  contact the piece turns about it toward its own middle (or, balanced on the point, whichever way is shortest);
+  with two it turns about the line through both. 12 degrees a pass at most, 90 % of the estimated angle, close
+  8 cm grid, up to 48 passes, no sliding. Contacts count as separate when at least 12 % of the piece's size
+  apart (8 cm minimum); a third must be that far off the line through the first two.
+- Max Lean limits the turn from the starting pose; past it the best pose found is kept and the status line says
+  how it stopped ("Max Lean 50 reached", "nothing else within reach to rest on").
+- Tested with `weapon_rack_a`: line picked from the ground to the beam top, tool aligned + snapped, then settled.
+  `bd_pickaxe_a` at 51 and 41 degrees: 2 contacts after 4 passes (turned 12 and 25 degrees), no floating, one
+  4.6 cm single-sample graze. 3 Contacts: one pickaxe rolled over to a third contact (20 passes), the other
+  had nothing to reach. Repeating 2 Contacts moved nothing; undo restored.
+- Limits measured: `shovel` (1.3 m, no collision body, shorter than the 1.23 m beam is high at that lean) went
+  under the beam and stopped at Max Lean with one contact: contacts are only found from above, so leaning
+  against the side of something is not seen. The panel button was not clicked for real.
+- Previous source and DLL: `...-20261229-before-contacts`.
+
+## 2026-12-29 - F4: set the line with two clicks (deployed 2026-12-29, clicks simulated by script; never clicked with a real mouse)
+
+- New **Pick 2 Points** button on the F4 panel (`PlacementActions.BeginPickLine` / `TickPick` / `PickPoint`). The
+  next two left clicks in the scene are the ends of the line, read as the point under the cursor on terrain or
+  collision (`ScatterBrush.TryCursor`). No empties are created. Ctrl+F4 with nothing selected starts it too.
+- Helpers while picking: the Line text on the panel says which click it is waiting for, the button reads Cancel
+  Picking, a green marker follows the cursor, the first end gets a yellow marker and a line stretches from it to
+  the cursor. Right click or Esc cancels. A second click on the same spot is refused with a message.
+- The clicks also reach the editor and select what was clicked, so the selection from before picking is put back
+  a quarter second after the last click. Clicks on the F4 panel itself are ignored (`PanelFocus.IsMouseOver`).
+- Same check added to the scatter brush: it does not paint while the mouse is over the Pile Generator panel.
+- Tested through the hook (`pickline do=begin`, `pickline x= y= z=`): stages and messages, same-point refusal,
+  line 6.73 m set from two points, Align + Snap of three crates onto it, cancel. Screenshot mid-pick showed the
+  prompt, the marker and the stretched line. The mouse-click path, Esc / right click, the selection restore and
+  the over-panel check were not exercised.
+- In-editor docs: Placement topic. Previous source and DLL: `...-20261229-before-pickline`.
+
+## 2026-12-29 - Scatter brush on the Pile Generator panel (deployed 2026-12-29, strokes tested by script; never painted with a real mouse)
+
+- New Brush row on the Pile Generator panel (F5): Per Stamp, Scale, Paint Key, Land, Collision, Brush On/Off.
+  Hold the paint key and move the mouse; the panel's rows are thrown down inside a ring of Scatter Radius.
+  Code: `PrefabSwapperTool/Core/ScatterBrush.cs`, written for this toolkit; the buttons are in
+  `PileGeneratorVM` / `PileGeneratorPanel.xml`, the per-frame call in `PrefabCreatorTool/Patches/MBEditorTickPatch.cs`.
+- Built from existing parts: the cursor is `SceneView.TranslateMouse` plus a scene raycast; pieces are made by
+  `PileGenerator.CreatePiece` (new public wrapper, so texture sets and Physics: Delete work as in a pile); each
+  lands with `PlacementEngine.LandOne`; one stroke is one `EditUndo.CaptureCreated` step under a `Brush_` anchor.
+- Row count = weight. Each piece goes to the lowest of four random spots in the ring and starts 30 cm above the
+  highest thing around that spot, looking at most 3 m above the surface under the cursor.
+- Paint key is Left Ctrl, Left Alt, B or Middle Mouse. With Ctrl or Alt painting starts after 0.15 s and stops
+  when another key or mouse button is pressed. Whether the editor already uses any of these is not checked.
+- Measured with the hook's `brush_line` (a stroke walked along a line, no mouse) and `check`: flat ground at
+  scale 0.8-1.2, 30 barrels at scale 1.3 in 3 m, Upright mode, a stroke over three crates and a table, a 16
+  degree slope. No piece overlapping by more than a one-sample side graze; largest gap 5 cm. About 20 ms a piece.
+- Faults these tests found, fixed: the last close-grid lift raised a piece by the full depth of a side graze
+  (a barrel a barrel-height in the air; now only cuts under 15 cm are lifted, which changes F4 and the Pile
+  Generator too); one spot per piece stacked 30 barrels 6 m high; a piece started inside a stack taller than
+  its start height and stayed 10 cm sunk.
+- Not done: an eraser; the brush does not notice the mouse being over a panel; settings are not saved.
+- Hook commands added: `brush_cursor`, `brush_set`, `brush_line`, `pick`, `pilepanel`.
+- In-editor docs: Pile Generator topic, BRUSH paragraph. README: one line under F5.
+- Previous source: `BannerlordModArchive\src-backups\BannerlordSceneToolkit-src-20261229-before-brush`.
+  Previous DLL: `BannerlordModArchive\dll-backups\BannerlordSceneToolkit.dll.20261229-before-brush`.
+
+## 2026-12-29 - Pile Generator lands pieces with the F4 engine (deployed 2026-12-29, tested by script, not by hand)
+
+- Snap in the Pile Generator (`PrefabCreatorTool/Core/PileGenerator.cs`) no longer casts one ray per piece and
+  puts the origin on the hit. Each snapped piece is created at its scatter spot, lifted, and landed by
+  `PlacementEngine.LandOne` (the F4 Settle). Single Pile starts pieces from the top of the centre entity, Scatter
+  Area from the top of the selected floor; both rise as the pile grows. Scatter Area still uses the ray to decide
+  whether a random spot has floor under it. Re-Settle now calls `PlacementEngine.Drop` with tilt.
+- The old code is kept: it is the fallback for a piece the engine cannot measure (none in the tests), and
+  `PileGenerator.UseLegacySnap = true` switches everything back. There is no button for that flag.
+- Measured in `ct_winter` with the hook's `check`, same recipe and radius, old against new. 16 pieces (crates,
+  sacks, barrels, two upright 5 m poles), radius 1.5: old 16 of 17 overlapping, poles 1.85 m into the ground;
+  new none overlapping. 18 pieces without poles: old 18 of 19 overlapping, up to 1.16 m; new none. New on a
+  16 degree slope and at radius 3: none overlapping. Largest gap under any new piece 7 cm. Re-Settle run twice
+  on a new pile changed nothing. Generation takes 210 to 320 ms for 16 to 18 pieces (old: 2 to 10 ms).
+- Engine faults these tests found, fixed in `PlacementEngine.cs` (they applied to F4 too):
+  - A body with no underside face (`bd_pole_3m`) was measured only where a ray from below happened to hit, so an
+    upright pole sank 0.3 to 1 m. Each sample now also asks from above whether the body is there, and uses the
+    box where there is no real underside.
+  - The working grid was 20 cm; a crate fell through an upright 28 cm pole between samples. Now 10 cm.
+  - The slide distance was taken from the tipped pose (a pole jumped 2.3 m). Now from the flat pose, each slide
+    half as long again as the first.
+  - A piece that slid left the area whose neighbours were known and fell through them (two crates in one place).
+    The area now covers the furthest a piece can slide.
+  - A piece left flat at the lean limit skipped the last close-grid lift.
+- Hook commands added: `pilegen list=prefab:count,... radius= legacy= area= nophys=`, `resettle`.
+- In-editor docs: Pile Generator topic, Snap and Re-Settle paragraphs.
+- Previous source: `BannerlordModArchive\src-backups\BannerlordSceneToolkit-src-20261229-before-pilegen-rework`
+  (three files). Previous DLL: `BannerlordModArchive\dll-backups\BannerlordSceneToolkit.dll.20261229-before-pilegen-rework`.
+
+## 2026-12-29 - F4 Placement panel: line alignment, Drop, Settle, Pile (deployed 2026-12-29, tested in a test editor through a script, not by hand)
+
+- New panel on **F4** (`PrefabSwapperTool/GUI/PlacementLayer.cs`, `PlacementVM.cs`, `Prefabs/PlacementPanel.xml`;
+  logic in `Core/PlacementEngine.cs`, entry points shared with the hotkeys in `Core/PlacementActions.cs`). It rides
+  on the Prefab Swapper tick patch, so it follows that tool's toggle.
+- **Line**: Set Line From Selection (two or more entities: the two origins furthest apart; one entity: its long
+  side), then Align, Align + Snap, Snap Only, Distribute. Options: axis (longest side / X / Y / Z), Keep Upright,
+  Hold By origin or box center. The stored line is drawn in the viewport.
+- **Drop / Settle / Pile**: pieces fall onto terrain, collision bodies and each other. Settle tips a piece until
+  its middle is above what it rests on; a piece that would lean past Max Lean slides off the edge and falls again.
+  Pile throws the selection onto one spot, each piece taking the lowest of several random spots.
+- Hotkeys with the panel closed: Ctrl+F4 set line, Shift+F4 align, Ctrl+Shift+F4 align + snap, Shift+End settle,
+  Ctrl+End drop, Ctrl+Shift+End pile. Not checked against the editor's own key bindings.
+- Why the retired Snap to Surface / Snap Into Pile (`RaycastPlacement.cs`) fell short, found by reading it and by
+  measuring in the editor: one ray at the origin only; the origin, not the underside, was put on the surface; the
+  ignore-self argument was never used, so a prop with a body landed on its own top; the tilt came from three rays
+  15 cm apart. The new code samples the piece's underside and what is under it on a grid across the footprint.
+- Engine facts measured for this: `GameEntity.RayHitEntity` and the scene raycasts test collision bodies only,
+  never visible meshes, and there is no API to read mesh triangles; a prop without a body is therefore treated as
+  its oriented bounding box. A scene raycast cannot skip one entity, and a ray restarted inside a body reports a
+  hit at distance zero; every solid is asked individually instead. A parent's local bounding box includes its
+  children. A body moved with `SetGlobalFrame` answers rays at its new place in the same frame.
+- Tested in `ct_winter` (12,987 top-level entities) through the file hook below: crate to terrain, crate on
+  crate, overhanging crate slides off, crate on a body-less barrel, pole level across two crates, pole leaning
+  from one crate to the ground, 16-piece pile, 16 degree slope, group drop, composite prefab as piece and as
+  support, align / snap / distribute checked against the line's numbers, undo. 10 to 45 ms per operation.
+- Three faults found by the test check and fixed before the last deploy: pieces of the same operation that had
+  not fallen yet were catching others (a pole landed on crates still hanging in the air and was left floating at
+  z 7); the working grid, at most 11 samples a side, let a leaning 5 m pole cut 10 cm into a barrel rim (a last
+  pass on an 8 cm grid now lifts it out); a piece that slid off an edge is put back at its starting height
+  before it falls again.
+- Measured on four 15-piece runs (crates, sacks, barrels, 5 m poles; one run onto a table) with the hook's
+  `check` command, which compares every piece's height span against every other piece and the terrain on an
+  8 cm grid: no piece floating in the three piles; overlaps only where two sides graze, one 7 cm sample wide.
+  Settle in place left one crate 5 cm above its support. Side overlaps narrower than about 8 cm are not seen.
+- Test hook `Core/PlacementTestHook.cs`: runs these operations from a command file. Off unless
+  `placement_testhook.on` exists in `Documents\Mount and Blade II Bannerlord\BannerlordSceneToolkit` at start.
+- Not done: picking the line's ends by clicking in the viewport; the settings are not saved between sessions.
+- Previous source: `BannerlordModArchive\src-backups\BannerlordSceneToolkit-src-20261229-before-f4-placement`.
+  Previous DLL: `BannerlordModArchive\dll-backups\BannerlordSceneToolkit.dll.20261229-before-f4-placement`.
+
+## 2026-12-29 - Reparent, Save Scale button; Mirror keeps skew when a selection mixes flipped and unflipped pieces (deployed 2026-12-29, untested in editor)
+
+- New F6 button **Reparent, Save Scale** (Undo row; `PrefabSwapperVM.ExecuteReparentSaveScale`,
+  `PrefabDistributor.RemoveParentScale`). Each selected parent with scale becomes an unscaled empty at the same
+  position and heading; every direct child keeps its exact world frame (the scale moves into the children). Done
+  in place: the parent keeps its name, tags and place in the outliner, nothing is created or deleted. A parent
+  with its own mesh or script is skipped. A flipped parent stays flipped. Undo with Undo Last Rotation.
+- Same day, first real use (a villa prefab renamed `asdasd`): the button did nothing, because a parent with its
+  own mesh or script was skipped. Those parents now get a new unscaled empty `<name>_Reparented` at the same
+  position and heading, and the old parent and its children move under it with their world frames kept. No undo
+  step for that case. Deployed at the next editor close the same night; untested in editor.
+- Mirror, second fix. The 12-28 fix flipped the reference basis whenever a piece was skewed. Mirroring
+  `fief_battania_house_01` together with its `_Mirrored` twin (reference already flipped, copies of both
+  handedness) gave a right-handed anchor over 96 flipped copies; 38 lost their skew on save. The anchor's
+  handedness is now set from the skewed copies, and when one run has skewed copies of both kinds the flipped
+  ones go under a second anchor `<name>_Flipped` (`DistributeResult.ExtraAnchorEntity`, removed by undo too).
+- CC_95_battle scene rewritten on disk with the editor closed
+  (`Documents\Claude\scenetoolkit_mirror_repair_2026-12-28\unscale_parents.py`): scale taken off the
+  `fief_battania_house_01` and `_Mirrored` parents, `_Mirroredx2` rebuilt from the pieces it was copied from, its
+  96 flipped pieces moved under a new `fief_battania_house_01_Mirroredx3`. Backup of the scene folders before
+  the rewrite: same folder, `cc_95_battle_backup_20261229-0044`.
+- In-editor docs: two paragraphs added to the F6 extras topic.
+- Previous source: `BannerlordModArchive\src-backups\*.20261229-before-reparent-button`. Previous DLL:
+  `BannerlordModArchive\dll-backups\BannerlordSceneToolkit.dll.20261229-before-reparent-button`.
+
+## 2026-12-28 - Mirror keeps skewed pieces after save + reload (deployed 2026-12-28 23:49, untested in editor)
+
+- Report (CC_95_battle, `fief_battania_house_01` mirrored from the Distribution panel): every
+  `module_european_house_rooftop_end` looked right after the mirror and changed completely after save + reload.
+- Cause: the house parent is scaled 1.045 x 0.838 x 0.230, so its tilted children are skewed in world space
+  (stored as `non_orthogonal_rotation_mat`). Mirror put the copies under a plain anchor with flipped local
+  frames. The scene file stores a skewed frame or a flipped one (negative scale + `rotation_euler`), not both on
+  one entity, so the skew was dropped on save. 22 of the 98 pieces were affected. Checked 36 saved scenes:
+  thousands of skewed entities, hundreds of flipped ones, none that are both; skewed children under a flipped
+  parent do exist (CC_88, CC_76).
+- Fix (`PrefabDistributor.MirrorGroup`, `CreateAnchorAndAdopt`): when any mirrored piece is skewed, the anchor
+  takes the flip (unit length) and the pieces under it get right-handed local frames, skew included. Mirrors with
+  no skewed piece are unchanged.
+- Not checked in the editor: how pieces render live under a flipped anchor before a reload.
+- The copy already saved in CC_95_battle was repaired on disk 2026-12-28 23:44 with `Documents\Claude\scenetoolkit_mirror_repair_2026-12-28\repair_mirror.py`.
+- Previous source: `BannerlordModArchive\src-backups\PrefabDistributor.cs.20261228-before-skewed-mirror`.
+
+## 2026-12-25 - Transform watcher no longer reads a click as a shift-drag copy (deployed 2026-12-25 01:20, untested in editor)
+
+- Editor crash (access violation in TaleWorlds.Native.dll, in the Qt entity tree while it was laying itself out:
+  `QTreeView::doItemsLayout` -> `QSortFilterProxyModel::data` -> bad pointer) in CC_95_battle a few seconds after
+  deleting something inside the `fief_blockout_assets` parent. Dump kept in
+  `Documents\Claude\crash-keep\2026-12-25_cc95_tree_delete`.
+- Found in tool.log: `ManipulationWatcher.LooksLikeDuplicate` treated ANY change to a different selection whose
+  old entities had not moved as a shift-drag copy. A plain click from one entity to another, or the selection
+  going from a prefab child to its parent, logged "duplicate detected", recorded a false "Copy + move" (40-58 m
+  in a quarter second) for Shift+R, and ran the "cleanse at birth" flag clear (DontSaveToScene,
+  NonModifiableFromEditor, WaitUntilReady, PhysicsDisabled) over the newly selected entity's whole tree. Nine and
+  24 seconds before the crash that was two such clicks, one of them onto the 184-entity blockout parent.
+- Fix: a copy now also needs Shift held (or released under 0.5 s ago), as many new entities as old ones, each new
+  entity with the same prefab link (or the same name when neither has one) as an old one, and no parent/child
+  relation between old and new.
+- Cause of the crash not proven: the dump shows the editor's own tree reading a freed entry, with no toolkit code
+  on the stack. The flag clearing on entities the user never copied is the suspect this removes. Not changed: the
+  watcher still keeps references to the last selection after those entities are deleted.
+- Previous source: `BannerlordModArchive\src-backups\ManipulationWatcher.cs.20261225-before-duplicate-check`.
+  Previous DLL: `BannerlordModArchive\dll-backups\BannerlordSceneToolkit.dll.20261225-before-duplicate-check`.
+
 ## v0.9.1 - 2026-12-20 (GitHub release, for Bannerlord v1.5.7)
 
 - Version bumped to v0.9.1 (`_Module/SubModule.xml`). Bug-fix release: v0.9.0 plus the two entries below

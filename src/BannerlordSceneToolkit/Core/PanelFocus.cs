@@ -13,6 +13,23 @@ namespace BannerlordSceneToolkit
     // are none of our business.
     public static class PanelFocus
     {
+        // True when the mouse is over this panel. Used by tools that act on clicks or key holds
+        // in the viewport (line picking, the scatter brush) so a click on the panel itself is
+        // not taken as a click on the scene behind it.
+        public static bool IsMouseOver(Widget root)
+        {
+            try
+            {
+                if (root == null) return false;
+                var em = root.EventManager;
+                if (em == null) return false;
+                var panel = root.Id == "PanelRoot" ? root : (root.FindChild("PanelRoot", true) ?? root);
+                var mouse = em.MousePosition;
+                return panel.AreaRect.IsPointInside(in mouse);
+            }
+            catch { return false; }
+        }
+
         public static void DropFocusOnOutsideClick(Widget root)
         {
             if (root == null) return;

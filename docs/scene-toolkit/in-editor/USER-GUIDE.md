@@ -51,8 +51,9 @@ The text behind every **Documentation** button in the toolkit's panels, in the s
 - [Scene Analyzer - Deprecated / Legacy Checks](#scene-analyzer---deprecated--legacy-checks)
 - [Prefab Swapper (F5) & Distribution (F6) - Overview](#prefab-swapper-f5--distribution-f6---overview)
 - [Prefab Swapper (F6) - Per-scene history, Rotate (Specify), mirror & triad fixes](#prefab-swapper-f6---per-scene-history-rotate-specify-mirror--triad-fixes)
+- [Placement (F4) - line alignment, Drop, Settle, Pile](#placement-f4---line-alignment-drop-settle-pile)
 - [Prefab Creator (F5) - Overview](#prefab-creator-f5---overview)
-- [Pile Generator - layers, snapping, physics order, re-settle](#pile-generator---layers-snapping-physics-order-re-settle)
+- [Pile Generator (F3) - layers, snapping, brush, re-settle](#pile-generator-f3---layers-snapping-brush-re-settle)
 
 ## Material Swap Tool (F8) - Overview
 
@@ -820,11 +821,50 @@ ROTATE (SPECIFY) takes an angle in degrees rather than fixed increments. Negativ
 
 MIRROR WITH 'EXACT ORIGIN POINT' reflects the anchor's origin across the mirror plane, so the mirrored prefab gets a correctly mirrored origin of its own.
 
+SCALED PARENTS AND MIRROR. A tilted piece under a parent with uneven scale is skewed. A scene file can store a skewed piece or a flipped (mirrored) piece, but not one that is both - the skew is dropped on save and the piece jumps on reload. Mirror handles this by putting the flip on the anchor when it has to; if one mirror run holds skewed pieces of both kinds, the flipped copies go under a second anchor named '\<name\>_Flipped'. An anchor that carries a flip shows scale -1, 1, 1 - leave that as it is.
+
+REPARENT, SAVE SCALE (next to Undo Last Rotation). Select one or more parents that have scale. Each becomes an unscaled empty at the same position and heading, and every child keeps its exact world position, rotation and size - the scale moves into the children. It is the same result as unparenting everything, making a new empty where the old one was and parenting everything to it. A flipped parent stays flipped. Undo with Undo Last Rotation. A parent with its own mesh or script (most prefabs) cannot lose its scale without changing shape, so it gets a new unscaled empty named '\<name\>_Reparented' and the old parent and its children all move under that, nothing moving in the world; that case has no undo step, only the backup taken first.
+
+## Placement (F4) - line alignment, Drop, Settle, Pile
+
+ALIGN + SNAP + RESIZE turns the piece along the line and resizes it so its box reaches from one end of the line to the other. Resize: Keep Shape scales the whole piece; Stretch Length changes only its length along the line. With several pieces selected, Several: End To End gives them all the same size change and lays them one after another, in the order they already lie along the line, so together they fill it; Several: Each Fills Line resizes every piece to the whole line.
+
+OUTER MESHES (mountains, borders, far cliffs). These have no collision, and the engine can only test collision, so a piece used to fall straight through them. Drop, Settle, Pile and F3 Scatter Area now land on their visible surface, whatever Bodyless is set to. It works for the outer meshes that ship with a shape file (152 Native ones: names with outer, mountain, border or cliff and no collision of their own); the status line then says 'its outer mesh surface'. A piece that starts completely under the surface stays under it: lift it above first. The F3 brush and Pick 2 Points aim at them too: the mouse ray is tested against the same surfaces. On a steep slope the brush can still drop a piece through where the slope rises more than 3 m above the spot under the cursor; a smaller brush radius avoids it. More shapes: run Tools\\MeshShapes\\Bake-MeshShapes.ps1, or drop .bshape files into Documents\\Mount and Blade II Bannerlord\\BannerlordSceneToolkit\\MeshShapes.
+
+SUPPORTS: ANY / SEPARATE THINGS (for Settle with 2 or 3 Contacts). Any: the contacts only have to be apart, so all of them can be on one object. Separate Things: the piece keeps turning until it rests on at least two different things, such as a rack and the ground (the ground is one thing). If only one thing is under it, or the second cannot be reached within Max Lean, it settles the ordinary way and the status line says so. When a piece cannot be tipped onto a second thing (Max Lean reached, or it keeps slipping off) the status line shows a WARNING and the piece rests on one thing: raise Max Lean or move it closer to the edge.
+
+PARENTS, GROUND AND PILE SELECTION (added 2026-12-29). Parents: Move As One / Settle Children decides what happens when the selection is an empty parent, such as the Brush_ or pile anchor. Move As One treats the parent and everything under it as one rigid piece; if it has more than 10 children the status line warns that you did not select settle for children. Settle Children opens such parents and drops every child on its own. ONLY EMPTY PARENTS ARE OPENED: an entity with no mesh and no collision of its own, and only its direct children. A house, tower or any other prefab whose top entity has a mesh always moves as one piece with everything under it, whatever this is set to. To settle the parts of such a thing on their own, select the parts themselves, or put them under an empty first. To Ground % pushes that share of the moved pieces straight down after the drop until their lowest point is just inside the terrain, so a heap of debris does not float on its lower layers; they keep their angle and may cut into pieces under them. Only terrain counts as ground. 0 switches it off. Select Pile + Brush Pieces selects every piece placed by the Pile Generator (F3). Pile Button Spin: Random / Keep is read by the Pile button (and Ctrl+Shift+End) only, never by Drop or Settle.
+
+F4 opens the Placement panel. It has two halves: lining pieces up along a line, and letting pieces fall onto whatever is under them. Every action is one undo step (Undo on the panel, shared with the other panels).
+
+LINE  
+Set Line From Selection stores a line and keeps it until you set another or close the editor. With two or more entities selected the line runs between the two origins that are furthest apart, so two empties placed where you want the ends work as markers. With one entity selected the line is that entity's own long side. The stored line is drawn in yellow in the viewport.  
+Pick 2 Points sets the line with two clicks and needs no markers: press it, click where the line starts, click where it ends, on terrain or on anything with collision. The panel says which click it is waiting for, a green marker follows the cursor and a line stretches from the first click. Esc cancels and no longer closes the open panels with the same key press; right mouse still moves the view. Nothing is created in the scene, and whatever was selected before is selected again afterwards.  
+Align turns each selected piece so it runs along the line, without moving it. Align + Snap also moves it sideways onto the line. Snap Only moves without turning. Distribute spreads the selection evenly from one end of the line to the other.  
+Axis chooses which side of the piece follows the line: its longest side, or its local X, Y or Z. Keep Upright makes pieces turn around the vertical only and keep their height. Hold By chooses the point that stays put and that goes on the line: the origin or the middle of the bounding box.
+
+DROP  
+Drop: each selected piece falls straight down until it touches something. Rotation is not changed. A piece that is sunk into something is lifted onto it.  
+Settle: the piece falls, then tips over the edge of whatever it landed on until something else touches, and repeats until its middle is above what it rests on. A plank dropped on two crates stays level; dropped on one, its free end goes to the ground. A piece that would have to lean further than Max Lean slides off that edge and falls again; after five slides it is left flat.  
+The Settle: button next to Pile Radius changes when Settle is done. Balanced is the rule above, and a piece can balance on one point. 2 Contacts keeps turning the piece about the point it touches, toward its own middle, until it touches in a second place: a tool aligned to a line from the ground to a rack beam ends with its foot on the ground and its shaft on the beam. 3 Contacts then turns it about the line through those two until a third place touches, which can be a large move (a pickaxe rolls over onto its head). Nothing slides in these modes. Max Lean limits the turn; if the status line says it stopped short, the piece keeps the best pose found. Contacts are only found from above: a tool shorter than the beam, leaning against the SIDE of it, is not seen as touching.  
+Pile: gathers the selection over its own middle and lets the pieces fall one after another, biggest first, each settling on the ones before. Each piece takes the lowest of several random spots inside Pile Radius, which is what makes a mound and not a tower. Radius 'auto' is sized from the pieces; 0 keeps every piece over its own spot.  
+Fall: One By One lets pieces land on each other, lowest first. As One Piece moves the selection together and keeps its arrangement.
+
+WHAT COUNTS AS SOLID  
+Terrain, and anything with a collision body, measured against that body. A prop with a mesh but no collision body is treated as its bounding box (Bodyless: Solid), which is exact for crates and planks and a little generous for odd shapes; switch it to Ignore to fall through such props. Only things under the piece count: anything above its top is treated as a roof and ignored. Nothing slides sideways on its own and nothing nestles into gaps; this is not a physics simulation.
+
+HOTKEYS (work with the panel closed)  
+Shift+Home align + snap + resize. Settle starts on 3 Contacts and Bodyless on Ignore. F4 panel. Ctrl+F4 set line from selection (with nothing selected: pick 2 points). Shift+F4 align. Ctrl+Shift+F4 align + snap.  
+Shift+End settle. Ctrl+End drop. Ctrl+Shift+End pile.  
+They use the panel's current settings, and report in the editor's warning list.
+
 ## Prefab Creator (F5) - Overview
 
-F5 - Prefab Creator. Builds and manages composite prefabs, prefab families, texture sets and pile recipes.
+F5 - Prefab Creator. Builds and manages composite prefabs, prefab families and texture sets. The Help button at the top right of the panel opens this page.
 
-This documentation panel is reachable from F6/F7/F8 and Continuous Recolor; the Prefab Creator's own panels do not currently carry a Documentation button, so its topics live here.
+THE PILE GENERATOR MOVED TO F3. It used to open from a green button on this panel. It is now its own window: press F3 anywhere in the editor. Nothing else about it changed - same rows, same saved recipes - and it gained a scatter brush and a shorter, folding layout. Its page, 'Pile Generator (F3)', is the next one down.
+
+WHAT IS ON THIS PANEL, TOP TO BOTTOM. Naming prefix (put in front of every name this tool makes). The Prefab Swapper block (replace the selected entities with another prefab; its own page is 'Prefab Swapper (F5) & Distribution (F6)'). New Prefab (wrap a selection under an empty root at its bottom-center). The origin tools (Origin to Anchor, Auto Origin). Texture sets, pairings and families, each with its own browser window. Hold the mouse over any button for what it does. The sections below go through them.
 
 TEXTURE SETS are saved color presets applied to a prefab's mesh slots - the same colour machinery the Material Swap tool uses, saved under PrefabCreatorTool rather than shared, because a texture set belongs to the prefab you are building.
 
@@ -844,14 +884,16 @@ SET PRIMARY / MATCH SECONDARY ORIGIN TO PRIMARY. Select one prefab and click Set
 
 See 'Pile Generator' for the scattering tool.
 
-## Pile Generator - layers, snapping, physics order, re-settle
+## Pile Generator (F3) - layers, snapping, brush, re-settle
+
+OPENING IT. F3 opens and closes this panel; the Pile Generator button on the Prefab Creator (F5) still does too. The panel is only as tall as what it shows. The row list grows with its rows and scrolls past six. Three parts fold behind the buttons marked \[+\]: Brush; Tag, Random Rotation, Saved Physics; and Saved Recipes (with a count). Click one to open or close it; which are open is remembered. The Brush part opens by itself while the brush is on. The title bar's hover hint explains the row order.
 
 The Pile Generator places many instances of several prefabs at once - '30 rocks and 10 sticks, slapped together into a debris pile' - instead of hand-placing each piece.
 
 ROWS ARE LAYERS, TOP TO BOTTOM. The top row is the top of the pile and the bottom row is the base. Generation runs in REVERSE (base first), because a piece that snaps has to have something already there to land on.
 
 PER-ROW SETTINGS: prefab name, count, Texture (a saved texture set), Physics, and Snap.  
-  - SNAP ON: the piece raycasts straight down and settles on whatever is beneath it.  
+  - SNAP ON: the piece falls onto whatever is beneath it and tips until it rests, the same way as Settle on the F4 Placement panel. Its whole underside is measured, so it lands on terrain, on collision, on props without collision (as their bounding box) and on the pieces placed before it. A piece that would lean past 50 degrees slides off and falls again. Pieces start from the top of the selected centre entity (Single Pile) or of the selected floor (Scatter Area); anything higher is ignored.  
   - SNAP OFF: flat scatter at the reference height.
 
 PHYSICS: DELETE makes that row's pieces permanently collision-free. Three things to know:  
@@ -859,15 +901,29 @@ PHYSICS: DELETE makes that row's pieces permanently collision-free. Three things
   - Stripped pieces are created as broken-out copies tagged pile_nophys (they save as loose meshes, not prefab instances - the only form whose physics removal survives a reload), and they stop responding to click-selection - box-select them or grab the pile anchor.  
   - Collision in a LIVE session only updates on load: after saving, the strip pass runs automatically (~2s after any save, confirmed by the 're-stripped' warning) and a RELOAD is what makes the pieces actually walk-through. Judge results after a reload, never mid-session. The 'Strip Physics From SAVED Scene' button is a MANUAL FALLBACK only - for a scene file restored from a backup or edited outside the editor, or if tool.log shows no '\[Pile\] auto re-strip' line after a save. In normal use it reports 'already stripped', which is correct. (Why it works this way: Technical Docs on F9, 'Delete Physics'.)
 
-THE ANCHOR SHOULD BE AN EMPTY. Single Pile scatters around the selected entity's origin; a scaled-down mesh entity as anchor has produced failed generations, and an empty is the clean case: move the empty, regenerate, and the pile follows. Pieces in upper layers do not always settle onto the layer beneath - nudge the stragglers down by hand, or bury the pile slightly, which also hides any oddities.
+THE ANCHOR SHOULD BE AN EMPTY. Single Pile scatters around the selected entity's origin; a scaled-down mesh entity as anchor has produced failed generations, and an empty is the clean case: move the empty, regenerate, and the pile follows.
 
 TEXTURE per row: 'Capture From Selection' on the Texture Overrides flyout reads the colors off a selected entity and saves them as a named texture set; pick it on a row and every piece of that row is generated already recolored.
 
-TWO MODES. Single Pile scatters around ONE selected entity within Scatter Radius. Scatter Area spreads across the combined top-down footprint of everything you selected - built for covering a floor. Area mode retries a few times per instance and then skips it: an irregular footprint means some random samples legitimately miss the floor, and a miss should skip that piece rather than invent a placement with no surface under it.
+PRESET LIST. The Pile Look fly-out lists every saved pile look and every Material Swap (F8) preset, pile looks first. Click one to load it into the lines; type in the name box to narrow the list. Nothing in the scene changes until you Generate, paint or Apply.
+
+SIZE PER ROW. Each row has a size box after its count. Blank uses the Scale box; a number (1.5) or a range (0.8-1.2) sizes only that row's pieces, for Generate and for the brush. Saved with the recipe.
+
+TWO MODES. Single Pile scatters around ONE selected entity within Scatter Radius. Scatter Area spreads over the selected entities THEMSELVES - built for covering a floor. A spot is only used when one of the selected entities is really under it, so the ground beside a floor, a hole in it or the gap between two selected floors gets nothing. Selected entities with collision are followed exactly; one without collision is followed by its bounding box. A piece that finds no spot after 40 tries is skipped.
+
+BRUSH. Open the \[+\] Brush part first. It paints the rows above with the mouse. Press Brush: Off so it reads Brush: ON, then hold the paint key (Left Ctrl unless you change it) and move the mouse over the scene. A ring shows where pieces will go. Its size is the Radius box in the Brush part (the same value as Scatter Radius): type a number, or press \[ for smaller and \] for larger while the brush is on. Radius, Per Stamp and Scale apply as you type. The brush stamps once when you start and again every three quarters of a radius you move, throwing Per Stamp pieces each time, each aimed at the lowest of four random spots in the ring. A row's count is how often that prefab comes up compared with the others; its Texture, Physics and Snap settings apply to its pieces. Scale is a random size per piece between two numbers (0.8-1.2). Land: Settle tips pieces until they rest, Upright only drops them. Lands On: Terrain Only makes pieces ignore every entity, each other included, and sit on the ground - for floor pieces that would otherwise climb onto each other and tip. Collision: Remove All strips every painted piece; Per Row strips only rows set to Physics: Delete. Pieces land on terrain, collision and each other, looking no more than 3 m above the surface under the cursor, so painting a floor does not put pieces on the roof. One stroke, key down to key up, is one undo step and gets its own Brush_ anchor. Rows and numbers are read again at the start of each stroke. With Left Ctrl or Left Alt as the paint key, painting waits a moment and stops if another key or a mouse button is pressed, so Ctrl+S does not paint. Closing this panel turns the brush off.
+
+SCALE. The Scale box in the top row sizes everything this panel places, single pile or brush: one number (1.5) for a fixed size, or two (0.8-1.2) for a random size per piece. Empty or 1 leaves pieces at their own size. Saved with the recipe.
+
+PILE LOOK. The Pile Look button opens a second column on the right. It holds one line per material, for the whole pile whatever prefab a piece came from: From (the material the pieces have now), becomes (the replacement; leave it empty to keep the material) and color (a hex tint for the meshes using that material; leave it empty for none). A From of \* covers every material without a line of its own. Read Materials From Selection lists the materials found on the selection or the last pile, so you only fill in the right side. The look is used by Generate and the brush, is saved inside the recipe, and Apply To Selection / Last Pile puts it on things already placed (backup first; not undoable with Undo). The old per-row Texture sets still work and are applied first; the look goes on top.
+
+LOOK PRESETS, SHARED WITH F8. Load and Save in that column use the same preset folder as Material Swap (F8), because a look line and an F8 rule are the same thing. Load offers every F8 preset plus saved pile looks: type part of a name and press Load, and press it again for the next match. Save stores the look as a pile look. Pile looks are hidden in the F8 preset browser unless its 'Pile Looks (F3)' button is switched to Shown. Save refuses to overwrite an F8 preset.
+
+SELECT ALL PILE + BRUSH PIECES selects every piece in the scene that a pile or a brush stroke placed, ready for F4 Drop / Settle or a delete.
 
 TAG PLACED ENTITIES (optional) writes a tag onto every piece as it is created. It is read at placement time, so set it BEFORE clicking Generate - it is not retro-fitted onto an existing pile. It is applied IN ADDITION to the internal pile_\<anchor\> tag, never instead of it; losing that one would break the tool's own 'select what I just made'.
 
-RE-SETTLE (FORCE DOWN) re-runs the downward raycast on pieces already in the scene, so anything left floating - a layer whose support was deleted, or a pile dragged onto new ground - drops onto whatever is beneath it now. It acts on your selection if you have one, otherwise on the last pile generated. Three details make it work rather than no-op: each piece is lifted above the pile before casting so it cannot hit its own collision and refuse to move; pieces are processed lowest-first so anything that lands somewhere new is already settled before the piece above casts onto it; and selecting a pile ANCHOR settles its children individually instead of dropping the pile as a rigid block. A piece with nothing beneath it is put back exactly where it was and counted as 'missed'.
+RE-SETTLE (FORCE DOWN) runs the F4 Settle on pieces already in the scene, lowest first, so anything left floating - a layer whose support was deleted, or a pile dragged onto new ground - drops onto whatever is beneath it now. It acts on your selection if you have one, otherwise on the last pile generated. Three details make it work rather than no-op: each piece is lifted above the pile before casting so it cannot hit its own collision and refuse to move; pieces are processed lowest-first so anything that lands somewhere new is already settled before the piece above casts onto it; and selecting a pile ANCHOR settles its children individually instead of dropping the pile as a rigid block. A piece with nothing beneath it is put back exactly where it was and counted as 'missed'.
 
 INTERACTION WORTH KNOWING: pieces with Physics: Delete have no collision afterwards, so a later Re-Settle passes straight through them. Settle first, then strip, if you want both.
 

@@ -88,7 +88,7 @@ namespace MaterialSwapTool.Core
                     }
                     writer.Flush();
 
-                    entity.RemoveTag(tag);
+                    BannerlordSceneToolkit.SafeTags.Remove(entity, tag);
                     report.EntitiesSolidified++;
                 }
             }

@@ -1,8 +1,55 @@
 # Bannerlord Scene Toolkit
 
 New here? The [quick start](#installing) covers which release to download for your game version and the three install steps.
-The [hotkeys](#hotkeys) table lists every panel key (F5 through F9) and the editing shortcuts.
+The [hotkeys](#hotkeys) table lists every panel key (F3 through F9) and the editing shortcuts.
+In a hurry: the [quick FAQ](#quick-faq) below has the install steps and the shortcuts on one screen.
 For what each button does, see the [User Guide](docs/scene-toolkit/in-editor/USER-GUIDE.md) or the [tutorial video](#tutorial-video).
+
+## Quick FAQ
+
+**How do I install it?**
+
+1. Check your game version (bottom of the launcher) and download the matching zip from the
+   [release table](#which-release-for-which-game-version). You need the Modding Kit DLC.
+2. Copy the `BannerlordSceneToolkit` folder from the zip into `...\Mount & Blade II Bannerlord\Modules\`.
+3. Tick **Bannerlord Scene Toolkit** in the launcher's mod list and start the editor.
+
+**Nothing shows up when I press the keys.** Windows probably blocked the downloaded DLLs:
+see [If the toolkit doesn't load](#steps).
+
+**Which key opens what?**
+
+| Key | Panel |
+|-----|-------|
+| F3 | Pile Generator and scatter brush |
+| F4 | Placement: align to a line, drop, settle, pile |
+| F5 | Prefab Creator, prefab swapper |
+| F6 | Distribution, mirror, rotate |
+| F7 | Scene Analyzer |
+| F8 | Material Swap |
+| F9 | Backups, shortcut switches, documentation |
+
+**What are the shortcuts I will use most?**
+
+| Key | Action |
+|-----|--------|
+| Shift+End | Settle the selection onto what is under it |
+| Ctrl+End | Drop the selection straight down |
+| Ctrl+Shift+End | Pile the selection |
+| Ctrl+F4 | Set the line from the selection (nothing selected: pick 2 points; Esc cancels) |
+| Shift+F4 / Ctrl+Shift+F4 | Align to the line / align and snap onto it |
+| Shift+Home | Align, snap and resize to the line |
+| Left Ctrl (held, brush on) | Paint with the F3 scatter brush |
+| Shift+O | Isolate the selection |
+| Shift+R | Repeat the last move, rotation or copy |
+| Ctrl+Shift+P | Select the whole prefab |
+
+The full list is under [Hotkeys](#hotkeys).
+
+**Where is the manual?** Most panels have a **Documentation** button; the same text is in the
+[User Guide](docs/scene-toolkit/in-editor/USER-GUIDE.md).
+
+---
 
 ## End of Support Notice - Nov 17th, 2026.
 
@@ -53,6 +100,10 @@ checklist (spawns, borders, flags, envmap, QA passes), Native scenes worth study
 
 ![Material Swap Tool applying an Empire-to-Aserai preset to a gatehouse](images/panels-2.jpg)
 
+![Placement panel (F4): align to a line, drop, settle and pile](images/placement-f4.jpg)
+
+![Pile Generator (F3) with the Pile Look fly-out and its preset list](images/pile-generator-f3.jpg)
+
 ## Tutorial video
 
 A full walkthrough of every panel and button (2 h 31 m, chaptered):
@@ -69,7 +120,9 @@ The video shows the v0.8.0 build (2026-08-23). Everything added since is in
 
 | Key | Panel |
 |-----|-------|
-| F5 | Prefab Creator: new prefab, origin tools, pile generator, prefab swapper and swap sets |
+| F3 | Pile Generator: layered piles around a point or over a surface, scatter brush, per-row size, pile looks (material and color per pile), saved recipes |
+| F4 | Placement: align / snap / resize to a line, drop, settle (with lean and contact count), pile; lands on terrain, collision and outer meshes |
+| F5 | Prefab Creator: new prefab, origin tools, prefab swapper and swap sets |
 | F6 | Distribution: in grid, along path, onto surface; mirror; rotate |
 | F7 | Scene Analyzer: full scan, battle / skirmish / siege checks, fixes, tagging tools, scene diff, statistics, light list |
 | F8 | Material Swap: rules, presets, infer from an entity, continuous recolor, culture generator, mesh blend check |
@@ -79,6 +132,9 @@ Optional shortcuts, all switchable from F9 > Shortcuts:
 
 | Key | Action |
 |-----|--------|
+| Shift+End / Ctrl+End / Ctrl+Shift+End | Settle / drop / pile the selection (F4 settings apply) |
+| Ctrl+F4 | Set the placement line from the selection; with nothing selected, pick 2 points (Esc cancels) |
+| Shift+F4 / Ctrl+Shift+F4 / Shift+Home | Align to the line / align + snap / align + snap + resize |
 | Shift+O | Isolate the selection (hide everything else); press again to restore. Survives save, reload and test mode |
 | Shift+R | Repeat the last recorded move, rotation or shift-drag copy on the current selection |
 | Ctrl+Shift+T, or type a digit right after a gizmo drag | Numeric transform: exact move or rotate, world or local axis |
@@ -110,7 +166,8 @@ has the same version number as the game.
 
 | Toolkit release | Bannerlord / Modding Kit version | Notes |
 |-----------------|----------------------------------|-------|
-| [v0.9.1](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.9.1) (latest) | v1.5.7 | v0.9.0 plus two editor-crash fixes (siege machines, tags of 64+ characters). Not tried on v1.4.8. |
+| [v0.10.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.10.0) (latest) | v1.5.7 | Adds the F3 Pile Generator window with scatter brush and pile looks, and the F4 Placement panel (align, drop, settle, pile, outer meshes). Not tried on v1.4.8. |
+| [v0.9.1](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.9.1) | v1.5.7 | v0.9.0 plus two editor-crash fixes (siege machines, tags of 64+ characters). Not tried on v1.4.8. |
 | [v0.9.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.9.0) | v1.5.7 | Built and tested against v1.5.7. Use v0.9.1 instead. |
 | [v0.8.1](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.8.1) | v1.4.8 | On v1.5.7, Distribute along path places every copy without rotation. Use v0.9.1 there. |
 
@@ -125,7 +182,7 @@ To see your game version, look at the bottom of the launcher, or open
 2. Copy `tool_toggles.txt` into `Documents\Mount and Blade II Bannerlord\BannerlordSceneToolkit\`
    (create the folder). Optional: the module writes a default on first run.
 3. Enable **Bannerlord Scene Toolkit** in the launcher's mod list, start the editor, and press
-   F5 through F9.
+   F3 through F9.
 
 **If the toolkit doesn't load** (no panels, or the launcher reports an error loading
 `BannerlordSceneToolkit.dll`), Windows may have blocked the DLLs because they came from a

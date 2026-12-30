@@ -124,6 +124,7 @@ namespace MaterialSwapTool.GUI
             }
 
             bool exit = _layer.Input.IsHotKeyReleased("Exit") || _layer.Input.IsKeyReleased(InputKey.Escape);
+            if (exit && BannerlordSceneToolkit.EscGuard.Active) exit = false;   // Esc was used by a tool (Pick 2 Points)
             // Esc goes through the VM so unsaved edits get the same question as the Close button.
             if (exit) { if (_dataSource != null) _dataSource.ExecuteClose(); else Close(); }
         }

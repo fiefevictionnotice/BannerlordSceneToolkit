@@ -1,0 +1,100 @@
+{
+  "Name": "Pile - CC74 - All",
+  "Rules": [
+    {
+      "FromMaterial": "empire_wall_a",
+      "ToMaterial": "roman_hippodrome_wall_brick",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#acacac"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#acacac"
+    },
+    {
+      "FromMaterial": "roman_hippodrome_wall_plaster",
+      "ToMaterial": "roman_hippodrome_wall_brick",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_11",
+      "ToMaterial": "roman_hippodrome_wall_brick",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_gatehouse_floor",
+      "ToMaterial": "empire_dungeon_floor_b",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_brick_b",
+      "ToMaterial": "roman_aqueduct_bricks_b",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "roman_brick",
+      "ToMaterial": "roman_hippodrome_wall_brick",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_a",
+      "ToMaterial": "terrain_main_map_mountains",
+      "ColorFactor": "#595959"
+    },
+    {
+      "FromMaterial": "empire_road_floor_a",
+      "ToMaterial": "empire_road_plaza_a_center",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_b",
+      "ToMaterial": "empire_wall_a",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_desert_a_np",
+      "ToMaterial": "terrain_main_map_mountains",
+      "ColorFactor": "#595959"
+    },
+    {
+      "FromMaterial": "outermesh_mountains_a_mat",
+      "ToMaterial": "outermesh_mountains_a_winter_mat",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "outermesh_mountains_c_mat",
+      "ToMaterial": "outermesh_mountains_c_winter_mat",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_new_b_np",
+      "ToMaterial": "empire_wall_brick",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "wall_damaged_a",
+      "ToMaterial": "empire_wall_inside",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_14",
+      "ToMaterial": "roman_hippodrome_wall_brick",
+      "ColorFactor": ""
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "all"
+  ]
+}

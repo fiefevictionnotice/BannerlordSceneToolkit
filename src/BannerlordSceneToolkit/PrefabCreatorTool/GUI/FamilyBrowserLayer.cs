@@ -130,6 +130,7 @@ namespace PrefabCreatorTool.GUI
             }
 
             bool exit = _layer.Input.IsHotKeyReleased("Exit") || _layer.Input.IsKeyReleased(InputKey.Escape);
+            if (exit && BannerlordSceneToolkit.EscGuard.Active) exit = false;   // Esc was used by a tool (Pick 2 Points)
             if (exit) Close();
         }
     }

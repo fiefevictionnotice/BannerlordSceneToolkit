@@ -84,6 +84,14 @@ namespace PrefabSwapperTool.Core
             // messages compare against base pieces only, not a count inflated by secondaries riding
             // along on each one.
             public int AutoPlacedSecondaryCount;
+            // Mirror only: a second anchor made when the mirrored pieces could not all share
+            // one (see MirrorGroup). Undo has to remove it along with AnchorEntity.
+            public GameEntity ExtraAnchorEntity;
+            // Remove Parent Scale only: children left flipped AND skewed, which a scene file
+            // cannot store.
+            public int UnsaveableCount;
+            // Remove Parent Scale only: parents handled by making a new empty (no undo step).
+            public int CreatedCount;
         }
 
         // NAME CHECK BEFORE PLACING ANYTHING (2026-11-12, "when you try to distribute a prefab
@@ -1309,7 +1317,8 @@ namespace PrefabSwapperTool.Core
         // known until every piece is actually down.
         private static GameEntity CreateAnchorAndAdopt(
             Scene scene, AnchorMode anchorMode, MatrixFrame referenceFrame,
-            List<GameEntity> placed, string anchorName, DistributeResult result)
+            List<GameEntity> placed, string anchorName, DistributeResult result,
+            bool? anchorLeftHanded = null, Vec3 flipNormal = default(Vec3))
         {
             var anchorFrame = referenceFrame;
             if (anchorMode == AnchorMode.BottomCenterOfGroup && placed.Count > 0)
@@ -1326,6 +1335,13 @@ namespace PrefabSwapperTool.Core
             // rotation into SHEAR and the group visibly skews. An anchor is a reference point
             // with a heading, not a scaled object: unit basis, always.
             anchorFrame.rotation = NormalizeBasisLengths(anchorFrame.rotation);
+
+            // Mirror only (see MirrorGroup, 2026-12-28): the caller says which handedness the
+            // anchor must have, still at unit basis length. The reference frame can already be
+            // flipped (a previous mirror's anchor), so this sets the handedness, it does not
+            // blindly flip.
+            if (anchorLeftHanded.HasValue && anchorFrame.rotation.IsLeftHanded() != anchorLeftHanded.Value)
+                anchorFrame.rotation = ReflectMat3(anchorFrame.rotation, flipNormal);
 
             // Nothing placed = no anchor: an empty _Grid/_Path node left in the scene is clutter.
             if (placed.Count == 0)
@@ -1448,11 +1464,15 @@ namespace PrefabSwapperTool.Core
             Log.Info($"[NativeTrace] ENTER PrefabDistributor.MirrorGroup selectionCount={selection.Count} pieces={pieces.Count} axis={mirrorAxis} customPivot={customPivot.HasValue}");
 
             var placed = new List<GameEntity>();
+            var placedLeftHanded = new List<bool>();   // parallel to placed: is the copy's world frame flipped
+            int skewedLeft = 0, skewedRight = 0;
             foreach (var entity in pieces)
             {
                 if (!EntitySelector.IsValidEntity(entity)) continue;
 
                 var frame = entity.GetGlobalFrame();
+                bool copyLeftHanded = !frame.rotation.IsLeftHanded();
+                if (IsSkewed(frame.rotation)) { if (copyLeftHanded) skewedLeft++; else skewedRight++; }
                 var reflectedFrame = new MatrixFrame(ReflectMat3(frame.rotation, normal), ReflectPoint(frame.origin, pivot, normal));
 
                 // FIXED v0.7: this used to Instantiate by entity.Name, which broke on any entity
@@ -1485,6 +1505,7 @@ namespace PrefabSwapperTool.Core
                 try { autoPlaceKey = entity.GetPrefabName(); } catch { }
                 if (!string.IsNullOrWhiteSpace(autoPlaceKey))
                     AutoPlaceSecondaries(scene, autoPlaceKey, reflectedFrame, placed, result);
+                while (placedLeftHanded.Count < placed.Count) placedLeftHanded.Add(copyLeftHanded);
             }
 
             // FIXED 2026-08-22: a mirror where every clone failed used to fall through, CREATE an
@@ -1527,11 +1548,176 @@ namespace PrefabSwapperTool.Core
                          $"({anchorReference.origin.x:F3},{anchorReference.origin.y:F3},{anchorReference.origin.z:F3})");
             }
 
-            var anchor = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, placed, anchorName, result);
-            if (anchor == null) return result;
+            // CONFIRMED BUG, fixed 2026-12-28 (cc_95_battle, fief_battania_house_01: every
+            // module_european_house_rooftop_end jumped after save + reload). The house parent is
+            // scaled 1.045 x 0.838 x 0.230, so its tilted children are SKEWED in world space (the
+            // file stores them as non_orthogonal_rotation_mat). A scene file can store a skewed
+            // frame, or a flipped one (negative scale + rotation_euler), but NOT both on the same
+            // entity: a frame that is flipped AND skewed is written as rotation_euler + scale and
+            // the skew is thrown away. Checked across 36 saved scenes: thousands of skewed
+            // entities, hundreds of flipped ones, zero that are both. The mirror looked right
+            // until the save because the live entity holds the full matrix.
+            //
+            // When any piece is skewed, the ANCHOR takes the flip instead (unit length, no skew,
+            // so it saves exactly as rotation_euler + a negative scale) and the pieces under it
+            // get right-handed local frames, skew included, which the file does keep. Skewed
+            // children under a flipped parent already exist in saved scenes (CC_88, CC_76).
+            // World frames are identical either way. Unskewed mirrors keep the old plain anchor.
+            //
+            // 2026-12-29: the rule is about HANDEDNESS, not about flipping. A skewed copy must sit
+            // under an anchor of its own handedness. The first version flipped the reference
+            // basis whenever anything was skewed; mirroring a house together with its own
+            // _Mirrored twin (CC_95 fief_battania_house_01_Mirroredx2) then put a right-handed
+            // anchor over 96 flipped copies and 38 of them lost their skew. One selection can
+            // hold skewed copies of BOTH kinds, and no single anchor can keep both, so in that
+            // case the flipped copies get a second anchor, '<name>_Flipped'.
+            if (skewedLeft == 0)
+            {
+                var plain = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, placed, anchorName, result,
+                    skewedRight > 0 ? (bool?)false : null, normal);
+                if (plain == null) return result;
+            }
+            else if (skewedRight == 0)
+            {
+                Log.Info($"[Mirror] {skewedLeft} of {pieces.Count} copies are skewed and flipped - the anchor carries the flip so the skew survives saving.");
+                var flipped = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, placed, anchorName, result, true, normal);
+                if (flipped == null) return result;
+            }
+            else
+            {
+                var right = new List<GameEntity>();
+                var left = new List<GameEntity>();
+                for (int i = 0; i < placed.Count; i++) (placedLeftHanded[i] ? left : right).Add(placed[i]);
+                Log.Info($"[Mirror] skewed copies of both kinds ({skewedLeft} flipped, {skewedRight} not) - two anchors: " +
+                         $"'{anchorName}' ({right.Count}) and '{anchorName}_Flipped' ({left.Count}).");
+
+                var main = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, right, anchorName, result, false, normal);
+                if (main == null) return result;
+                var extra = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, left, anchorName + "_Flipped", result, true, normal);
+                result.AnchorEntity = main;
+                result.ExtraAnchorEntity = extra;
+                if (extra == null) return result;
+            }
 
             result.Success = true;
             Log.Info($"[NativeTrace] EXIT PrefabDistributor.MirrorGroup placed={result.Placed.Count} failed={result.Failed.Count}");
+            return result;
+        }
+
+        // REPARENT, SAVE SCALE (2026-12-29, direct request after the CC_95 fief_battania_house_01
+        // mirror trouble). For each selected parent that carries scale: the parent becomes an
+        // unscaled empty at the same position and heading, and every direct child keeps its
+        // exact world position, rotation and size - the scale moves from the parent into the
+        // children. Same end state as "unparent everything, make a new empty where the old one
+        // was, parent everything to it", done in place so the parent keeps its name, tags and
+        // place in the outliner and nothing is deleted.
+        //
+        // The parent keeps its handedness: a flipped anchor stays flipped (scale -1, 1, 1 in the
+        // file). Making it right-handed would leave its skewed children flipped AND skewed,
+        // which a scene file cannot store (see MirrorGroup).
+        //
+        // A parent with its OWN mesh or script (first real use, 2026-12-29: a villa prefab
+        // renamed 'asdasd' - the first version skipped it and the button looked dead) cannot
+        // lose its scale without changing how it looks. For those a NEW unscaled empty is made
+        // at the same position and heading, named '<name>_Reparented', and the children AND
+        // the old parent (mesh, scale and all) move under it, all keeping their world frames.
+        // That path creates and re-parents, so it has no undo step - result.CreatedCount says
+        // how many parents went that way. The in-place path is undone by putting the frames
+        // back (EditUndo.CaptureFrames(parent, then children) before calling this).
+        public static DistributeResult RemoveParentScale(Scene scene, List<GameEntity> selection)
+        {
+            var result = new DistributeResult();
+            if (selection == null || selection.Count == 0)
+            {
+                result.Error = "Nothing selected - select the scaled parent(s) first.";
+                return result;
+            }
+
+            Log.Info($"[NativeTrace] ENTER PrefabDistributor.RemoveParentScale selectionCount={selection.Count}");
+            foreach (var parent in selection)
+            {
+                if (!EntitySelector.IsValidEntity(parent)) continue;
+                try
+                {
+                    var children = new List<GameEntity>();
+                    foreach (var child in parent.GetChildren()) children.Add(child);
+                    if (children.Count == 0) { result.Failed.Add($"'{parent.Name}': has no children"); continue; }
+
+                    var frame = parent.GetGlobalFrame();
+                    float ls = Length(frame.rotation.s), lf = Length(frame.rotation.f), lu = Length(frame.rotation.u);
+                    if (Math.Abs(ls - 1f) < 0.0005f && Math.Abs(lf - 1f) < 0.0005f && Math.Abs(lu - 1f) < 0.0005f)
+                    {
+                        result.Failed.Add($"'{parent.Name}': already has no scale");
+                        continue;
+                    }
+
+                    bool hasOwnContent = false;
+                    try { hasOwnContent = parent.MultiMeshComponentCount > 0; } catch { }
+                    try { if (!hasOwnContent) foreach (var script in parent.GetScriptComponents()) { hasOwnContent = true; break; } } catch { }
+                    if (hasOwnContent)
+                    {
+                        var wrapFrame = new MatrixFrame(NormalizeBasisLengths(frame.rotation), frame.origin);
+                        GameEntity grandParent = null;
+                        try { grandParent = parent.Parent; } catch { }
+
+                        Log.Info($"[NativeTrace] CreateEmpty (reparent '{parent.Name}', own mesh/script, {children.Count} children)");
+                        var wrapper = GameEntity.CreateEmpty(scene, true, false, true);
+                        if (wrapper == null) { result.Failed.Add($"'{parent.Name}': CreateEmpty returned null"); continue; }
+                        wrapper.Name = parent.Name + "_Reparented";
+                        wrapper.SetGlobalFrame(ref wrapFrame, true);
+                        if (grandParent != null && grandParent.Pointer != UIntPtr.Zero)
+                        {
+                            try { grandParent.AddChild(wrapper, true); }
+                            catch (Exception ex) { result.Failed.Add($"'{wrapper.Name}': could not go under '{grandParent.Name}': {ex.Message}"); }
+                        }
+
+                        var movers = new List<GameEntity>(children) { parent };
+                        foreach (var mover in movers)
+                        {
+                            try
+                            {
+                                Log.Info($"[NativeTrace] AddChild '{mover.Name}' -> '{wrapper.Name}'");
+                                wrapper.AddChild(mover, true);
+                                var local = mover.GetFrame();
+                                if (local.rotation.IsLeftHanded() && IsSkewed(local.rotation)) result.UnsaveableCount++;
+                            }
+                            catch (Exception ex) { result.Failed.Add($"'{mover.Name}': {ex.Message}"); }
+                        }
+                        ClearRuntimeFlagsInTree(wrapper, 0);
+                        EditorFrameSync.Sync(wrapper);
+                        try { TaleWorlds.MountAndBlade.MBEditor.UpdateSceneTree(true); } catch { }
+                        result.Placed.Add(wrapper);
+                        result.CreatedCount++;
+                        continue;
+                    }
+
+                    var childFrames = new List<MatrixFrame>();
+                    foreach (var child in children) childFrames.Add(child.GetGlobalFrame());
+
+                    var unscaled = new MatrixFrame(NormalizeBasisLengths(frame.rotation), frame.origin);
+                    Log.Info($"[NativeTrace] SetGlobalFrame '{parent.Name}' (remove parent scale {ls:F3},{lf:F3},{lu:F3}; {children.Count} children)");
+                    parent.SetGlobalFrame(ref unscaled, true);
+
+                    for (int i = 0; i < children.Count; i++)
+                    {
+                        var childFrame = childFrames[i];
+                        try
+                        {
+                            children[i].SetGlobalFrame(ref childFrame, true);
+                            var local = children[i].GetFrame();
+                            if (local.rotation.IsLeftHanded() && IsSkewed(local.rotation)) result.UnsaveableCount++;
+                        }
+                        catch (Exception ex) { result.Failed.Add($"'{children[i].Name}': {ex.Message}"); }
+                    }
+                    EditorFrameSync.Sync(parent);
+                    result.Placed.Add(parent);
+                }
+                catch (Exception ex) { result.Failed.Add($"'{parent.Name}': {ex.Message}"); }
+            }
+
+            result.Success = result.Placed.Count > 0;
+            if (!result.Success) result.Error = "Nothing was changed. " + FailureSummary(result.Failed);
+            Log.Info($"[NativeTrace] EXIT PrefabDistributor.RemoveParentScale changed={result.Placed.Count} skipped={result.Failed.Count} unsaveable={result.UnsaveableCount}");
             return result;
         }
 
@@ -1615,6 +1801,19 @@ namespace PrefabSwapperTool.Core
 
         private static Mat3 ReflectMat3(Mat3 rotation, Vec3 planeNormalUnit) =>
             new Mat3(ReflectVector(rotation.s, planeNormalUnit), ReflectVector(rotation.f, planeNormalUnit), ReflectVector(rotation.u, planeNormalUnit));
+
+        // True when the three basis vectors are not at right angles to each other - what a
+        // tilted child of a non-uniformly scaled parent looks like in world space. 0.002 is
+        // about a tenth of a degree, above float noise and below anything visible.
+        private static bool IsSkewed(Mat3 rotation)
+        {
+            float ls = Length(rotation.s), lf = Length(rotation.f), lu = Length(rotation.u);
+            if (ls < 0.0001f || lf < 0.0001f || lu < 0.0001f) return false;
+            float sf = Vec3.DotProduct(rotation.s, rotation.f) / (ls * lf);
+            float su = Vec3.DotProduct(rotation.s, rotation.u) / (ls * lu);
+            float fu = Vec3.DotProduct(rotation.f, rotation.u) / (lf * lu);
+            return Math.Abs(sf) > 0.002f || Math.Abs(su) > 0.002f || Math.Abs(fu) > 0.002f;
+        }
 
         // PATH FRAME WITH A HEADING (2026-11-11, game v1.5.7). Before that update,
         // Path.GetFrameForDistance returned a yaw-only frame whose .f pointed along the direction

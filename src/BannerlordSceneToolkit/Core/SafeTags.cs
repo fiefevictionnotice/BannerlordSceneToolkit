@@ -30,5 +30,34 @@ namespace BannerlordSceneToolkit
             catch { /* logging must never break tagging */ }
             return clamped;
         }
+        // True when the entity carries a tag the engine cannot hold (64+ characters). Removing
+        // ANY tag from such an entity aborts the editor, so callers must not call RemoveTag.
+        // Such tags come from scenes saved before Clamp existed (CC_88_battle has two).
+        public static bool HasLongTag(TaleWorlds.Engine.GameEntity entity)
+        {
+            try
+            {
+                var tags = entity?.Tags;
+                if (tags == null) return false;
+                foreach (var t in tags) if (t != null && t.Length > MaxLength) return true;
+                return false;
+            }
+            catch { return true; }   // cannot tell = do not risk the native call
+        }
+
+        // RemoveTag that refuses to run on an entity with an over-long tag. Returns false (and
+        // logs once per entity name) when it was skipped; the tag then stays on the entity.
+        public static bool Remove(TaleWorlds.Engine.GameEntity entity, string tag)
+        {
+            if (entity == null || string.IsNullOrEmpty(tag)) return false;
+            if (HasLongTag(entity))
+            {
+                try { MaterialSwapTool.Log.Warn($"[SafeTags] did NOT remove tag '{tag}' from '{entity.Name}': it carries a tag of {MaxLength + 1}+ characters and the engine would crash. Shorten that tag in the scene file."); }
+                catch { }
+                return false;
+            }
+            entity.RemoveTag(tag);
+            return true;
+        }
     }
 }

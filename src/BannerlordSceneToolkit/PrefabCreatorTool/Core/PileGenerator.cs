@@ -15,6 +15,14 @@ namespace PrefabCreatorTool.Core
     // has no assembly dependency on it - this port only needs the "cast down, estimate normal,
     // settle" half, not the "operate on an existing selection" half.
     //
+    // REWORKED 2026-12-29: a snapped piece is now landed by PlacementEngine (the F4 Drop /
+    // Settle code), not by the single ray described above. The old way cast one ray at the
+    // scatter point, put the piece's ORIGIN on the hit and tilted it to a normal taken from
+    // three rays a few centimetres apart: pieces whose origin is not at their underside sank
+    // or floated, nothing knew how wide a piece was, and props without collision were fallen
+    // through. The ray code is kept below only as the fallback for a piece the engine cannot
+    // measure. Set UseLegacySnap to get the old behaviour back.
+    //
     // Two placement modes share everything except how a candidate XY is chosen for one instance:
     // Generate (Single Pile) jitters around one reference point within a radius; GenerateInArea
     // (Scatter Area) samples uniformly across the combined top-down footprint of whatever's
@@ -36,6 +44,62 @@ namespace PrefabCreatorTool.Core
             public List<GameEntity> PendingPhysicsStrip = new List<GameEntity>();
             public int PhysicsCleared;
             public int Tagged;
+            // Snapped pieces landed by the placement engine / by the old single ray (fallback).
+            public int Landed;
+            public int LandedByRay;
+        }
+
+        // True = the pre-2026-12-29 single-ray snap, for comparison or if the new landing
+        // misbehaves on some prefab.
+        public static bool UseLegacySnap = false;
+
+        // How far a landed piece may lean from upright before it slides off and falls again.
+        public static float MaxLeanDegrees = 50f;
+
+        // Set by the panel before Generate and before each brush stroke.
+        // Scale: each generated piece gets a random size between the two (the brush builds its
+        // own scale into the frame it passes, from the same numbers).
+        public static float ScaleMin = 1f, ScaleMax = 1f;
+        // Whole-pile material swaps and colour, applied to every piece as it is made.
+        public static PileLook Look;
+
+        // A row with its own Size uses that; the others use the pile's Scale.
+        private static float NextScale(Random rng, PileEntry entry) => entry.PickScale(rng, ScaleMin, ScaleMax);
+
+        // Scale lives in the lengths of the basis vectors in this engine.
+        private static MatrixFrame Scaled(MatrixFrame f, float scale)
+        {
+            if (Math.Abs(scale - 1f) < 0.0001f) return f;
+            f.rotation = new Mat3(f.rotation.s * scale, f.rotation.f * scale, f.rotation.u * scale);
+            return f;
+        }
+
+        // Every piece made by Generate or the brush: it carries a pile_<anchor> tag and sits
+        // under a parent that carries the same one.
+        public static List<GameEntity> FindPilePieces(Scene scene)
+        {
+            var result = new List<GameEntity>();
+            if (scene == null) return result;
+            var all = new List<GameEntity>();
+            scene.GetEntities(ref all);
+            foreach (var e in all)
+            {
+                try
+                {
+                    if (e == null || e.Pointer == UIntPtr.Zero) continue;
+                    var parent = e.Parent;
+                    if (parent == null || parent.Pointer == UIntPtr.Zero) continue;
+                    var tags = e.Tags;
+                    if (tags == null) continue;
+                    foreach (var t in tags)
+                    {
+                        if (string.IsNullOrEmpty(t) || !t.StartsWith(ReselectTagPrefix, StringComparison.Ordinal) || t == "pile_nophys") continue;
+                        if (parent.HasTag(t)) { result.Add(e); break; }
+                    }
+                }
+                catch { }
+            }
+            return result;
         }
 
         private const string ReselectTagPrefix = "pile_";
@@ -45,13 +109,15 @@ namespace PrefabCreatorTool.Core
         // samples will legitimately miss the actual floor, and a miss there should skip that one
         // instance rather than fabricate a placement with no real surface under it (unlike Single
         // Pile, which has one known reference height to fall back to).
-        private const int AreaMaxAttemptsPerInstance = 5;
+        private const int AreaMaxAttemptsPerInstance = 40;
 
         // entries is read top-to-bottom the way the finished pile/area should LOOK (first entry =
         // top layer, last = base) but is walked in REVERSE here - the base layer has to physically
         // exist before anything can raycast down and settle onto it. This is the one place that
         // inversion happens; nothing upstream (the UI, the saved recipe) needs to think about it.
-        public static GenerateResult Generate(Scene scene, MatrixFrame referenceFrame, List<PileEntry> entries, float scatterRadius, string anchorName, string placementTag = null)
+        // startHeight: where pieces start falling from - the top of the reference entity. Things
+        // above it (a roof, a floor overhead) are never landed on. NaN = the reference origin.
+        public static GenerateResult Generate(Scene scene, MatrixFrame referenceFrame, List<PileEntry> entries, float scatterRadius, string anchorName, string placementTag = null, float startHeight = float.NaN)
         {
             var result = new GenerateResult();
             if (scene == null || entries == null || entries.Count == 0)
@@ -69,18 +135,25 @@ namespace PrefabCreatorTool.Core
 
             var rng = new Random();
 
+            // Every snapped piece starts above the reference and above everything landed so far.
+            float ceiling = referenceFrame.origin.z;
+            if (!float.IsNaN(startHeight) && !float.IsInfinity(startHeight) && startHeight > ceiling && startHeight < ceiling + 60f) ceiling = startHeight;
+            ceiling += 0.5f;
+
             foreach (var entry in EnumerateBaseFirst(entries))
             {
                 var preset = LoadPreset(entry, result);
 
                 for (int i = 0; i < entry.Count; i++)
                 {
+                    bool land = entry.SnapToSurface && !UseLegacySnap;
+                    float pieceScale = NextScale(rng, entry);
                     MatrixFrame placeFrame;
                     try
                     {
-                        placeFrame = entry.SnapToSurface
+                        placeFrame = Scaled(entry.SnapToSurface && UseLegacySnap
                             ? ResolveSnappedFrame(scene, referenceFrame, scatterRadius, rng)
-                            : ResolveFlatFrame(referenceFrame, scatterRadius, rng);
+                            : ResolveFlatFrame(referenceFrame, scatterRadius, rng), pieceScale);
                     }
                     catch (Exception ex)
                     {
@@ -88,9 +161,12 @@ namespace PrefabCreatorTool.Core
                         continue;
                     }
 
-                    PlaceOneInstance(scene, anchor, reselectTag, entry, placeFrame, preset, i, result, placementTag);
+                    var piece = PlaceOneInstance(scene, anchor, reselectTag, entry, placeFrame, preset, i, result, placementTag);
+                    if (land && piece != null)
+                        LandPiece(scene, piece, ref ceiling, result, () => Scaled(ResolveSnappedFrame(scene, referenceFrame, scatterRadius, rng), pieceScale));
                 }
             }
+            LogLanding(result);
 
             // Every layer is down; only now is it safe to remove collision (see StripPhysics).
             if (result.PendingPhysicsStrip.Count > 0)
@@ -122,11 +198,17 @@ namespace PrefabCreatorTool.Core
                 result.Error = "No entries to generate.";
                 return result;
             }
-            if (!TryComputeFootprint(footprintSelection, out var min, out var max))
+            // The surface is the selected entities themselves, not their combined box: a spot is
+            // only used if one of them is really under it (2026-12-30: pieces used to be thrown
+            // anywhere inside the box and landed on whatever was there, terrain included).
+            var surface = PrefabSwapperTool.Core.PlacementEngine.Surface.From(footprintSelection);
+            if (surface == null)
             {
-                result.Error = "Couldn't read a bounding box from the selection.";
+                result.Error = "Couldn't read a shape from the selection (no mesh or collision on it or its children).";
                 return result;
             }
+            Vec3 min = surface.Min, max = surface.Max;
+            Log.Info($"[Pile] scatter area: {surface.PartCount} part(s) in the selection, {surface.WithCollision} with collision (the others are followed by their bounding box).");
 
             var anchorFrame = MatrixFrame.Identity;
             anchorFrame.origin = new Vec3((min.x + max.x) / 2f, (min.y + max.y) / 2f, min.z, 0f);
@@ -140,21 +222,35 @@ namespace PrefabCreatorTool.Core
 
             var rng = new Random();
 
+            // Snapped pieces start just above the top of the selected floor, and above
+            // everything landed so far.
+            float ceiling = max.z + 0.5f;
+
             foreach (var entry in EnumerateBaseFirst(entries))
             {
                 var preset = LoadPreset(entry, result);
 
                 for (int i = 0; i < entry.Count; i++)
                 {
-                    if (!TryResolveAreaFrame(scene, min, max, entry.SnapToSurface, rng, out var placeFrame))
+                    bool land = entry.SnapToSurface && !UseLegacySnap;
+                    // The ray is still what decides "is there floor under this spot at all";
+                    // where the piece ends up on it is the engine's job.
+                    if (!TryResolveAreaFrame(surface, rng, out var placeFrame, out var flatFrame))
                     {
-                        result.Failed.Add($"'{entry.PrefabName}' instance {i}: no surface found within the selected area after {AreaMaxAttemptsPerInstance} attempts.");
+                        result.Failed.Add($"'{entry.PrefabName}' instance {i}: no spot on the selected surface found after {AreaMaxAttemptsPerInstance} attempts.");
                         continue;
                     }
 
-                    PlaceOneInstance(scene, anchor, reselectTag, entry, placeFrame, preset, i, result, placementTag);
+                    float pieceScale = NextScale(rng, entry);
+                    placeFrame = Scaled(placeFrame, pieceScale);
+                    flatFrame = Scaled(flatFrame, pieceScale);
+                    var snapped = placeFrame;
+                    var piece = PlaceOneInstance(scene, anchor, reselectTag, entry, land ? flatFrame : placeFrame, preset, i, result, placementTag);
+                    if (land && piece != null)
+                        LandPiece(scene, piece, ref ceiling, result, () => snapped);
                 }
             }
+            LogLanding(result);
 
             // Every layer is down; only now is it safe to remove collision (see StripPhysics).
             if (result.PendingPhysicsStrip.Count > 0)
@@ -171,6 +267,45 @@ namespace PrefabCreatorTool.Core
             result.Success = true;
             return result;
         }
+
+        // Lands one freshly placed piece with the F4 engine. If the engine cannot measure the
+        // piece (no mesh, no bounding box) or finds nothing under it, the old single-ray frame
+        // is used so the piece still ends up somewhere sensible.
+        private static void LandPiece(Scene scene, GameEntity piece, ref float ceiling, GenerateResult result, Func<MatrixFrame> legacyFrame)
+        {
+            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true };
+            var diag = new System.Text.StringBuilder();
+            int code = PrefabSwapperTool.Core.PlacementEngine.LandOne(scene, piece, ceiling, opt, out float top, diag);
+            if (diag.Length > 0) Log.Info("[Pile]" + diag.ToString().TrimEnd());
+            if (code == 0 || code == 1)
+            {
+                result.Landed++;
+                if (top > float.MinValue) ceiling = Math.Max(ceiling, top + 0.5f);
+                return;
+            }
+
+            result.LandedByRay++;
+            try
+            {
+                var f = legacyFrame();
+                piece.SetGlobalFrame(ref f, true);
+                EditorFrameSync.Sync(piece);
+            }
+            catch (Exception ex) { Log.Warn($"[Pile] fallback placement failed on '{piece.Name}': {ex.Message}"); }
+        }
+
+        private static void LogLanding(GenerateResult result)
+        {
+            Log.Info($"[Pile] landed {result.Landed} piece(s) with the placement engine, {result.LandedByRay} by the single-ray fallback, legacy={UseLegacySnap}.");
+        }
+
+        // For the scatter brush (PrefabSwapperTool/Core/ScatterBrush): the same anchor and the
+        // same piece creation as a generated pile, one piece at a time.
+        public static bool CreateAnchor(Scene scene, MatrixFrame anchorFrame, string anchorName, out GameEntity anchor, out string reselectTag, out string error)
+            => TryCreateAnchor(scene, anchorFrame, anchorName, out anchor, out reselectTag, out error);
+
+        public static GameEntity CreatePiece(Scene scene, GameEntity anchor, string reselectTag, PileEntry entry, MatrixFrame placeFrame, ColorPreset preset, int instanceIndex, GenerateResult result, string placementTag = null)
+            => PlaceOneInstance(scene, anchor, reselectTag, entry, placeFrame, preset, instanceIndex, result, placementTag);
 
         private static IEnumerable<PileEntry> EnumerateBaseFirst(List<PileEntry> entries)
         {
@@ -303,7 +438,30 @@ namespace PrefabCreatorTool.Core
             public int Skipped;
         }
 
+        // 2026-12-29: now the F4 Settle (PlacementEngine.Drop with tilt). It measures each
+        // piece's whole underside against terrain, collision, props without collision and the
+        // other pieces, lowest first, and only looks at what is under a piece, so the two rules
+        // above hold by construction. Unlike the old pass it also LIFTS a piece that is sunk
+        // into what it rests on - which the origin-on-the-surface placement used to cause.
         public static SettleResult SettleDown(Scene scene, List<GameEntity> entities)
+        {
+            if (UseLegacySnap) return SettleDownLegacy(scene, entities);
+
+            var result = new SettleResult();
+            if (scene == null || entities == null) return result;
+            var live = entities.Where(e => e != null && e.Pointer != UIntPtr.Zero).ToList();
+            if (live.Count == 0) return result;
+
+            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true };
+            var r = PrefabSwapperTool.Core.PlacementEngine.Drop(scene, live, opt);
+            result.Moved = r.Moved;
+            result.Missed = r.NothingBelow;
+            result.Skipped = r.Failed.Count;
+            Log.Info($"[SettleDown] engine: moved={result.Moved} missed={result.Missed} skipped={result.Skipped}\n{r.Diag}");
+            return result;
+        }
+
+        private static SettleResult SettleDownLegacy(Scene scene, List<GameEntity> entities)
         {
             var result = new SettleResult();
             if (scene == null || entities == null) return result;
@@ -367,7 +525,7 @@ namespace PrefabCreatorTool.Core
                     yield return e;
         }
 
-        private static void PlaceOneInstance(Scene scene, GameEntity anchor, string reselectTag, PileEntry entry, MatrixFrame placeFrame, ColorPreset preset, int instanceIndex, GenerateResult result, string placementTag)
+        private static GameEntity PlaceOneInstance(Scene scene, GameEntity anchor, string reselectTag, PileEntry entry, MatrixFrame placeFrame, ColorPreset preset, int instanceIndex, GenerateResult result, string placementTag)
         {
             GameEntity instance;
             try
@@ -385,7 +543,7 @@ namespace PrefabCreatorTool.Core
                     // save/reload. Costs the piece its prefab identity (it saves as loose
                     // meshes), which is exactly the trade a no-collision decoration wants.
                     var template = GameEntity.Instantiate(scene, entry.PrefabName.Trim(), placeFrame, true);
-                    if (template == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: instantiate returned null (unknown prefab name?)"); return; }
+                    if (template == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: instantiate returned null (unknown prefab name?)"); return null; }
                     try
                     {
                         instance = GameEntity.CopyFrom(scene, template, true, true);
@@ -394,7 +552,7 @@ namespace PrefabCreatorTool.Core
                     {
                         try { scene.RemoveEntity(template, 0); } catch { }
                     }
-                    if (instance == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: CopyFrom returned null."); return; }
+                    if (instance == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: CopyFrom returned null."); return null; }
 
                     // Same flag cleanse every CopyFrom product needs (unselectable/unsaveable
                     // otherwise - see PrefabDistributor.CloneSourceAt).
@@ -413,8 +571,8 @@ namespace PrefabCreatorTool.Core
                     instance = GameEntity.Instantiate(scene, entry.PrefabName.Trim(), placeFrame, true);
                 }
             }
-            catch (Exception ex) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: {ex.Message}"); return; }
-            if (instance == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: instantiate returned null (unknown prefab name?)"); return; }
+            catch (Exception ex) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: {ex.Message}"); return null; }
+            if (instance == null) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: instantiate returned null (unknown prefab name?)"); return null; }
 
             try { anchor.AddChild(instance, true); }
             catch (Exception ex) { result.Failed.Add($"'{entry.PrefabName}' instance {instanceIndex}: failed to parent under anchor: {ex.Message}"); }
@@ -432,6 +590,13 @@ namespace PrefabCreatorTool.Core
                 catch (Exception ex) { result.TextureFailed.Add($"'{entry.PrefabName}' instance {instanceIndex}: {ex.Message}"); }
             }
 
+            // The whole-pile look goes on after the row's own texture set, so it wins.
+            if (Look != null && !Look.IsEmpty)
+            {
+                try { Look.Apply(instance); }
+                catch (Exception ex) { result.TextureFailed.Add($"'{entry.PrefabName}' instance {instanceIndex}: pile look: {ex.Message}"); }
+            }
+
             instance.AddTag(reselectTag);
 
             // Optional user tag, on top of the internal reselect tag rather than instead of it -
@@ -445,69 +610,25 @@ namespace PrefabCreatorTool.Core
             if (entry.DeletePhysics) result.PendingPhysicsStrip.Add(instance);
 
             result.Placed.Add(instance);
+            return instance;
         }
 
-        // Combined world-space bounding box across every selected entity - same "min/max across
-        // GetGlobalBoundingBox of everything selected" technique as PrefabDistributor's
-        // ComputeBottomCenterPivot, just returning the full box instead of collapsing it to one
-        // pivot point.
-        private static bool TryComputeFootprint(List<GameEntity> selection, out Vec3 min, out Vec3 max)
+        // A random spot that is really on the selected surface. frame sits on the surface
+        // (used as is for a piece that is not snapped, and as the fallback for one that cannot
+        // be measured); flatFrame is the same spot at the top of the selection, from where a
+        // snapped piece falls.
+        private static bool TryResolveAreaFrame(PrefabSwapperTool.Core.PlacementEngine.Surface surface, Random rng, out MatrixFrame frame, out MatrixFrame flatFrame)
         {
-            min = default; max = default;
-            if (selection == null || selection.Count == 0) return false;
-
-            float minX = float.MaxValue, minY = float.MaxValue, minZ = float.MaxValue;
-            float maxX = float.MinValue, maxY = float.MinValue, maxZ = float.MinValue;
-            bool any = false;
-
-            foreach (var entity in selection)
-            {
-                BoundingBox box;
-                try { box = entity.GetGlobalBoundingBox(); }
-                catch { continue; }
-
-                minX = Math.Min(minX, box.min.x); minY = Math.Min(minY, box.min.y); minZ = Math.Min(minZ, box.min.z);
-                maxX = Math.Max(maxX, box.max.x); maxY = Math.Max(maxY, box.max.y); maxZ = Math.Max(maxZ, box.max.z);
-                any = true;
-            }
-
-            if (!any) return false;
-            min = new Vec3(minX, minY, minZ, 0f);
-            max = new Vec3(maxX, maxY, maxZ, 0f);
-            return true;
-        }
-
-        // Uniform-random XY within [min,max], cast from above the footprint's own highest point
-        // (not a fixed offset from one reference entity, since the selected area's own height can
-        // vary a lot more than a single pile's small radius would). Retries up to
-        // AreaMaxAttemptsPerInstance times before the caller treats this instance as a miss.
-        private static bool TryResolveAreaFrame(Scene scene, Vec3 min, Vec3 max, bool snap, Random rng, out MatrixFrame frame)
-        {
-            var baseRotation = MatrixFrame.Identity.rotation;
-
             for (int attempt = 0; attempt < AreaMaxAttemptsPerInstance; attempt++)
             {
-                var x = (float)(min.x + rng.NextDouble() * (max.x - min.x));
-                var y = (float)(min.y + rng.NextDouble() * (max.y - min.y));
-                var spinDegrees = (float)(rng.NextDouble() * 360.0);
-                var spunRotation = SpinAroundWorldUp(baseRotation, spinDegrees);
-
-                if (!snap)
-                {
-                    frame = new MatrixFrame(spunRotation, new Vec3(x, y, (min.z + max.z) / 2f, 0f));
-                    return true;
-                }
-
-                var castOrigin = new Vec3(x, y, max.z + 5f, 0f);
-                if (TryCast(scene, castOrigin, new Vec3(0f, 0f, -1f, 0f), MaxCastDistance, out var hitPoint))
-                {
-                    var normal = EstimateNormal(scene, hitPoint) ?? new Vec3(0f, 0f, 1f, 0f);
-                    frame = new MatrixFrame(AlignUpToNormal(spunRotation, normal), hitPoint);
-                    return true;
-                }
+                surface.RandomSpot(rng, out float x, out float y);
+                if (!surface.TopAt(x, y, out float z)) continue;
+                var spun = SpinAroundWorldUp(MatrixFrame.Identity.rotation, (float)(rng.NextDouble() * 360.0));
+                frame = new MatrixFrame(spun, new Vec3(x, y, z, 0f));
+                flatFrame = new MatrixFrame(spun, new Vec3(x, y, surface.Max.z, 0f));
+                return true;
             }
-
-            frame = default;
+            frame = default; flatFrame = default;
             return false;
         }
 

@@ -1,0 +1,60 @@
+{
+  "Name": "Pile - Desert (CC84, Mahgreb Frontline) - Wood",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#d3d3d3"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "roman_column_c_shaft",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "trunk_d",
+      "ToMaterial": "bark_d",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#c8c8c8"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#c8c8c8"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#ffddb3"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "empire_statue_bust_base_a_wood",
+      "ColorFactor": "#888888"
+    },
+    {
+      "FromMaterial": "interior_wood_a",
+      "ToMaterial": "",
+      "ColorFactor": "#888888"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "wood"
+  ]
+}

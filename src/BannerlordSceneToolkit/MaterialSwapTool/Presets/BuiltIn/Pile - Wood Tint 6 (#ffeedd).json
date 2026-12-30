@@ -1,0 +1,60 @@
+{
+  "Name": "Pile - Wood Tint 6 (#ffeedd)",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "woodsection_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "",
+      "ColorFactor": "#ffeedd"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "tint used on 1428 meshes"
+  ]
+}

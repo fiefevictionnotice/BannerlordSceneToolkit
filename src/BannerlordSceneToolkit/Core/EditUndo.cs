@@ -186,7 +186,7 @@ namespace BannerlordSceneToolkit
                 if (!Alive(entity)) { gone++; continue; }
                 try
                 {
-                    if (entity.HasTag(step.Tag)) { entity.RemoveTag(step.Tag); cleared++; }
+                    if (entity.HasTag(step.Tag)) { BannerlordSceneToolkit.SafeTags.Remove(entity, step.Tag); cleared++; }
                 }
                 catch (Exception ex) { failed++; MaterialSwapTool.Log.Warn($"[EditUndo] untag failed on '{entity.Name}': {ex.Message}"); }
             }

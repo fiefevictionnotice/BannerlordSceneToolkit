@@ -1,0 +1,95 @@
+{
+  "Name": "Pile - Winter (CC76, Winter Frontline) - Wood",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "planks",
+      "ColorFactor": "#77828b"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "",
+      "ColorFactor": "#9b9b9b"
+    },
+    {
+      "FromMaterial": "interior_wood_a",
+      "ToMaterial": "",
+      "ColorFactor": "#888888"
+    },
+    {
+      "FromMaterial": "timber_frame",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "plank_floor_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "plank_floor_a_bleached",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "thatched_roof",
+      "ToMaterial": "roof_normal_np",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "thatched_roof_alpha",
+      "ToMaterial": "roof_normal_np",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#fffae6"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "wood"
+  ]
+}

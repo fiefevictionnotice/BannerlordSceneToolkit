@@ -86,6 +86,15 @@ namespace MaterialSwapTool.GUI
             else Open();
         }
 
+        // Opens the window (if it is not open) with the named pages moved to the top of the
+        // list, the first one unfolded. Pages are matched by the start of their title.
+        public static void ShowTopics(params string[] titleStarts)
+        {
+            if (!IsOpen) Open();
+            try { _dataSource?.BringToTop(titleStarts); }
+            catch (Exception ex) { Log.Warn("DocumentationLayer.ShowTopics: " + ex.Message); }
+        }
+
         public static void Close()
         {
             if (!IsOpen) return;
@@ -132,6 +141,7 @@ namespace MaterialSwapTool.GUI
             BannerlordSceneToolkit.TextFieldShortcuts.Tick(_rootWidget);
 
             bool exit = _layer.Input.IsHotKeyReleased("Exit") || _layer.Input.IsKeyReleased(InputKey.Escape);
+            if (exit && BannerlordSceneToolkit.EscGuard.Active) exit = false;   // Esc was used by a tool (Pick 2 Points)
             if (exit) Close();
         }
     }

@@ -562,7 +562,7 @@ namespace MaterialSwapTool.Core
         {
             int removed = 0;
             foreach (var e in all)
-                if (e.HasTag(InvisibleTag)) { e.RemoveTag(InvisibleTag); removed++; }
+                if (e.HasTag(InvisibleTag)) { BannerlordSceneToolkit.SafeTags.Remove(e, InvisibleTag); removed++; }
             return removed;
         }
 
@@ -835,7 +835,7 @@ namespace MaterialSwapTool.Core
         {
             int removed = 0;
             foreach (var e in all)
-                if (e.HasTag(UnbrokenPrefabTag)) { e.RemoveTag(UnbrokenPrefabTag); removed++; }
+                if (e.HasTag(UnbrokenPrefabTag)) { BannerlordSceneToolkit.SafeTags.Remove(e, UnbrokenPrefabTag); removed++; }
             return removed;
         }
 
@@ -995,7 +995,7 @@ namespace MaterialSwapTool.Core
         {
             int removed = 0;
             foreach (var e in all)
-                if (e.HasTag(InteriorTag)) { e.RemoveTag(InteriorTag); removed++; }
+                if (e.HasTag(InteriorTag)) { BannerlordSceneToolkit.SafeTags.Remove(e, InteriorTag); removed++; }
             return removed;
         }
 
@@ -1130,7 +1130,7 @@ namespace MaterialSwapTool.Core
         {
             int removed = 0;
             foreach (var e in all)
-                if (e.HasTag(LockedTag)) { e.RemoveTag(LockedTag); removed++; }
+                if (e.HasTag(LockedTag)) { BannerlordSceneToolkit.SafeTags.Remove(e, LockedTag); removed++; }
             return removed;
         }
 
@@ -1142,7 +1142,7 @@ namespace MaterialSwapTool.Core
             int removed = 0;
             foreach (var e in all)
             {
-                if (e.HasTag(OutsideBorderTag)) { e.RemoveTag(OutsideBorderTag); removed++; }
+                if (e.HasTag(OutsideBorderTag)) { BannerlordSceneToolkit.SafeTags.Remove(e, OutsideBorderTag); removed++; }
             }
             return removed;
         }

@@ -58,6 +58,39 @@ namespace BannerlordSceneToolkit
             Log.Warn("[DebugDraw] no RenderDebugSphere could be bound - the radius sphere will not draw.");
         }
 
+        private static bool _lineResolved;
+        private static MethodInfo _renderLine;
+
+        // A straight line between two points, for one frame (the F4 alignment line). Same
+        // reflection route as the sphere, for the same reason - see the class comment.
+        public static void Line(Vec3 from, Vec3 to, uint color)
+        {
+            if (!_lineResolved)
+            {
+                _lineResolved = true;
+                try
+                {
+                    _renderLine = Type.GetType("TaleWorlds.Engine.MBDebug, TaleWorlds.Engine")
+                        ?.GetMethod("RenderDebugLine", BindingFlags.Public | BindingFlags.Static);
+                    if (_renderLine == null) Log.Warn("[DebugDraw] no RenderDebugLine could be bound - the alignment line will not draw.");
+                }
+                catch (Exception ex) { Log.Warn("[DebugDraw] could not bind RenderDebugLine: " + ex.Message); }
+            }
+            if (_renderLine == null) return;
+
+            try
+            {
+                // (position, direction, color, depthCheck, time) - direction is the full vector
+                // to the other end, not a unit vector.
+                _renderLine.Invoke(null, new object[] { from, to - from, color, false, 0f });
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("[DebugDraw] RenderDebugLine threw, disabling: " + ex.Message);
+                _renderLine = null;
+            }
+        }
+
         // Call once per frame while the shape should be visible; debug primitives last a single
         // frame unless given a lifetime, which is what makes this self-cleaning.
         public static void Sphere(Vec3 center, float radius, uint color = RadiusColor)

@@ -1,0 +1,45 @@
+{
+  "Name": "Pile - Empire Wood (planks_6 #c1ac8f)",
+  "Rules": [
+    {
+      "FromMaterial": "planks_6",
+      "ToMaterial": "",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#c1ac8f"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "wood",
+    "owner-pick"
+  ]
+}

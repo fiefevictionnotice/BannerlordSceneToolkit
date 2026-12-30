@@ -379,6 +379,10 @@ namespace PrefabCreatorTool.GUI
 
         public void ExecuteOpenPileGenerator() => PileGeneratorLayer.Toggle();
 
+        // Help, top right: the Documentation window with this panel's page first and open, and
+        // the Pile Generator's page (moved to its own window, F3) right under it.
+        public void ExecuteOpenDocumentation() => MaterialSwapTool.GUI.DocumentationLayer.ShowTopics("Prefab Creator (F5)", "Pile Generator (F3)");
+
         // Applies (and persists) on every keystroke, same as any other two-way-bound text field in
         // this tool - it's just a string, nothing to validate or fail on, and every naming call
         // site reads PrefabNaming.Prefix fresh each time it's used.

@@ -14,6 +14,10 @@ now, so every hotkey below is live.
 
 
 HOTKEYS (in the scene editor)
+  F3   Pile Generator and scatter brush (hold Left Ctrl to paint)
+  F4   Placement: align to a line, drop, settle, pile
+       Shift+End settle, Ctrl+End drop, Ctrl+Shift+End pile, Ctrl+F4 set line,
+       Shift+F4 align, Ctrl+Shift+F4 align + snap, Shift+Home align + snap + resize
   F5   Prefab Creator
   F6   Prefab Swapper and Distribution
   F7   Scene Analyzer

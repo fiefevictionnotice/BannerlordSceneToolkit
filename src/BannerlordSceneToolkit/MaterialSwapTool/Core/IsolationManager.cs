@@ -106,7 +106,7 @@ namespace MaterialSwapTool.Core
                     e.SetVisibilityExcludeParents(false);
                     Hidden[e.Pointer] = e;
                     hidden++;
-                    try { e.AddTag(IsolatedTag); }
+                    try { if (BannerlordSceneToolkit.SafeTags.HasLongTag(e)) { tagFailed++; } else e.AddTag(IsolatedTag); }
                     catch (Exception ex) { tagFailed++; Log.Warn($"[Isolate] could not tag '{e.Name}': {ex.Message}"); }
                 }
                 catch (Exception ex) { Log.Warn($"[Isolate] could not hide '{e.Name}': {ex.Message}"); }
@@ -162,7 +162,7 @@ namespace MaterialSwapTool.Core
             try
             {
                 e.SetVisibilityExcludeParents(true);
-                try { e.RemoveTag(IsolatedTag); } catch { /* tag may already be gone */ }
+                try { BannerlordSceneToolkit.SafeTags.Remove(e, IsolatedTag); } catch { /* tag may already be gone */ }
                 return true;
             }
             catch (Exception ex)

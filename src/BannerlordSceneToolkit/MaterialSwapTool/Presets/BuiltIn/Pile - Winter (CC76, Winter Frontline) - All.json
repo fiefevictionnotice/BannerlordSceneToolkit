@@ -1,0 +1,180 @@
+{
+  "Name": "Pile - Winter (CC76, Winter Frontline) - All",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#cecece"
+    },
+    {
+      "FromMaterial": "sturgia_wall_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a9a9a9"
+    },
+    {
+      "FromMaterial": "sturgia_wall_c",
+      "ToMaterial": "",
+      "ColorFactor": "#a9a9a9"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "planks",
+      "ColorFactor": "#77828b"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#a4a4a4"
+    },
+    {
+      "FromMaterial": "stone_desert_a_np",
+      "ToMaterial": "ice_b",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "empire_wall_brick",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_gatehouse_floor",
+      "ToMaterial": "ground_roads_c",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_wall_b",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_11",
+      "ToMaterial": "stone_wall_14",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "stone_wall_new_a_noalpha",
+      "ToMaterial": "stone_wall_2a_noparallax",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_road_plaza_a_center",
+      "ToMaterial": "ground_roads_c",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_road_plaza_a_side_1",
+      "ToMaterial": "ground_roads_c",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "empire_road_plaza_a_side_2",
+      "ToMaterial": "ground_roads_c",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "windows_alpha_a",
+      "ToMaterial": "",
+      "ColorFactor": "#aeaeae"
+    },
+    {
+      "FromMaterial": "object_details_empire_a",
+      "ToMaterial": "",
+      "ColorFactor": "#aeaeae"
+    },
+    {
+      "FromMaterial": "empire_wall_inside",
+      "ToMaterial": "multi_mat_snow",
+      "ColorFactor": "#c5d2d7"
+    },
+    {
+      "FromMaterial": "objects_a",
+      "ToMaterial": "",
+      "ColorFactor": "#9b9b9b"
+    },
+    {
+      "FromMaterial": "interior_wood_a",
+      "ToMaterial": "",
+      "ColorFactor": "#888888"
+    },
+    {
+      "FromMaterial": "timber_frame",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "roman_aqueduct_leakings",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "plank_floor_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "plank_floor_a_bleached",
+      "ToMaterial": "",
+      "ColorFactor": "#a2a2a2"
+    },
+    {
+      "FromMaterial": "thatched_roof",
+      "ToMaterial": "roof_normal_np",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "thatched_roof_alpha",
+      "ToMaterial": "roof_normal_np",
+      "ColorFactor": ""
+    },
+    {
+      "FromMaterial": "trunks_b",
+      "ToMaterial": "",
+      "ColorFactor": "#fffae6"
+    },
+    {
+      "FromMaterial": "lights_a",
+      "ToMaterial": "",
+      "ColorFactor": "#fffae6"
+    },
+    {
+      "FromMaterial": "road_a_alpha",
+      "ToMaterial": "ice_a",
+      "ColorFactor": ""
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "all"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "Name": "Pile - CC95 - Wood",
+  "Rules": [
+    {
+      "FromMaterial": "plank_b2",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "plank_end",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "planks",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#a6b6b0"
+    },
+    {
+      "FromMaterial": "doors_windows_c",
+      "ToMaterial": "",
+      "ColorFactor": "#bcd1d1"
+    },
+    {
+      "FromMaterial": "planks_5",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "roof_normal",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "plank_b",
+      "ToMaterial": "",
+      "ColorFactor": "#abb1ca"
+    },
+    {
+      "FromMaterial": "plank_stake_a",
+      "ToMaterial": "",
+      "ColorFactor": "#a1b3b6"
+    },
+    {
+      "FromMaterial": "timber_frame_c",
+      "ToMaterial": "planks_6",
+      "ColorFactor": "#a6b6b0"
+    }
+  ],
+  "Tags": [
+    "pile-look",
+    "from-maps",
+    "wood"
+  ]
+}

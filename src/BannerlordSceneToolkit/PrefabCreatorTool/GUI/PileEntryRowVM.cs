@@ -18,6 +18,7 @@ namespace PrefabCreatorTool.GUI
         private string _countText;
         private string _presetName;
         private bool _snapToSurface;
+        private string _scaleText = "";
 
         public PileEntryRowVM(string prefabName, int count, string presetName, bool snapToSurface,
             Action<PileEntryRowVM> onMoveUp, Action<PileEntryRowVM> onMoveDown, Action<PileEntryRowVM> onRemove, Action<PileEntryRowVM> onCyclePreset)
@@ -44,6 +45,14 @@ namespace PrefabCreatorTool.GUI
         {
             get => _countText;
             set { if (value != _countText) { _countText = value; OnPropertyChangedWithValue(value, nameof(CountText)); } }
+        }
+
+        // This row's own size. Blank = the pile's Scale box.
+        [DataSourceProperty]
+        public string ScaleText
+        {
+            get => _scaleText;
+            set { if (value != _scaleText) { _scaleText = value; OnPropertyChangedWithValue(value, nameof(ScaleText)); } }
         }
 
         public string PresetName

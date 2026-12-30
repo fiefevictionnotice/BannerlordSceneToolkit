@@ -20,6 +20,10 @@ namespace MaterialSwapTool.GUI
         private PresetLoadMode _loadMode = PresetLoadMode.Overwrite;
         private string _modeLabel = "Mode: Overwrite";
         private bool _invertMode;
+        // Looks saved from the Pile Generator (F3) live in the same folder; they are left out
+        // of this list unless this is on. Kept for the session.
+        private static bool _showPileLooks;
+        private string _pileLooksLabel = "Pile Looks (F3): Hidden";
         private string _invertLabel = "Invert: Off";
 
         public PresetBrowserVM(Action closeAction, Action beginDragAction, Action<string, PresetLoadMode, bool> onChosen)
@@ -115,6 +119,20 @@ namespace MaterialSwapTool.GUI
             set { if (value != _invertLabel) { _invertLabel = value; OnPropertyChangedWithValue(value, nameof(InvertLabel)); } }
         }
 
+        [DataSourceProperty]
+        public string PileLooksLabel
+        {
+            get => _pileLooksLabel;
+            set { if (value != _pileLooksLabel) { _pileLooksLabel = value; OnPropertyChangedWithValue(value, nameof(PileLooksLabel)); } }
+        }
+
+        public void ExecuteTogglePileLooks()
+        {
+            _showPileLooks = !_showPileLooks;
+            PileLooksLabel = _showPileLooks ? "Pile Looks (F3): Shown" : "Pile Looks (F3): Hidden";
+            ApplyFilter();
+        }
+
         public void ExecuteRefresh() => Refresh();
         public void ExecuteDragStart() => _beginDragAction?.Invoke();
         public void ExecuteClose() => _closeAction?.Invoke();
@@ -158,6 +176,9 @@ namespace MaterialSwapTool.GUI
             var tagTerm = (TagFilterTerm ?? "").Trim();
             var materialTerm = (MaterialFilterTerm ?? "").Trim();
             IEnumerable<PresetSummary> matches = _allSummaries;
+            int pileLooks = _allSummaries.Count(s => s.Tags.Any(t => string.Equals(t, PrefabCreatorTool.Core.PileLook.PresetTag, StringComparison.OrdinalIgnoreCase)));
+            if (!_showPileLooks)
+                matches = matches.Where(s => !s.Tags.Any(t => string.Equals(t, PrefabCreatorTool.Core.PileLook.PresetTag, StringComparison.OrdinalIgnoreCase)));
 
             if (nameTerm.Length > 0)
             {
@@ -181,7 +202,7 @@ namespace MaterialSwapTool.GUI
 
             StatusText = _allSummaries.Count == 0
                 ? "No saved presets yet."
-                : $"{Presets.Count} of {_allSummaries.Count} preset(s).";
+                : $"{Presets.Count} of {_allSummaries.Count} preset(s)." + (pileLooks > 0 && !_showPileLooks ? $" {pileLooks} pile look(s) from F3 hidden." : "");
         }
 
         private void Choose(string name)

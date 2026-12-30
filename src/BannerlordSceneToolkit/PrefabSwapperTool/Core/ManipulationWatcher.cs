@@ -128,9 +128,17 @@ namespace PrefabSwapperTool.Core
             MaterialSwapTool.Log.Info("[Manipulation] pending observation settled on demand (Shift+R before the stillness window).");
         }
 
+        // Seconds since a Shift key was last seen down. The editor only makes a copy on a
+        // SHIFT-drag, so a selection change with no Shift near it is a click, not a copy.
+        private static float _sinceShift = float.MaxValue;
+        private const float ShiftGraceSeconds = 0.5f;
+
         public static void Tick(float dt)
         {
             if (_sinceSettled < float.MaxValue) _sinceSettled += dt;
+
+            if (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift)) _sinceShift = 0f;
+            else if (_sinceShift < float.MaxValue) _sinceShift += dt;
 
             // Our own edit is in flight - keep following the frames so nothing looks like a
             // sudden jump when the window closes, but record nothing.
@@ -483,9 +491,33 @@ namespace PrefabSwapperTool.Core
         // True when the previously-selected entities all still exist AND have not moved, while
         // something different is now selected. That is the signature of a duplicate: the
         // source is still sitting there and a new entity has taken the selection.
+        //
+        // 2026-12-25: that alone is ALSO the signature of a plain click from one entity to
+        // another, and of the selection jumping between a prefab's child and its parent. Every
+        // such click was logged as "duplicate detected" (tool.log shows "Copy + move" of 40-58 m
+        // settling in a quarter second) and ran the cleanse-at-birth flag clear over the newly
+        // selected entity's whole tree - on a click from a blockout child to its parent that was
+        // all 184 entities of the parent, nine seconds before an editor crash in the outliner
+        // tree. A real copy needs more: Shift held, as many copies as sources, each copy the
+        // same kind of thing as a source, and no parent/child relation to what was selected.
         private static bool LooksLikeDuplicate(List<KeyValuePair<GameEntity, MatrixFrame>> now)
         {
             if (LastStable.Count == 0 || now.Count == 0) return false;
+            if (_sinceShift > ShiftGraceSeconds) return false;      // no Shift: a click
+            if (now.Count != LastStable.Count) return false;        // a copy is one-for-one
+
+            foreach (var kv in now)
+            {
+                if (!Alive(kv.Key)) return false;
+                bool sameKind = false;
+                foreach (var old in LastStable)
+                {
+                    if (!Alive(old.Key)) return false;
+                    if (IsAncestorOf(old.Key, kv.Key) || IsAncestorOf(kv.Key, old.Key)) return false;
+                    if (!sameKind && SameKind(old.Key, kv.Key)) sameKind = true;
+                }
+                if (!sameKind) return false;                        // not a copy of anything selected
+            }
 
             foreach (var kv in LastStable)
             {
@@ -501,6 +533,34 @@ namespace PrefabSwapperTool.Core
                     return false;
 
             return true;
+        }
+
+        // A copy carries its source's name and prefab link.
+        private static bool SameKind(GameEntity a, GameEntity b)
+        {
+            try
+            {
+                string pa = a.GetPrefabName(), pb = b.GetPrefabName();
+                if (!string.IsNullOrEmpty(pa) || !string.IsNullOrEmpty(pb))
+                    return string.Equals(pa ?? "", pb ?? "", StringComparison.Ordinal);
+                return string.Equals(a.Name ?? "", b.Name ?? "", StringComparison.Ordinal);
+            }
+            catch { return false; }
+        }
+
+        private static bool IsAncestorOf(GameEntity ancestor, GameEntity entity)
+        {
+            try
+            {
+                GameEntity e = entity.Parent;
+                for (int depth = 0; depth < 32 && e != null && e.Pointer != UIntPtr.Zero; depth++)
+                {
+                    if (e.Pointer == ancestor.Pointer) return true;
+                    e = e.Parent;
+                }
+            }
+            catch { return true; } // could not tell: treat as related, so not a copy
+            return false;
         }
 
         // Compared by POINTER (separate queries hand back separate managed wrappers for the
