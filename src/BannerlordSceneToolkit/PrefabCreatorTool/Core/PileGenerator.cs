@@ -47,6 +47,13 @@ namespace PrefabCreatorTool.Core
             // Snapped pieces landed by the placement engine / by the old single ray (fallback).
             public int Landed;
             public int LandedByRay;
+            // Max Height: pieces pushed down into the pile, and pieces taller than the limit
+            // on their own. HighestAboveGround: top of the highest landed piece over the ground
+            // under it (NaN = none measured). Millis: the whole Generate call; SceneReads: how
+            // often the scene had to be read for landing (1 is the aim).
+            public int PushedDown, TooTall, SceneReads, Sunk;
+            public float HighestAboveGround = float.NaN;
+            public long Millis;
         }
 
         // True = the pre-2026-12-29 single-ray snap, for comparison or if the new landing
@@ -56,15 +63,46 @@ namespace PrefabCreatorTool.Core
         // How far a landed piece may lean from upright before it slides off and falls again.
         public static float MaxLeanDegrees = 50f;
 
+        // Max height above ground in metres for Generate and Re-Settle, 0 = off. Set by the
+        // panel. A piece that lands with its top higher than this above the ground under the
+        // pile is pushed straight down into the pile (PlacementEngine.LimitHeight has the rule).
+        public static float MaxHeight = 0f;
+
+        // 0 = a different pile every time. Anything else gives the same pile again for the same
+        // rows and place (test hook).
+        public static int Seed = 0;
+        private static Random NewRandom() => Seed == 0 ? new Random() : new Random(Seed);
+
+        // One reading of the scene for all the pieces of one Generate call, see
+        // PlacementEngine.LandSession. Only alive inside Generate / GenerateInArea.
+        private static PrefabSwapperTool.Core.PlacementEngine.LandSession _session;
+
         // Set by the panel before Generate and before each brush stroke.
         // Scale: each generated piece gets a random size between the two (the brush builds its
         // own scale into the frame it passes, from the same numbers).
         public static float ScaleMin = 1f, ScaleMax = 1f;
+        // Random size in percent either way, on top of the scale and of the rows' own sizes.
+        public static float ScaleJitter = 0f;
+        // The pile's Sink text (PileEntry.ParseSink), for rows without one of their own.
+        public static string Sink = "";
         // Whole-pile material swaps and colour, applied to every piece as it is made.
         public static PileLook Look;
 
         // A row with its own Size uses that; the others use the pile's Scale.
-        private static float NextScale(Random rng, PileEntry entry) => entry.PickScale(rng, ScaleMin, ScaleMax);
+        // Onto its side: local up goes level (with a few degrees of slack), so a pole or a
+        // column falls as a lying thing instead of a standing one.
+        public static MatrixFrame TipOver(MatrixFrame f, Random rng) => Tipped(f, rng);
+
+        private static MatrixFrame Tipped(MatrixFrame f, Random rng)
+        {
+            double a = (90.0 + (rng.NextDouble() * 16.0 - 8.0)) * Math.PI / 180.0;
+            float c = (float)Math.Cos(a), s = (float)Math.Sin(a);
+            Vec3 fw = f.rotation.f, up = f.rotation.u;
+            f.rotation = new Mat3(f.rotation.s, fw * c + up * s, up * c - fw * s);
+            return f;
+        }
+
+        private static float NextScale(Random rng, PileEntry entry) => entry.PickScale(rng, ScaleMin, ScaleMax, ScaleJitter);
 
         // Scale lives in the lengths of the basis vectors in this engine.
         private static MatrixFrame Scaled(MatrixFrame f, float scale)
@@ -133,7 +171,14 @@ namespace PrefabCreatorTool.Core
             }
             result.AnchorEntity = anchor;
 
-            var rng = new Random();
+            var rng = NewRandom();
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            float reach = Math.Max(0f, scatterRadius) + 2f;
+            _session = PrefabSwapperTool.Core.PlacementEngine.BeginLanding(scene,
+                new Vec3(referenceFrame.origin.x - reach, referenceFrame.origin.y - reach, 0f),
+                new Vec3(referenceFrame.origin.x + reach, referenceFrame.origin.y + reach, 0f));
+            try
+            {
 
             // Every snapped piece starts above the reference and above everything landed so far.
             float ceiling = referenceFrame.origin.z;
@@ -154,6 +199,7 @@ namespace PrefabCreatorTool.Core
                         placeFrame = Scaled(entry.SnapToSurface && UseLegacySnap
                             ? ResolveSnappedFrame(scene, referenceFrame, scatterRadius, rng)
                             : ResolveFlatFrame(referenceFrame, scatterRadius, rng), pieceScale);
+                        if (entry.LayDown) placeFrame = Tipped(placeFrame, rng);
                     }
                     catch (Exception ex)
                     {
@@ -163,9 +209,15 @@ namespace PrefabCreatorTool.Core
 
                     var piece = PlaceOneInstance(scene, anchor, reselectTag, entry, placeFrame, preset, i, result, placementTag);
                     if (land && piece != null)
-                        LandPiece(scene, piece, ref ceiling, result, () => Scaled(ResolveSnappedFrame(scene, referenceFrame, scatterRadius, rng), pieceScale));
+                    {
+                        entry.PickSink(rng, Sink, out float sinkFrac, out float sinkMeters);
+                        LandPiece(scene, piece, ref ceiling, result, () => Scaled(ResolveSnappedFrame(scene, referenceFrame, scatterRadius, rng), pieceScale), sinkFrac, sinkMeters);
+                    }
                 }
             }
+
+            }
+            finally { EndSession(result, watch); }
             LogLanding(result);
 
             // Every layer is down; only now is it safe to remove collision (see StripPhysics).
@@ -220,7 +272,11 @@ namespace PrefabCreatorTool.Core
             }
             result.AnchorEntity = anchor;
 
-            var rng = new Random();
+            var rng = NewRandom();
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            _session = PrefabSwapperTool.Core.PlacementEngine.BeginLanding(scene, min, max);
+            try
+            {
 
             // Snapped pieces start just above the top of the selected floor, and above
             // everything landed so far.
@@ -243,13 +299,20 @@ namespace PrefabCreatorTool.Core
 
                     float pieceScale = NextScale(rng, entry);
                     placeFrame = Scaled(placeFrame, pieceScale);
+                    if (entry.LayDown) { placeFrame = Tipped(placeFrame, rng); flatFrame = Tipped(flatFrame, rng); }
                     flatFrame = Scaled(flatFrame, pieceScale);
                     var snapped = placeFrame;
                     var piece = PlaceOneInstance(scene, anchor, reselectTag, entry, land ? flatFrame : placeFrame, preset, i, result, placementTag);
                     if (land && piece != null)
-                        LandPiece(scene, piece, ref ceiling, result, () => snapped);
+                    {
+                        entry.PickSink(rng, Sink, out float sinkFrac, out float sinkMeters);
+                        LandPiece(scene, piece, ref ceiling, result, () => snapped, sinkFrac, sinkMeters);
+                    }
                 }
             }
+
+            }
+            finally { EndSession(result, watch); }
             LogLanding(result);
 
             // Every layer is down; only now is it safe to remove collision (see StripPhysics).
@@ -271,11 +334,14 @@ namespace PrefabCreatorTool.Core
         // Lands one freshly placed piece with the F4 engine. If the engine cannot measure the
         // piece (no mesh, no bounding box) or finds nothing under it, the old single-ray frame
         // is used so the piece still ends up somewhere sensible.
-        private static void LandPiece(Scene scene, GameEntity piece, ref float ceiling, GenerateResult result, Func<MatrixFrame> legacyFrame)
+        private static void LandPiece(Scene scene, GameEntity piece, ref float ceiling, GenerateResult result, Func<MatrixFrame> legacyFrame, float sinkFrac = 0f, float sinkMeters = 0f)
         {
-            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true };
+            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true, MaxHeight = Math.Max(0f, MaxHeight), MeasureHeight = true, SinkFraction = sinkFrac, SinkMeters = sinkMeters };
             var diag = new System.Text.StringBuilder();
-            int code = PrefabSwapperTool.Core.PlacementEngine.LandOne(scene, piece, ceiling, opt, out float top, diag);
+            var session = _session;
+            int code = session != null
+                ? PrefabSwapperTool.Core.PlacementEngine.LandOne(session, piece, ceiling, opt, out float top, diag)
+                : PrefabSwapperTool.Core.PlacementEngine.LandOne(scene, piece, ceiling, opt, out top, diag);
             if (diag.Length > 0) Log.Info("[Pile]" + diag.ToString().TrimEnd());
             if (code == 0 || code == 1)
             {
@@ -292,11 +358,29 @@ namespace PrefabCreatorTool.Core
                 EditorFrameSync.Sync(piece);
             }
             catch (Exception ex) { Log.Warn($"[Pile] fallback placement failed on '{piece.Name}': {ex.Message}"); }
+            // It is in the way of the pieces that follow, wherever it ended up.
+            if (session != null) PrefabSwapperTool.Core.PlacementEngine.AddPlaced(session, piece);
+        }
+
+        private static void EndSession(GenerateResult result, System.Diagnostics.Stopwatch watch)
+        {
+            var s = _session;
+            _session = null;
+            result.Millis = watch.ElapsedMilliseconds;
+            if (s == null) return;
+            result.PushedDown = s.PushedDown;
+            result.TooTall = s.TooTall;
+            result.Sunk = s.Sunk;
+            result.SceneReads = s.SceneReads;
+            result.HighestAboveGround = s.HighestAboveGround;
+            Log.Info($"[Pile] timing: {result.Millis} ms in all, scene read {s.SceneReads} time(s) for landing ({s.SceneReadMillis} ms), {s.Pieces} piece(s) landed in one session.");
         }
 
         private static void LogLanding(GenerateResult result)
         {
-            Log.Info($"[Pile] landed {result.Landed} piece(s) with the placement engine, {result.LandedByRay} by the single-ray fallback, legacy={UseLegacySnap}.");
+            string height = MaxHeight > 0f ? $" Max height {MaxHeight:0.##} m: {result.PushedDown} pushed down, {result.TooTall} taller than the limit on their own." : "";
+            string top = float.IsNaN(result.HighestAboveGround) ? "" : $" Highest top {result.HighestAboveGround:0.00} m above the ground.";
+            Log.Info($"[Pile] landed {result.Landed} piece(s) with the placement engine, {result.LandedByRay} by the single-ray fallback, legacy={UseLegacySnap}.{height}{top}");
         }
 
         // For the scatter brush (PrefabSwapperTool/Core/ScatterBrush): the same anchor and the
@@ -436,6 +520,11 @@ namespace PrefabCreatorTool.Core
             public int Moved;
             public int Missed;
             public int Skipped;
+            // Max Height and timing, from the engine (not filled by the legacy pass).
+            public int PushedDown, TooTall, Pieces, Sunk;
+            public float MaxHeight;
+            public float HighestAboveGround = float.NaN;
+            public long Millis = -1;
         }
 
         // 2026-12-29: now the F4 Settle (PlacementEngine.Drop with tilt). It measures each
@@ -443,7 +532,7 @@ namespace PrefabCreatorTool.Core
         // other pieces, lowest first, and only looks at what is under a piece, so the two rules
         // above hold by construction. Unlike the old pass it also LIFTS a piece that is sunk
         // into what it rests on - which the origin-on-the-surface placement used to cause.
-        public static SettleResult SettleDown(Scene scene, List<GameEntity> entities)
+        public static SettleResult SettleDown(Scene scene, List<GameEntity> entities, Func<GameEntity, Vec2> sinkOf = null)
         {
             if (UseLegacySnap) return SettleDownLegacy(scene, entities);
 
@@ -452,13 +541,50 @@ namespace PrefabCreatorTool.Core
             var live = entities.Where(e => e != null && e.Pointer != UIntPtr.Zero).ToList();
             if (live.Count == 0) return result;
 
-            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true };
+            var opt = new PrefabSwapperTool.Core.PlacementEngine.Options { Tilt = true, MaxTiltDegrees = MaxLeanDegrees, UseMeshSupports = true, MaxHeight = Math.Max(0f, MaxHeight), MeasureHeight = true, SinkOf = sinkOf };
             var r = PrefabSwapperTool.Core.PlacementEngine.Drop(scene, live, opt);
             result.Moved = r.Moved;
             result.Missed = r.NothingBelow;
             result.Skipped = r.Failed.Count;
+            result.PushedDown = r.PushedDown;
+            result.TooTall = r.TooTall;
+            result.Sunk = r.Sunk;
+            result.Pieces = r.Pieces;
+            result.MaxHeight = r.MaxHeight;
+            result.HighestAboveGround = r.HighestAboveGround;
+            result.Millis = r.Millis;
             Log.Info($"[SettleDown] engine: moved={result.Moved} missed={result.Missed} skipped={result.Skipped}\n{r.Diag}");
             return result;
+        }
+
+        // Sink Now: pushes pieces that are already in the scene straight down, each by its
+        // share of its own height as it lies (x of sinkOf) plus meters (y). Nothing is
+        // settled first, so pressing it twice sinks twice.
+        public static int SinkPieces(List<GameEntity> entities, Func<GameEntity, Vec2> sinkOf)
+        {
+            int sunk = 0;
+            if (entities == null || sinkOf == null) return 0;
+            foreach (var e in entities)
+            {
+                try
+                {
+                    if (e == null || e.Pointer == UIntPtr.Zero) continue;
+                    var v = sinkOf(e);
+                    if (v.x <= 0f && v.y <= 0f) continue;
+                    if (!PrefabSwapperTool.Core.PlacementEngine.Measure(new[] { e }, out var min, out var max)) continue;
+                    float down = Math.Max(0f, Math.Min(1f, v.x)) * Math.Max(0f, max.z - min.z) + Math.Max(0f, v.y);
+                    if (float.IsNaN(down) || down < 0.001f) continue;
+                    down = Math.Min(down, 10f);
+                    var f = e.GetGlobalFrame();
+                    f.origin = new Vec3(f.origin.x, f.origin.y, f.origin.z - down, 0f);
+                    e.SetGlobalFrame(ref f, true);
+                    EditorFrameSync.Sync(e);
+                    sunk++;
+                }
+                catch (Exception ex) { Log.Warn($"[Pile] sink failed on a piece: {ex.Message}"); }
+            }
+            Log.Info($"[Pile] sink now: {sunk} of {entities.Count} piece(s) pushed down.");
+            return sunk;
         }
 
         private static SettleResult SettleDownLegacy(Scene scene, List<GameEntity> entities)

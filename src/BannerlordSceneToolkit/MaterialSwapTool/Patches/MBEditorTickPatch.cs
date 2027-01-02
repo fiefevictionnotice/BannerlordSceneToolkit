@@ -62,6 +62,10 @@ namespace MaterialSwapTool.Patches
                 || ShortcutSettingsLayer.IsFocusedOnInput
                 || NumericTransformLayer.IsFocusedOnInput
                 || SelectionGrowLayer.IsFocusedOnInput
+                || WeaponAssemblerLayer.IsFocusedOnInput
+                || DecorSetsLayer.IsFocusedOnInput
+                || FloraSpacingLayer.IsFocusedOnInput
+                || TerrainPresetsLayer.IsFocusedOnInput
                 || BackupPanelLayer.IsFocusedOnInput);
         }
 
@@ -122,11 +126,11 @@ namespace MaterialSwapTool.Patches
                 ContinuousRecolorLayer.ReapplyIfArmed();
             }
 
-            if (Input.IsKeyPressed(ToggleKey))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.material"))
                 MaterialSwapLayer.Toggle();
-            if (Input.IsKeyPressed(BackupToggleKey))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.backups"))
                 BackupPanelLayer.Toggle();
-            if (Input.IsKeyPressed(SceneAnalyzerToggleKey))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.analyzer"))
                 SceneAnalyzerLayer.Toggle();
 
             // OPTIONAL SHORTCUTS. Both are modifier combos rather than bare letters: the editor
@@ -141,9 +145,7 @@ namespace MaterialSwapTool.Patches
             // Shift+O with Ctrl explicitly NOT held avoids both. Known cost: typing a capital O
             // into a text box may trigger it - if that bites, rebind again.
             if (Core.ShortcutSettings.Current.IsolateEnabled
-                && Input.IsKeyPressed(InputKey.O)
-                && (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift))
-                && !(Input.IsKeyDown(InputKey.LeftControl) || Input.IsKeyDown(InputKey.RightControl)))
+                && BannerlordSceneToolkit.Keybinds.Pressed("isolate"))
             {
                 var msg = Core.IsolationManager.Toggle();
 
@@ -159,15 +161,57 @@ namespace MaterialSwapTool.Patches
                 MBEditor.AddEditorWarning(msg);
             }
 
+            // Numpad . - frame the selection (camera only). Not while a modifier is held or a
+            // text box has the keyboard, so typing a decimal point still works.
+            if (Core.ShortcutSettings.Current.FrameSelectionEnabled
+                && BannerlordSceneToolkit.Keybinds.Pressed("frame")
+                && !Core.EditorNavigation.TextFieldHasFocus())
+            {
+                string problem = Core.EditorNavigation.FrameSelection(Core.SelectionMemory.GetSelection());
+                if (problem != null) MBEditor.AddEditorWarning(problem);
+            }
+
+            // Ctrl+Shift+J - square sheared barriers on the selection, or in the whole scene
+            // when nothing is selected (see Core/BarrierSquarer.cs).
+            if (BannerlordSceneToolkit.Keybinds.Pressed("barriers.square"))
+            {
+                try
+                {
+                    var sel = Core.SelectionMemory.GetSelection();
+                    var roots = new System.Collections.Generic.List<TaleWorlds.Engine.GameEntity>();
+                    bool whole = sel == null || sel.Count == 0;
+                    if (whole) Core.EntitySelector.CurrentScene.GetEntities(ref roots); else roots.AddRange(sel);
+                    int changed = BannerlordSceneToolkit.BarrierSquarer.FixTree(roots, out int looked);
+                    string where = whole ? "the whole scene" : "the selection";
+                    string msg = changed > 0
+                        ? $"Squared {changed} sheared barrier(s) in {where} ({looked} barrier children checked). Save the scene to keep it."
+                        : $"No sheared barriers in {where} ({looked} barrier children checked).";
+                    MBEditor.AddEditorWarning(msg);
+                    Log.Info("[Barriers] " + msg);
+                }
+                catch (System.Exception ex) { MBEditor.AddEditorWarning("Square barriers failed: " + ex.Message); Log.Warn("[Barriers] " + ex); }
+            }
+
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.windsway")) WindSwayLayer.Toggle();
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.weapons")) WeaponAssemblerLayer.Toggle();
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.decor")) DecorSetsLayer.Toggle();
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.floraspacing")) FloraSpacingLayer.Toggle();
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.terrainpresets")) TerrainPresetsLayer.Toggle();
+
+            // Help (F2 by default; F1 is the editor's own key and opens the modding docs).
+            if (BannerlordSceneToolkit.Keybinds.Pressed("help.open")) HelpLayer.Toggle();
+
+            // Ctrl+Shift+K - spawn visual preview (figure on an sp_visual_* point + the game's
+            // camera position and direction). Ctrl+Shift+Alt+K removes the figure.
+            Core.SpawnVisualPreview.Tick();
+
             // Ctrl+Shift+P - promote the selection to its top-level prefab roots. Composite
             // prefabs keep their visible meshes on CHILD entities, so a viewport click routinely
             // selects a part when the whole prefab is what a swap/isolate/transform wants.
             // Selection-only - nothing in the scene is modified - and applied through the same
             // deferred queue every select-in-editor path uses.
             if (Core.ShortcutSettings.Current.SelectRootEnabled
-                && Input.IsKeyPressed(InputKey.P)
-                && (Input.IsKeyDown(InputKey.LeftControl) || Input.IsKeyDown(InputKey.RightControl))
-                && (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift)))
+                && BannerlordSceneToolkit.Keybinds.Pressed("selectroot"))
             {
                 var selection = Core.SelectionMemory.GetSelection();
                 if (selection.Count == 0)
@@ -221,9 +265,7 @@ namespace MaterialSwapTool.Patches
                          $"repeatEnabled={Core.ShortcutSettings.Current.RepeatLastEnabled}");
 
             if (Core.ShortcutSettings.Current.RepeatLastEnabled
-                && Input.IsKeyPressed(InputKey.R)
-                && (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift))
-                && !Input.IsKeyDown(InputKey.LeftControl) && !Input.IsKeyDown(InputKey.RightControl))
+                && BannerlordSceneToolkit.Keybinds.Pressed("repeat"))
             {
                 // DIAGNOSTIC (2026-08-23, "shift+r doesn't work on copies at all"): the user's
                 // test presses left ZERO log traces, so it is not yet known whether the combo
@@ -239,9 +281,7 @@ namespace MaterialSwapTool.Patches
             // It captures the selection on open precisely because typing digits in the editor
             // usually deselects; see NumericTransform.
             if (Core.ShortcutSettings.Current.NumericTransformEnabled
-                && Input.IsKeyPressed(InputKey.T)
-                && (Input.IsKeyDown(InputKey.LeftControl) || Input.IsKeyDown(InputKey.RightControl))
-                && (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift)))
+                && BannerlordSceneToolkit.Keybinds.Pressed("numeric"))
             {
                 var refusal = NumericTransformLayer.OpenOrReason();
                 if (refusal != null) MBEditor.AddEditorWarning(refusal);
@@ -328,6 +368,14 @@ namespace MaterialSwapTool.Patches
             MeshBlendLayer.Tick(dt);
             NotificationSettingsLayer.Tick(dt);
             ShortcutSettingsLayer.Tick(dt);
+            HelpLayer.Tick(dt);
+            WindSwayLayer.Tick(dt);
+            WeaponAssemblerLayer.Tick(dt);
+            DecorSetsLayer.Tick(dt);
+            FloraSpacingLayer.Tick(dt);
+            TerrainPresetsLayer.Tick(dt);
+            try { BannerlordSceneToolkit.FloraSpacing.Tick(dt, FloraSpacingLayer.IsFocusedOnInput); } catch (System.Exception ex) { Log.Warn("[FloraSpacing] tick: " + ex.Message); }
+            BannerlordSceneToolkit.SceneRoundTrip.Tick(dt);
             NumericTransformLayer.Tick(dt);
             SelectionGrowLayer.Tick(dt);
             BackupManager.Tick(dt);

@@ -1,5 +1,109 @@
 # Changelog
 
+## v0.11.0 - 2027-01-01 (GitHub release, for Bannerlord v1.5.8)
+
+Everything since v0.10.0. Several of these were built between 2026-12-30 and 2027-01-01 without their own changelog entry; this entry is the record.
+Built and used on Bannerlord / Modding Kit v1.5.8. Most of the new panels below were tested
+by script in a test editor and have had little use by hand so far. Back up your scene (F9)
+before using a tool that changes many entities.
+
+**NEW: F2 - Help and keyboard**
+  - F2 opens a keyboard diagram with every toolkit and native editor shortcut, a shortcut
+    list with rebinding, and links to the docs. (F1 stays the editor's own key.)
+
+**NEW: F3 - Pile Generator additions**
+  - 99 ready-made pile presets (rubble, collapsed walls, barricades, log piles, wrecks ...)
+    with a category switch and a search box.
+  - Sink %: pushes each piece into the ground by a share of its own height, fixed or a
+    range (for example 20-60). Per-row sink, a Sink Now button, and it is saved in recipes.
+  - Random +/- %: random size per piece around the Scale value.
+  - Reroll: replaces the last pile with a new random one, also after the panel was closed.
+  - Lay Down per row (logs, planks and poles lie flat), Max Height above the terrain, and a
+    faster Settle.
+  - The panel keeps its rows and settings when closed and reopened.
+
+**NEW: Decoration Sets (Ctrl+Shift+D)**
+  - Dresses the selected tables, shelves, racks, crates, carts or floor with food, weapons,
+    tools, pottery and similar props: 119 sets, including bookshelves, wine cabinets,
+    storage cabinets, open crates and carts.
+  - Crates get a straw bed and are filled up to the rim; table items stay inside the inner
+    85 % of the top so nothing hangs over the edge. Props are never scaled non-uniformly.
+  - Cart loads are the weakest part and may need hand fixes.
+
+**NEW: Too-close Flora (Ctrl+Shift+F)**
+  - Removes painted trees and plants that stand closer together than a distance you set:
+    whole scene, selected terrain nodes, or with a brush.
+
+**NEW: Terrain Layer Presets (Ctrl+Shift+L)**
+  - Puts the whole terrain layer list of a finished map into the open scene, or saves the
+    current scene's layers as your own preset. Ships with the layer sets of eight
+    Calradic Campaign maps.
+
+**NEW: Weapon Assembler (Ctrl+Shift+G)**
+  - Places any native multiplayer weapon as a scene entity, or builds one from crafting
+    pieces.
+
+**NEW: Wind Sway (Ctrl+Shift+W)**
+  - Makes the selected piece rock back and forth with the game's own script (flags, signs,
+    hanging props).
+
+**NEW: Spawn visual preview (Ctrl+Shift+K)**
+  - Shows figures on the sp_visual points and moves the camera to where the multiplayer
+    class-select camera sits (sp_visual_0). Ctrl+Shift+Alt+K removes the figures.
+
+**NEW: Square sheared barriers (Ctrl+Shift+J)**
+  - Fixes barriers whose physics sits off from where they are drawn (skewed barriers under a
+    scaled or flipped parent).
+
+**NEW: Seasons tab in the Culture Preset Generator**
+  - Builds a material swap preset that moves season variants from one season to another,
+    for example new_tree_a2 to new_tree_a2_winter. Built-in presets: Season - Flora - Summer
+    to Winter and back.
+  - Works cleanly for materials made to be swapped on the same mesh. Trees with a separate
+    mesh per season (tree_aspen_summer, tree_spruce ...) are a separate, rough option:
+    aspen and spruce come out wrong. Painted flora is not changed by material swaps.
+
+**CHANGES**
+  - Mouse wheel scrolling in all toolkit lists is slower (40 % of the old speed). Put one
+    number in Documents\Mount and Blade II Bannerlord\BannerlordSceneToolkit\scroll_speed.txt
+    to change it.
+  - F6 prefab swap keeps the old entity's scale by default ("Scale: Inherit").
+  - Numpad . frames the selection.
+  - F9 and F2 list the newer shortcuts.
+
+Also in this release: terrain presets read from other mappers' competition entries are not shipped (kept in the local user preset file only).
+
+## 2027-01-01 - Seasons tab in the Culture Preset Generator (deployed; tested by script in the test editor)
+
+- The Culture Preset Generator has two tabs, Cultures and Seasons. Seasons builds a material swap
+  preset that moves season-variant materials from one season (or Any) to another and saves it under
+  Personal. Data: `ReferenceData\season_materials.json` (175 families in four groups: flora,
+  seasonmesh, outer, timber), logic `Core/SeasonSwap.cs`, generator script
+  `Documents\Claude\season_swap_2027-01-01\gen.py`.
+- Flora (on by default) = materials made to be swapped on the same mesh (new_tree_a, new_tree_a2,
+  new_tree_b, new_tree_b2, new_tree_sycamore_a, tree_beech_b, tree_beech_c, olive_tree_branch_a,
+  tree_far, desert_plant_a). Verified on 8 meshes, both directions.
+- Season-mesh trees (off by default) = tree_aspen_summer and similar, which have a separate mesh per
+  season. A material swap is only a rough match: beech, birch, pine and shrub looked right, aspen and
+  spruce looked wrong. A real fix needs a mesh swap, which is not built.
+- Built-in presets: Season - Flora - Summer to Winter, Season - Flora - Winter to Summer,
+  Season - All Flora incl season-mesh trees (rough) - Summer to Winter.
+- Test hook: `seasons do=show|from|to|flora|mesh|outer|timber|generate|close`, `applypreset name=`.
+
+## 2026-12-30 - Prefab swap keeps the old scale by default (NOT deployed: editor open; compiles)
+
+- The swap scale button in F5 now starts on "Scale: Inherit": the new prefab takes the scale of
+  the entity it replaces. Click it for "Scale: 1x" (the prefab's own scale), which was the old default.
+  `LivePrefabSwapper.InheritSourceScale` default true. The choice is not remembered between editor starts.
+
+## 2026-12-30 - Numpad . frames the selection (deployed 2026-12-30 13:50, after v0.10.0; action tested by script on a crate, key press not tested)
+
+- Numpad . moves the camera along its current view direction so the selection is centered and its
+  bounding sphere spans about 95% of the screen height (a crate then fills roughly a quarter of the screen).
+  `EditorNavigation.FrameSelection`, via `MBEditor.ApplyDeltaToEditorCamera`; the view direction
+  is not changed. Ignored with Ctrl / Shift / Alt held or while a text box has the keyboard.
+  Switch in F9 > Shortcuts ("Frame selection"). The view angle is assumed (60 degrees vertical).
+
 ## 2026-12-30 - v0.10.0 preparation (NOT deployed: editor open; compiles)
 
 - Settle with Supports: Separate Things now warns in the status line when a piece could not be
@@ -2037,3 +2141,20 @@ the crash investigation (later resolved: deploys while the editor was open).
 
 The three standalone mods as they were at merge time, frozen under
 `BannerlordModArchive\v0.4\`. No longer loaded or built.
+
+## 2026-12-30 - Mirror: flipped pieces no longer change on save (deployed 16:58, not hand-tested)
+
+- **Engine fault found:** an entity that is flipped (negative x scale) AND has a roll angle
+  (`rotation_euler` y) gets the sign of that roll reversed every time the editor writes it, in scenes
+  and in saved prefabs. It therefore looks right and wrong on alternate save + reload cycles.
+  Measured in CC_95_battle (roof piece: -0.249, +0.249, -0.249, +0.249 over four saves; mirrored attic
+  anchor: -1.571 / +1.571) and CC_88_battle. Reading is exact (checked live through the bridge: the
+  engine builds Rz Rx Ry * diag(scale) from the file), so the fault is on the write side.
+- **MirrorGroup:** every flipped copy now goes under a flipped anchor (was: only skewed copies), and a
+  mixed selection gets two anchors (`<name>` and `<name>_Flipped`).
+- **CreateAnchorAndAdopt:** a flipped anchor is always upright with only a heading (no pitch, no roll).
+  Before, it took its basis from the mirrored piece, so mirroring a rolled piece made a rolled, flipped
+  anchor that turned the whole group over on every second save.
+- **Not covered:** flipped pieces the user makes by hand (typing a negative scale on a rolled piece)
+  still hit the engine fault. Offline repair scripts: `Documents\Claude\scenetoolkit_mirror_repair_2026-12-28`
+  (fix2.py, fix3.py, scanflip.py, twins.py, verify2.py).

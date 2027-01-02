@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using TaleWorlds.Engine;
+using TaleWorlds.Library;
 using Path = System.IO.Path;
 
 namespace PrefabSwapperTool.Core
@@ -80,8 +81,318 @@ namespace PrefabSwapperTool.Core
             var scene = EntitySelector.CurrentScene;
             var selection = EntitySelector.GetLiveManualSelection();
 
+            // "decor audit=1" | "decor list=1" | "decor panel=1" | "decor undo=1" | "decor reroll=1"
+            // "decor set=<id> density=1 [target=<prefab>]" - Decoration Sets. target= spawns that
+            // prefab where the camera looks and dresses it (tests only); otherwise the selection.
+            if (verb == "decor")
+            {
+                if (B("panel", false)) { MaterialSwapTool.GUI.DecorSetsLayer.Toggle(); return "panel open=" + MaterialSwapTool.GUI.DecorSetsLayer.IsOpen; }
+                if (B("audit", false)) return BannerlordSceneToolkit.DecorSets.Audit();
+                BannerlordSceneToolkit.DecorSets.EnsureLoaded(B("reload", false));
+                if (B("list", false)) return string.Join("\n", BannerlordSceneToolkit.DecorSets.Sets.Select(x => x.Id + " | " + x.Category + " | " + x.Name));
+                if (B("undo", false)) return BannerlordSceneToolkit.DecorSets.Undo();
+                if (B("reroll", false)) return BannerlordSceneToolkit.DecorSets.Reroll(F("density", 1f)) + "\n" + BannerlordSceneToolkit.DecorSets.LastInfo();
+                var set = BannerlordSceneToolkit.DecorSets.Sets.FirstOrDefault(x => x.Id.Equals(S("set", ""), StringComparison.OrdinalIgnoreCase));
+                if (set == null) return "no set '" + S("set", "") + "' (" + BannerlordSceneToolkit.DecorSets.Sets.Count + " loaded, error: " + (BannerlordSceneToolkit.DecorSets.LoadError ?? "none") + ")";
+                var targets = new List<GameEntity>(selection ?? new List<GameEntity>());
+                string extra = "";
+                if (S("target", "") != "")
+                {
+                    var cam = scene.LastFinalRenderCameraFrame;
+                    var look = -cam.rotation.u; look.Normalize();
+                    var at = cam.origin + look * F("dist", 5f);
+                    if (scene.RayCastForClosestEntityOrTerrain(cam.origin + look * 0.5f, cam.origin + look * 80f, out float _, out TaleWorlds.Library.Vec3 hit, out WeakGameEntity _, 0.02f)) at = hit;
+                    var rot = TaleWorlds.Library.Mat3.Identity; rot.RotateAboutUp(F("yaw", 0f) * 0.0174533f);
+                    var t = GameEntity.Instantiate(scene, S("target", ""), new TaleWorlds.Library.MatrixFrame(rot, at), true);
+                    if (t == null) return "target prefab not found";
+                    targets = new List<GameEntity> { t };
+                    extra = "\ntarget " + t.Name + " " + t.GetGlobalFrame().origin;
+                }
+                return BannerlordSceneToolkit.DecorSets.Place(set, F("density", 1f), targets) + extra + "\n" + BannerlordSceneToolkit.DecorSets.LastInfo();
+            }
+
+            // "flora panel=1 | clear=1 | circle=1 x= y= r= | node=1 ix= iy= | preview=1 | apply=1 | takeback=1 | state=1"
+            // with dist= kinds= area=scene|nodes|brush keep=larger|random. Too-close flora.
+            if (verb == "flora")
+            {
+                var FS = typeof(BannerlordSceneToolkit.FloraSpacing);
+                if (B("panel", false)) { MaterialSwapTool.GUI.FloraSpacingLayer.Toggle(); return "panel open=" + MaterialSwapTool.GUI.FloraSpacingLayer.IsOpen; }
+                if (args.ContainsKey("dist")) BannerlordSceneToolkit.FloraSpacing.MinDistance = F("dist", 2.5f);
+                if (args.ContainsKey("kinds")) BannerlordSceneToolkit.FloraSpacing.KindFilter = S("kinds", "") == "*" ? "" : S("kinds", "");
+                if (args.ContainsKey("keep")) BannerlordSceneToolkit.FloraSpacing.KeepLarger = S("keep", "larger") != "random";
+                if (args.ContainsKey("area")) BannerlordSceneToolkit.FloraSpacing.Area = S("area", "") == "nodes" ? BannerlordSceneToolkit.FloraSpacing.AreaMode.Nodes : S("area", "") == "brush" ? BannerlordSceneToolkit.FloraSpacing.AreaMode.Brush : BannerlordSceneToolkit.FloraSpacing.AreaMode.WholeScene;
+                if (B("clear", false)) BannerlordSceneToolkit.FloraSpacing.ClearMarks();
+                if (B("circle", false)) BannerlordSceneToolkit.FloraSpacing.AddCircle(F("x", 0f), F("y", 0f), F("r", 10f));
+                if (B("node", false)) BannerlordSceneToolkit.FloraSpacing.ToggleNode((int)F("ix", 0f), (int)F("iy", 0f));
+                if (B("preview", false)) return BannerlordSceneToolkit.FloraSpacing.Preview();
+                if (B("apply", false)) { BannerlordSceneToolkit.FloraSpacing.Apply(out string am); return am; }
+                if (B("takeback", false)) { return BannerlordSceneToolkit.SceneRoundTrip.RestoreLast(out string te) ? "started" : te; }
+                return $"busy={BannerlordSceneToolkit.SceneRoundTrip.Busy} status='{BannerlordSceneToolkit.SceneRoundTrip.Status}' finished={BannerlordSceneToolkit.SceneRoundTrip.Finished} last='{BannerlordSceneToolkit.SceneRoundTrip.LastResult}' {BannerlordSceneToolkit.FloraSpacing.MarksText()} flora_live={scene.GetFloraInstanceCount()}";
+            }
+
+            // "terrain panel=1 | list=1 | scene=1 | preset=<id> mode=replace|addall|addone layer=<n> exact=1 | save=<name> | takeback=1"
+            if (verb == "terrain")
+            {
+                if (B("panel", false)) { MaterialSwapTool.GUI.TerrainPresetsLayer.Toggle(); return "panel open=" + MaterialSwapTool.GUI.TerrainPresetsLayer.IsOpen; }
+                BannerlordSceneToolkit.TerrainLayerPresets.EnsureLoaded(B("reload", false));
+                if (B("list", false)) return "error: " + (BannerlordSceneToolkit.TerrainLayerPresets.LoadError ?? "none") + "\n" + string.Join("\n", BannerlordSceneToolkit.TerrainLayerPresets.Presets.Select(x => x.Id + " | " + x.Group + " | " + x.Layers.Count + " | " + x.Season));
+                if (B("scene", false)) { var sl = BannerlordSceneToolkit.TerrainLayerPresets.SceneLayers(out string se); return (se ?? "") + " season=" + BannerlordSceneToolkit.TerrainLayerPresets.SceneSeason() + " layers: " + string.Join(", ", sl); }
+                if (args.ContainsKey("save")) return BannerlordSceneToolkit.TerrainLayerPresets.SaveCurrent(S("save", ""));
+                if (B("takeback", false)) { return BannerlordSceneToolkit.SceneRoundTrip.RestoreLast(out string te) ? "started" : te; }
+                var tp = BannerlordSceneToolkit.TerrainLayerPresets.Presets.FirstOrDefault(x => x.Id.Equals(S("preset", ""), StringComparison.OrdinalIgnoreCase));
+                if (tp == null) return "no preset '" + S("preset", "") + "'";
+                var tm = S("mode", "replace") == "addall" ? BannerlordSceneToolkit.TerrainLayerPresets.Mode.AddAll : S("mode", "replace") == "addone" ? BannerlordSceneToolkit.TerrainLayerPresets.Mode.AddOne : BannerlordSceneToolkit.TerrainLayerPresets.Mode.Replace;
+                var names = BannerlordSceneToolkit.TerrainLayerPresets.SceneLayers(out _);
+                string what = BannerlordSceneToolkit.TerrainLayerPresets.Describe(tp, tm, (int)F("layer", -1f), names);
+                BannerlordSceneToolkit.TerrainLayerPresets.Apply(tp, tm, (int)F("layer", -1f), !B("exact", false), out string tmsg);
+                return what + "\n" + tmsg;
+            }
+
+            // "weapon id=mp_hatchet_axe orient=0" - Weapon Assembler: place a preset where the
+            // camera is looking. "weapon panel=1" opens or closes its panel.
+            if (verb == "weapon")
+            {
+                if (B("panel", false)) { MaterialSwapTool.GUI.WeaponAssemblerLayer.Toggle(); return "panel open=" + MaterialSwapTool.GUI.WeaponAssemblerLayer.IsOpen; }
+                BannerlordSceneToolkit.WeaponAssembler.EnsureLoaded();
+                string id = S("id", "");
+                var preset = BannerlordSceneToolkit.WeaponAssembler.Presets.FirstOrDefault(p => p.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+                if (preset == null) return $"no preset '{id}' ({BannerlordSceneToolkit.WeaponAssembler.Presets.Count} loaded, error: {BannerlordSceneToolkit.WeaponAssembler.LoadError ?? "none"})";
+                string msg = BannerlordSceneToolkit.WeaponAssembler.Place(preset, (int)F("orient", 0f), out GameEntity made);
+                if (made == null) return msg;
+                var lines = new List<string> { msg, "root " + made.Name + " " + made.GetGlobalFrame().origin };
+                foreach (var c in made.GetChildren()) lines.Add("child " + c.Name + " " + c.GetGlobalFrame().origin + " scale " + c.GetGlobalFrame().rotation.GetScaleVector());
+                return string.Join("\n", lines);
+            }
+
+            // ---- Pile presets, Max Height and settle timing (2026-12-31) ----
+            //
+            // "pilepresets"                    list: id | category | name | rows | pieces | radius | max height
+            // "pilepresets audit=1"            makes every prefab the presets use once, measures it, removes it
+            // "pilepreset id=<id> x= y= [z=] [seed=1] [maxh=] [radius=] [keep=1]"
+            //                                  builds the preset at x y (z = terrain height unless given)
+            // "stack prefab=<name> n=100 x= y= [z=] [maxh=0] [contacts=3] [grid=1] [ab=0] [gap=0.05]
+            //        [jitter=0.15] [lean=50] [scale=1] [seed=1] [keep=1]"
+            //                                  N copies in a loose stack, settled one by one
+            if (verb == "pilepresets")
+            {
+                var inv = CultureInfo.InvariantCulture;
+                var presets = PrefabCreatorTool.Core.PilePresets.All;
+                if (!B("audit", false))
+                {
+                    var listed = new List<string> { $"{presets.Count} preset(s) in {PrefabCreatorTool.Core.PilePresets.Categories().Count} categories" };
+                    foreach (var p in presets)
+                        listed.Add(string.Format(inv, "{0} | {1} | {2} | {3} row(s) | {4} piece(s) | radius {5:0.##} | max height {6:0.##}",
+                            p.Id, p.Category, p.Recipe.Name, p.Recipe.Entries.Count, p.Recipe.Entries.Sum(e => e.Count), p.Recipe.ScatterRadius, p.Recipe.MaxHeight));
+                    return string.Join("\n", listed);
+                }
+
+                // Every distinct prefab once, well below the terrain at the camera, removed at once.
+                var cam = scene.LastFinalRenderCameraFrame;
+                var at = MatrixFrame.Identity;
+                at.origin = new Vec3(F("x", cam.origin.x), F("y", cam.origin.y), F("z", cam.origin.z - 500f), 0f);
+                var names = presets.SelectMany(p => p.Recipe.Entries.Select(e => e.PrefabName)).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
+                var missing = new List<string>();
+                var noShape = new List<string>();
+                var noBody = new List<string>();
+                var big = new List<string>();
+                var sizes = new List<string>();
+                foreach (var name in names)
+                {
+                    GameEntity made = null;
+                    try
+                    {
+                        made = GameEntity.Instantiate(scene, name, at, true);
+                        if (made == null) { missing.Add(name); continue; }
+                        bool body = false;
+                        try { body = made.HasBody() || made.GetChildren().Any(c => { try { return c.HasBody(); } catch { return false; } }); } catch { }
+                        if (!PlacementEngine.Measure(new[] { made }, out var mn, out var mx)) { noShape.Add(name); continue; }
+                        float sx = mx.x - mn.x, sy = mx.y - mn.y, sz = mx.z - mn.z;
+                        sizes.Add(string.Format(inv, "{0} {1:0.00} x {2:0.00} x {3:0.00}{4}", name, sx, sy, sz, body ? "" : " (no collision)"));
+                        if (!body) noBody.Add(name);
+                        if (Math.Max(sx, Math.Max(sy, sz)) > 8f) big.Add(string.Format(inv, "{0} ({1:0.0} m)", name, Math.Max(sx, Math.Max(sy, sz))));
+                    }
+                    catch (Exception ex) { missing.Add(name + " (" + ex.Message + ")"); }
+                    finally { try { if (made != null) scene.RemoveEntity(made, 0); } catch { } }
+                }
+                var users = new List<string>();
+                foreach (var m in missing.Concat(noShape))
+                {
+                    string bare = m.Split(' ')[0];
+                    users.Add(bare + " <- " + string.Join(", ", presets.Where(p => p.Recipe.Entries.Any(e => e.PrefabName.Equals(bare, StringComparison.OrdinalIgnoreCase))).Select(p => p.Id)));
+                }
+                return $"audit: {names.Count} distinct prefab(s) in {presets.Count} preset(s); missing {missing.Count}; no shape {noShape.Count}; no collision {noBody.Count}; longer than 8 m {big.Count}\n"
+                     + "MISSING: " + (missing.Count == 0 ? "none" : string.Join(", ", missing)) + "\n"
+                     + "NO SHAPE: " + (noShape.Count == 0 ? "none" : string.Join(", ", noShape)) + "\n"
+                     + (users.Count > 0 ? "USED BY:\n" + string.Join("\n", users) + "\n" : "")
+                     + "LONGER THAN 8 M: " + (big.Count == 0 ? "none" : string.Join(", ", big)) + "\n"
+                     + "NO COLLISION: " + (noBody.Count == 0 ? "none" : string.Join(", ", noBody)) + "\n"
+                     + (B("sizes", true) ? "SIZES (x by y by z, meters):\n" + string.Join("\n", sizes) : "");
+            }
+
+            if (verb == "pilepreset")
+            {
+                var preset = PrefabCreatorTool.Core.PilePresets.Find(S("id", ""));
+                if (preset == null) return $"no preset '{S("id", "")}' ({PrefabCreatorTool.Core.PilePresets.All.Count} shipped; 'pilepresets' lists them)";
+                if (!args.ContainsKey("x") || !args.ContainsKey("y")) return "give x= and y= (world position of the pile's center)";
+                var recipe = PrefabCreatorTool.Core.PilePresets.CopyRecipe(preset);
+                float px = F("x", 0f), py = F("y", 0f);
+                float pz = args.ContainsKey("z") ? F("z", 0f) : scene.GetTerrainHeight(new Vec2(px, py), true);
+                var frame = MatrixFrame.Identity;
+                frame.origin = new Vec3(px, py, pz, 0f);
+                float maxh = args.ContainsKey("maxh") ? Math.Max(0f, F("maxh", 0f)) : recipe.MaxHeight;
+                float radius = F("radius", recipe.ScatterRadius);
+
+                float oldMin = PrefabCreatorTool.Core.PileGenerator.ScaleMin, oldMax = PrefabCreatorTool.Core.PileGenerator.ScaleMax, oldH = PrefabCreatorTool.Core.PileGenerator.MaxHeight;
+                var oldLook = PrefabCreatorTool.Core.PileGenerator.Look;
+                PrefabCreatorTool.Core.PileGenerator.GenerateResult g;
+                bool oldGrid = PlacementEngine.UseGrid;
+                try
+                {
+                    PrefabCreatorTool.Core.PileGenerator.ScaleMin = recipe.ScaleMin > 0f ? recipe.ScaleMin : 1f;
+                    PrefabCreatorTool.Core.PileGenerator.ScaleMax = recipe.ScaleMax > 0f ? recipe.ScaleMax : 1f;
+                    PrefabCreatorTool.Core.PileGenerator.Look = new PrefabCreatorTool.Core.PileLook();
+                    PrefabCreatorTool.Core.PileGenerator.MaxHeight = maxh;
+                    PrefabCreatorTool.Core.PileGenerator.Seed = (int)F("seed", 1f);
+                    PlacementEngine.UseGrid = B("grid", true);
+                    ManipulationWatcher.SuppressSelfEdit(1.5f);
+                    g = PrefabCreatorTool.Core.PileGenerator.Generate(scene, frame, recipe.Entries, radius, S("name", "Preset_" + preset.Id), null, float.NaN);
+                }
+                finally
+                {
+                    PrefabCreatorTool.Core.PileGenerator.ScaleMin = oldMin; PrefabCreatorTool.Core.PileGenerator.ScaleMax = oldMax;
+                    PrefabCreatorTool.Core.PileGenerator.Look = oldLook;
+                    PrefabCreatorTool.Core.PileGenerator.MaxHeight = oldH;
+                    PrefabCreatorTool.Core.PileGenerator.Seed = 0;
+                    PlacementEngine.UseGrid = oldGrid;
+                }
+                if (!g.Success) return "generate failed: " + g.Error;
+                _lastGenerated = g.Placed.ToList();
+                int wanted = recipe.Entries.Sum(e => e.Count);
+                PlacementEngine.HeightAboveGround(scene, _lastGenerated, maxh, out float highest, out int over, out int measured);
+                string report = string.Format(CultureInfo.InvariantCulture,
+                    "preset {0} '{1}' at ({2:0.00}, {3:0.00}, {4:0.00}) seed {5}: placed {6} of {7} piece(s) in {8} ms; landed by engine {9}, by ray fallback {10}, failed {11}; scene read {12} time(s) for landing\n"
+                    + "highest top above ground {13:0.00} m (checked again afterwards: {14:0.00} m over {15} piece(s)); max height {16:0.##} m: pushed down {17}, taller than the limit on their own {18}, still above the limit {19}",
+                    preset.Id, recipe.Name, px, py, pz, (int)F("seed", 1f), g.Placed.Count, wanted, g.Millis, g.Landed, g.LandedByRay, g.Failed.Count, g.SceneReads,
+                    g.HighestAboveGround, highest, measured, maxh, g.PushedDown, g.TooTall, over);
+                if (g.Failed.Count > 0) report += "\n" + string.Join("\n", g.Failed.Take(5));
+                if (B("keep", true))
+                    BannerlordSceneToolkit.EditUndo.CaptureCreated($"Test preset {preset.Id} ({g.Placed.Count} piece(s))", g.Placed.Concat(new[] { g.AnchorEntity }));
+                else
+                {
+                    foreach (var e in g.Placed.Concat(new[] { g.AnchorEntity })) { try { if (e != null) scene.RemoveEntity(e, 0); } catch { } }
+                    _lastGenerated = new List<GameEntity>();
+                    report += "\nremoved again (keep=0)";
+                }
+                return report;
+            }
+
+            if (verb == "stack")
+            {
+                var inv = CultureInfo.InvariantCulture;
+                string prefab = S("prefab", "crate_a");
+                int n = Math.Max(1, Math.Min(2000, (int)F("n", 100f)));
+                if (!args.ContainsKey("x") || !args.ContainsKey("y")) return "give x= and y= (world position of the stack)";
+                float px = F("x", 0f), py = F("y", 0f);
+                float pz = args.ContainsKey("z") ? F("z", 0f) : scene.GetTerrainHeight(new Vec2(px, py), true);
+                float gap = F("gap", 0.05f), jitter = F("jitter", 0.15f), scale = Math.Max(0.05f, F("scale", 1f));
+                var rng = new Random((int)F("seed", 1f));
+
+                var pieces = new List<GameEntity>();
+                float nextBottom = pz + 0.3f;
+                for (int i = 0; i < n; i++)
+                {
+                    var f = MatrixFrame.Identity;
+                    f.rotation.RotateAboutUp((float)(rng.NextDouble() * Math.PI * 2.0));
+                    if (Math.Abs(scale - 1f) > 0.0001f) f.rotation = new Mat3(f.rotation.s * scale, f.rotation.f * scale, f.rotation.u * scale);
+                    f.origin = new Vec3(px + (float)(rng.NextDouble() * 2.0 - 1.0) * jitter, py + (float)(rng.NextDouble() * 2.0 - 1.0) * jitter, nextBottom, 0f);
+                    GameEntity e = null;
+                    try { e = GameEntity.Instantiate(scene, prefab, f, true); } catch { }
+                    if (e == null) { foreach (var p in pieces) { try { scene.RemoveEntity(p, 0); } catch { } } return $"prefab '{prefab}' could not be made (unknown name?)"; }
+                    pieces.Add(e);
+                    // Lift it so its underside is at nextBottom, then the next one goes above its top.
+                    if (PlacementEngine.Measure(new[] { e }, out var mn, out var mx))
+                    {
+                        f.origin.z += nextBottom - mn.z;
+                        e.SetGlobalFrame(ref f, true);
+                        nextBottom += (mx.z - mn.z) + gap;
+                    }
+                    else nextBottom += 0.5f + gap;
+                    try { BannerlordSceneToolkit.EditorFrameSync.Sync(e); } catch { }
+                }
+                float stackTop = nextBottom - gap;
+                var start = pieces.Select(p => p.GetGlobalFrame()).ToList();
+
+                var sopt = new PlacementEngine.Options
+                {
+                    Tilt = B("tilt", true),
+                    MaxTiltDegrees = F("lean", 50f),
+                    UseMeshSupports = true,
+                    AsGroup = false,
+                    MinContacts = (int)F("contacts", 3f),
+                    MaxHeight = Math.Max(0f, F("maxh", 0f)),
+                    MeasureHeight = true,
+                };
+                ManipulationWatcher.SuppressSelfEdit(3f);
+                bool oldGrid = PlacementEngine.UseGrid;
+                var outText = new System.Text.StringBuilder();
+                outText.AppendLine(string.Format(inv, "stack: {0} x '{1}' at ({2:0.00}, {3:0.00}), ground {4:0.00}, loose stack top {5:0.00} m above it, contacts {6}, max height {7:0.##}",
+                    n, prefab, px, py, pz, stackTop - pz, sopt.MinContacts, sopt.MaxHeight));
+                try
+                {
+                    string RunOnce(bool grid, out List<MatrixFrame> ended)
+                    {
+                        PlacementEngine.UseGrid = grid;
+                        var r = PlacementEngine.Drop(scene, pieces, sopt);
+                        ended = pieces.Select(p => p.GetGlobalFrame()).ToList();
+                        PlacementEngine.HeightAboveGround(scene, pieces, sopt.MaxHeight, out float highest, out int over, out int measured);
+                        string timing = r.Diag.ToString().Split('\n').LastOrDefault(l => l.Contains(" timing: ")) ?? "";
+                        return string.Format(inv, "grid={0}: settled {1} of {2} in {3} ms; highest top above ground {4:0.00} m (checked again: {5:0.00} m over {6}); pushed down {7}; taller than the limit on their own {8}; still above the limit {9}; left flat {10}; nothing below {11}; failed {12}\n  {13}",
+                            grid ? "on" : "off", r.Moved, r.Pieces, r.Millis, r.HighestAboveGround, highest, measured, r.PushedDown, r.TooTall, over, r.LeftFlat, r.NothingBelow, r.Failed.Count, timing.Trim());
+                    }
+
+                    if (B("ab", false))
+                    {
+                        // The same stack twice: new lookup, back to the start, old lookup. The
+                        // two results should agree to float noise.
+                        outText.AppendLine(RunOnce(true, out var a));
+                        for (int i = 0; i < pieces.Count; i++) { var f = start[i]; pieces[i].SetGlobalFrame(ref f, true); try { BannerlordSceneToolkit.EditorFrameSync.Sync(pieces[i]); } catch { } }
+                        outText.AppendLine(RunOnce(false, out var b));
+                        float worst = 0f; int differ = 0;
+                        for (int i = 0; i < pieces.Count; i++)
+                        {
+                            float d = (a[i].origin - b[i].origin).Length
+                                    + (a[i].rotation.s - b[i].rotation.s).Length + (a[i].rotation.f - b[i].rotation.f).Length + (a[i].rotation.u - b[i].rotation.u).Length;
+                            if (d > worst) worst = d;
+                            if (d > 0.001f) differ++;
+                        }
+                        outText.AppendLine(string.Format(inv, "A/B: largest difference between the two results {0:0.000000} (position + axes), {1} piece(s) differ by more than 0.001", worst, differ));
+                        // Leave the scene as the new lookup made it.
+                        for (int i = 0; i < pieces.Count; i++) { var f = a[i]; pieces[i].SetGlobalFrame(ref f, true); try { BannerlordSceneToolkit.EditorFrameSync.Sync(pieces[i]); } catch { } }
+                    }
+                    else outText.AppendLine(RunOnce(B("grid", true), out _));
+                }
+                finally { PlacementEngine.UseGrid = oldGrid; }
+
+                _lastGenerated = pieces.ToList();
+                if (B("keep", true))
+                    BannerlordSceneToolkit.EditUndo.CaptureCreated($"Test stack ({pieces.Count} x {prefab})", pieces);
+                else
+                {
+                    foreach (var p in pieces) { try { scene.RemoveEntity(p, 0); } catch { } }
+                    _lastGenerated = new List<GameEntity>();
+                    outText.AppendLine("removed again (keep=0)");
+                }
+                return outText.ToString().TrimEnd();
+            }
+
+            // maxh=<meters> on drop / pile / act: Max Height above ground (0 = off).
+            // grid=0: the old way of finding what is under a point, for timing comparisons.
+            PlacementEngine.UseGrid = B("grid", true);
             var opt = new PlacementEngine.Options
             {
+                MaxHeight = Math.Max(0f, F("maxh", 0f)),
+                MeasureHeight = true,
+                MinContacts = (int)F("contacts", 0f),
                 Tilt = B("tilt", true),
                 MaxTiltDegrees = F("maxtilt", 50f),
                 UseMeshSupports = B("mesh", true),
@@ -153,6 +464,7 @@ namespace PrefabSwapperTool.Core
                     // Runs the same entry points the buttons and hotkeys use.
                     PlacementActions.ChildrenSeparately = B("children", false);
                     PlacementActions.GroundPercent = F("ground", 0f);
+                    PlacementActions.MaxHeight = Math.Max(0f, F("maxh", 0f));
                     switch (S("do", ""))
                     {
                         case "selectpiles": return PlacementActions.SelectPilePieces();
@@ -226,12 +538,77 @@ namespace PrefabSwapperTool.Core
                         case "state": return $"armed={ScatterBrush.Armed} radius={ScatterBrush.Radius} box='{vm.ScatterRadiusInput}' status='{vm.GenerateStatus}'";
                         case "extras": vm.ExecuteToggleExtrasSection(); break;
                         case "recipes": vm.ExecuteToggleRecipesSection(); break;
+                        case "presets": vm.ExecuteTogglePresetsSection(); break;
+                        case "presetnext": vm.ExecutePresetCategoryNext(); return vm.PresetCategoryLabel + " | " + string.Join(", ", vm.PresetRows.Select(r => r.Preset.Id));
+                        case "presetsearch": vm.PresetSearchTerm = S("text", "").Replace('_', ' '); return vm.PresetCategoryLabel + " | " + string.Join(", ", vm.PresetRows.Select(r => r.Preset.Id));
+                        case "presetload":
+                        {
+                            var row = vm.PresetRows.FirstOrDefault(r => r.Preset.Id.Equals(S("id", ""), StringComparison.OrdinalIgnoreCase));
+                            if (row == null) return "preset '" + S("id", "") + "' is not in the list as filtered now (" + vm.PresetRows.Count + " shown)";
+                            row.ExecuteLoad();
+                            return vm.GenerateStatus + " | rows: " + string.Join(", ", vm.Entries.Select(r => r.PrefabName)) + " | radius " + vm.ScatterRadiusInput + " scale " + vm.BrushScaleInput + " maxh '" + vm.MaxHeightInput + "'";
+                        }
+                        case "maxh": vm.MaxHeightInput = S("text", ""); return "max height box '" + vm.MaxHeightInput + "'";
+                        case "generate": vm.ExecuteGenerate(); return vm.GenerateStatus;
+                        case "reroll": vm.ExecuteReroll(); return vm.GenerateStatus;
+                        case "sink": vm.SinkInput = S("text", ""); return "sink box '" + vm.SinkInput + "'";
+                        case "jitter": vm.ScaleJitterInput = S("text", ""); return "random size box '" + vm.ScaleJitterInput + "'";
+                        case "scale": vm.BrushScaleInput = S("text", "1"); return "scale box '" + vm.BrushScaleInput + "'";
+                        case "sinknow": vm.ExecuteSinkNow(); return vm.GenerateStatus;
+                        case "rowsink": { int i = (int)F("row", 0f); if (i < 0 || i >= vm.Entries.Count) return "no such row"; vm.Entries[i].SinkText = S("text", ""); return $"row {i} '{vm.Entries[i].PrefabName}' sink '{vm.Entries[i].SinkText}' size '{vm.Entries[i].ScaleText}' lay {vm.Entries[i].LayDown}"; }
+                        case "rowlay": { int i = (int)F("row", 0f); if (i < 0 || i >= vm.Entries.Count) return "no such row"; vm.Entries[i].ExecuteToggleLay(); return $"row {i} '{vm.Entries[i].PrefabName}' {vm.Entries[i].LayLabel}"; }
+                        case "save": vm.RecipeNameInput = S("name", vm.RecipeNameInput); vm.ExecuteSaveRecipe(); return vm.RecipeStatus;
+                        case "recipeload": { var r = vm.RecipeRows.FirstOrDefault(x => string.Equals(x.Recipe.Name, S("name", ""), StringComparison.OrdinalIgnoreCase)); if (r == null) return "no such recipe"; r.ExecuteLoad(); return $"{vm.RecipeStatus} | scale '{vm.BrushScaleInput}' random '{vm.ScaleJitterInput}' sink '{vm.SinkInput}' maxh '{vm.MaxHeightInput}' rows: " + string.Join("; ", vm.Entries.Select(e => $"{e.PrefabName} x{e.CountText} size '{e.ScaleText}' sink '{e.SinkText}' lay {e.LayDown}")); }
+                        case "recipedelete": { var r = vm.RecipeRows.FirstOrDefault(x => string.Equals(x.Recipe.Name, S("name", ""), StringComparison.OrdinalIgnoreCase)); if (r == null) return "no such recipe"; r.ExecuteDelete(); return vm.RecipeStatus; }
+                        case "measure":
+                        {
+                            // Size and depth in the terrain of every piece selected: for checking sink and random size.
+                            var sel = PrefabCreatorTool.Core.EntitySelector.GetManualSelection();
+                            var lines = new List<string>();
+                            foreach (var e in sel.Take(400))
+                            {
+                                if (!PlacementEngine.Measure(new[] { e }, out var mn, out var mx)) continue;
+                                var gf = e.GetGlobalFrame();
+                                float sc = (float)Math.Sqrt(gf.rotation.u.x * gf.rotation.u.x + gf.rotation.u.y * gf.rotation.u.y + gf.rotation.u.z * gf.rotation.u.z);
+                                float ground = scene.GetTerrainHeight(new Vec2((mn.x + mx.x) * 0.5f, (mn.y + mx.y) * 0.5f), true);
+                                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}|{1:0.000}|{2:0.000}|{3:0.000}", e.Name, sc, mx.z - mn.z, ground - mn.z));
+                            }
+                            return "name|scale|height|bottom below terrain at its center\n" + string.Join("\n", lines);
+                        }
+                        case "resettle": vm.ExecuteResettle(); return vm.GenerateStatus;
                         case "add": vm.ExecuteAddEntry(); break;
                         default: return "pilesection do=brush|extras|recipes|add";
                     }
                     return $"brush={vm.ShowBrush} extras={vm.ShowExtras} recipes={vm.ShowRecipes} rows={vm.EntryCount}";
                 }
 
+                case "applypreset":
+                    {
+                        var ap = MaterialSwapTool.Core.MaterialSwapPreset.Load(S("name", "").Replace('_', ' '));
+                        var sel = MaterialSwapTool.Core.EntitySelector.GetLiveManualSelection();
+                        var ar = MaterialSwapTool.Core.MaterialSwapEngine.Apply(sel, ap.Rules, new MaterialSwapTool.Core.ApplyOptions());
+                        return $"preset '{ap.Name}' rules={ap.Rules.Count} selected={sel.Count} touched={ar.EntitiesTouched} swapped={ar.MaterialsSwapped}";
+                    }
+                case "seasons":
+                    {
+                        if (!MaterialSwapTool.GUI.CulturePresetGeneratorLayer.IsOpen) MaterialSwapTool.GUI.CulturePresetGeneratorLayer.Open();
+                        var svm = MaterialSwapTool.GUI.CulturePresetGeneratorLayer.DataSource;
+                        if (svm == null) return "generator panel did not open";
+                        switch (S("do", "show"))
+                        {
+                            case "cultures": svm.ExecuteShowCultureTab(); return "culture tab";
+                            case "close": MaterialSwapTool.GUI.CulturePresetGeneratorLayer.Close(); return "closed";
+                            case "flora": svm.ExecuteToggleSeasonFlora(); break;
+                            case "outer": svm.ExecuteToggleSeasonOuter(); break;
+                            case "mesh": svm.ExecuteToggleSeasonMesh(); break;
+                            case "timber": svm.ExecuteToggleSeasonTimber(); break;
+                            case "from": foreach (var i in svm.SeasonFromList) if (i.Key == S("text", "")) i.ExecuteChoose(); break;
+                            case "to": foreach (var i in svm.SeasonToList) if (i.Key == S("text", "")) i.ExecuteChoose(); break;
+                            case "generate": svm.SeasonNameInput = S("name", "").Replace('_', ' '); svm.ExecuteGenerateSeason(); return svm.StatusText;
+                        }
+                        svm.ExecuteShowSeasonTab();
+                        return svm.SeasonSummary;
+                    }
                 case "pilepanel":
                     PrefabCreatorTool.GUI.PileGeneratorLayer.Toggle();
                     return "pile panel open=" + PrefabCreatorTool.GUI.PileGeneratorLayer.IsOpen;
@@ -239,6 +616,8 @@ namespace PrefabSwapperTool.Core
                 case "brush_cursor":
                     return ScatterBrush.TryCursor(scene, out var cur) ? $"cursor hit ({cur.x:0.00},{cur.y:0.00},{cur.z:0.00})" : "cursor ray hit nothing";
 
+                case "frame":
+                    return MaterialSwapTool.Core.EditorNavigation.FrameSelection(MaterialSwapTool.Core.SelectionMemory.GetSelection()) ?? "framed";
                 case "brush_set":
                 {
                     string msg = "kept list";
@@ -343,9 +722,11 @@ namespace PrefabSwapperTool.Core
                     if (live.Count == 0) return "nothing generated yet";
                     PrefabCreatorTool.Core.PileGenerator.UseLegacySnap = B("legacy", false);
                     PrefabCreatorTool.Core.PileGenerator.SettleResult r;
+                    float keepH = PrefabCreatorTool.Core.PileGenerator.MaxHeight;
+                    if (args.ContainsKey("maxh")) PrefabCreatorTool.Core.PileGenerator.MaxHeight = Math.Max(0f, F("maxh", 0f));
                     try { r = PrefabCreatorTool.Core.PileGenerator.SettleDown(scene, live); }
-                    finally { PrefabCreatorTool.Core.PileGenerator.UseLegacySnap = false; }
-                    return $"resettle moved {r.Moved}, missed {r.Missed}, skipped {r.Skipped}\n" + PlacementEngine.Clearance(scene, live.Concat(selection).ToList());
+                    finally { PrefabCreatorTool.Core.PileGenerator.UseLegacySnap = false; PrefabCreatorTool.Core.PileGenerator.MaxHeight = keepH; }
+                    return $"resettle moved {r.Moved}, missed {r.Missed}, skipped {r.Skipped}, pushed down {r.PushedDown}, too tall {r.TooTall}, highest top above ground {r.HighestAboveGround:0.00} [{r.Millis} ms for {r.Pieces} piece(s)]\n" + PlacementEngine.Clearance(scene, live.Concat(selection).ToList());
                 }
 
                 case "isolate":

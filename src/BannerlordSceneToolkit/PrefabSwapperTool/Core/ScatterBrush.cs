@@ -35,6 +35,9 @@ namespace PrefabSwapperTool.Core
         public static int RadiusKeyEdits;
         public static int PerStamp = 3;           // pieces thrown each time the brush stamps
         public static float ScaleMin = 1f, ScaleMax = 1f;
+        // Random size in percent either way, and the pile's Sink text: as in PileGenerator.
+        public static float ScaleJitter = 0f;
+        public static string Sink = "";
         public static bool Settle = true;         // false = stay upright, just fall
         public static bool RemoveCollision;       // strip physics from every painted piece
         // Pieces land on the terrain and ignore every entity, each other included. For floor
@@ -107,7 +110,15 @@ namespace PrefabSwapperTool.Core
         {
             try
             {
-                var recipe = PileRecipeStore.Load(recipeName);
+                // A saved recipe of that name wins; a shipped preset (by id or name) is the fallback.
+                PileRecipe recipe;
+                try { recipe = PileRecipeStore.Load(recipeName); }
+                catch
+                {
+                    var shipped = PilePresets.Find(recipeName);
+                    if (shipped == null) throw;
+                    recipe = PilePresets.CopyRecipe(shipped);
+                }
                 var list = recipe.Entries.Where(e => !string.IsNullOrWhiteSpace(e.PrefabName) && e.Count >= 1).ToList();
                 if (list.Count == 0) { message = $"Recipe '{recipeName}' has no usable rows."; return false; }
                 Palette = list;
@@ -235,7 +246,7 @@ namespace PrefabSwapperTool.Core
 
                 float yaw = (float)(Rng.NextDouble() * Math.PI * 2.0);
                 // A row with its own Size uses that; the others use the brush Scale.
-                float scale = entry.PickScale(Rng, ScaleMin, ScaleMax);
+                float scale = entry.PickScale(Rng, ScaleMin, ScaleMax, ScaleJitter);
                 float c = (float)Math.Cos(yaw) * scale, s = (float)Math.Sin(yaw) * scale;
                 // Scale lives in the lengths of the basis vectors in this engine.
                 var rot = new Mat3(new Vec3(c, s, 0f, 0f), new Vec3(-s, c, 0f, 0f), new Vec3(0f, 0f, scale, 0f));
@@ -244,6 +255,7 @@ namespace PrefabSwapperTool.Core
                 if (TerrainOnly) { try { ground = scene.GetTerrainHeight(new Vec2(x, y), true); } catch { } }
                 else { try { ground = Math.Max(ground, scene.GetTerrainHeight(new Vec2(x, y), true)); } catch { } }
                 var frame = new MatrixFrame(rot, new Vec3(x, y, ground, 0f));
+                if (entry.LayDown) frame = PileGenerator.TipOver(frame, Rng);
 
                 PrefabCreatorTool.Core.ColorPreset preset = null;
                 if (!string.IsNullOrWhiteSpace(entry.PresetName) && !PresetCache.TryGetValue(entry.PresetName, out preset))
@@ -253,7 +265,7 @@ namespace PrefabSwapperTool.Core
                 }
 
                 var paint = RemoveCollision && !entry.DeletePhysics
-                    ? new PileEntry { PrefabName = entry.PrefabName, Count = entry.Count, PresetName = entry.PresetName, SnapToSurface = true, DeletePhysics = true }
+                    ? new PileEntry { PrefabName = entry.PrefabName, Count = entry.Count, PresetName = entry.PresetName, SnapToSurface = true, DeletePhysics = true, LayDown = entry.LayDown }
                     : entry;
 
                 var piece = PileGenerator.CreatePiece(scene, _stroke.AnchorEntity, _strokeTag, paint, frame, preset, _stroke.Placed.Count, _stroke);
@@ -281,6 +293,7 @@ namespace PrefabSwapperTool.Core
                     }
                     if (SurfaceBelow(scene, x + (float)Math.Cos(a) * r, y + (float)Math.Sin(a) * r, at.z + DropHeight, out var near) && near.z > localTop) localTop = near.z;
                 }
+                entry.PickSink(Rng, Sink, out opt.SinkFraction, out opt.SinkMeters);
                 PlacementEngine.LandOne(scene, piece, localTop + 0.3f, opt, out _);
             }
 

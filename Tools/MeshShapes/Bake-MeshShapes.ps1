@@ -20,7 +20,10 @@ param(
   [int]$MinTris = 100
 )
 $ErrorActionPreference = 'Stop'
-[AppDomain]::CurrentDomain.add_AssemblyResolve([ResolveEventHandler]{ param($s,$ev) $n=($ev.Name -split ',')[0]; $p=Join-Path $TpacBin "$n.dll"; if (Test-Path $p) { [Reflection.Assembly]::LoadFrom($p) } else { $null } })
+# A compiled handler: a script block here can call itself without end (stack overflow) when
+# PowerShell itself asks for an assembly while the block runs.
+Add-Type -TypeDefinition 'using System;using System.IO;using System.Reflection;public static class TpacResolve{public static string Dir;public static void Hook(){AppDomain.CurrentDomain.AssemblyResolve+=(s,e)=>{var n=new AssemblyName(e.Name).Name;var p=Path.Combine(Dir,n+".dll");return File.Exists(p)?Assembly.LoadFrom(p):null;};}}'
+[TpacResolve]::Dir = $TpacBin; [TpacResolve]::Hook()
 Get-ChildItem $TpacBin -Filter *.dll | ForEach-Object { try { [void][Reflection.Assembly]::LoadFrom($_.FullName) } catch {} }
 New-Item -ItemType Directory -Force $Out | Out-Null
 $Out = (Resolve-Path $Out).Path

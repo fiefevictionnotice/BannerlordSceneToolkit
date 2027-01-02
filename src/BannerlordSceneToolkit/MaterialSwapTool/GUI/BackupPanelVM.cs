@@ -297,7 +297,7 @@ namespace MaterialSwapTool.GUI
             });
         }
 
-        public void ExecuteOpenShortcuts() => ShortcutSettingsLayer.Open();
+        public void ExecuteOpenShortcuts() => HelpLayer.Open();   // Help screen (F2); the switches are one button away in there
 
         // Engineering history & confirmed-bug reference - the same accordion window as the User
         // Guide, built with the technical topic set (see DocumentationVM's technical flag).

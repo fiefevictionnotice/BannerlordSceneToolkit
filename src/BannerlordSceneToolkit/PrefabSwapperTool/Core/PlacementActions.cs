@@ -34,6 +34,10 @@ namespace PrefabSwapperTool.Core
         // they touch the terrain, and how far into it (metres). See PlacementEngine.ForceToGround.
         public static float GroundPercent = 0f;
         public static float GroundSink = 0.02f;
+        // Max height above ground, in metres, for Drop, Settle and Pile. 0 = off. A piece that
+        // ends with its top higher than this above the ground under it is pushed straight down
+        // into the pile. See PlacementEngine.LimitHeight for the exact rule.
+        public static float MaxHeight = 0f;
         private static readonly Random GroundRng = new Random();
         private const int ManyChildren = 10;
 
@@ -94,6 +98,7 @@ namespace PrefabSwapperTool.Core
             MaxTiltDegrees = MaxLeanDegrees,
             UseMeshSupports = LandOnBodiless,
             AsGroup = AsOnePiece,
+            MaxHeight = MaxHeight,
         };
 
         private static PlacementEngine.LineOptions LineOptions() => new PlacementEngine.LineOptions

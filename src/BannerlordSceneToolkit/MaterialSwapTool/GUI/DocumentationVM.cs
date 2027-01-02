@@ -691,6 +691,18 @@ namespace MaterialSwapTool.GUI
             "scene is SAVED - that is the engine's click registry, not the copy (see Technical " +
             "Docs, 'Live-reference swaps'); and the repeat occasionally comes out reversed on X " +
             "or Y (never Z), undiagnosed - one Undo away.\n\n" +
+            "CTRL+SHIFT+K - SPAWN VISUAL PREVIEW. Stands a stone stand-in figure on every " +
+            "multiplayer spawn visual point (entities tagged sp_visual_0..5) and puts the " +
+            "editor camera where the game's camera sits on the class-select screen. The game " +
+            "only ever looks from point 0 - you are always on point 0 and points 1-5 are your " +
+            "teammates - so the camera is always in front of point 0, 1.25 m plus your combat " +
+            "camera distance setting away, looking back at it. If the scene has side-specific " +
+            "points (sp_visual_attacker_N / sp_visual_defender_N), pressing again steps " +
+            "through plain, attacker and defender line-ups; one more press turns it off. " +
+            "With no points in the scene it previews on the selected entity. The view is " +
+            "turned with a short right-mouse drag the tool sends itself, so leave the mouse " +
+            "alone for a moment (Esc stops it). The figures are never saved into the scene. " +
+            "CTRL+SHIFT+ALT+K removes them.\n\n" +
             "CTRL+SHIFT+P - SELECT WHOLE PREFAB. Promotes the selection to its top-level " +
             "prefab root(s). Composite prefabs keep their visible meshes on CHILD entities, so " +
             "a viewport click often lands on a column or a wall segment when the whole building " +

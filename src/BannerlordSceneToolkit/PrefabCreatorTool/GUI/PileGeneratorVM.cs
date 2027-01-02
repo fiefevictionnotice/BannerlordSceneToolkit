@@ -33,9 +33,19 @@ namespace PrefabCreatorTool.GUI
         private MBBindingList<PileRecipeRowVM> _recipeRows;
         private string _recipeStatus = "";
 
+        // shipped presets (Core/PilePresets.cs) and the Max Height box
+        private MBBindingList<PilePresetRowVM> _presetRows;
+        private string _presetSearchTerm = "";
+        private string _presetCategoryLabel = "Category: All";
+        private string _presetsHeader = "";
+        private static int _presetCategory = -1;      // -1 = all; else an index into PilePresets.Categories()
+        private string _maxHeightInput = PileGenerator.MaxHeight > 0f ? PileGenerator.MaxHeight.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "";
+
         // scatter brush (PrefabSwapperTool.Core.ScatterBrush paints these rows)
         private string _brushCountInput = "3";
         private string _brushScaleInput = "0.9-1.1";
+        private string _scaleJitterInput = "";
+        private string _sinkInput = "";
         private string _brushArmLabel = "Brush: Off";
         private string _brushKeyLabel = "Paint Key: Left Ctrl";
         private string _brushLandLabel = "Land: Settle";
@@ -52,6 +62,7 @@ namespace PrefabCreatorTool.GUI
             _beginDragAction = beginDragAction;
             _entries = new MBBindingList<PileEntryRowVM>();
             _recipeRows = new MBBindingList<PileRecipeRowVM>();
+            _presetRows = new MBBindingList<PilePresetRowVM>();
             _lookRows = new MBBindingList<PileLookRowVM>();
             _lookPresets = new MBBindingList<PileLookPresetRowVM>();
             RefreshRecipes();
@@ -63,8 +74,32 @@ namespace PrefabCreatorTool.GUI
             _lastBrushMessage = Brush.LastMessage;
             RefreshBrushLabels();
             LoadSections();
+            RefreshPresets();
             RefreshSectionHeaders();
             RefreshLookLabel();
+            // Rows and settings of the panel that was closed come back (2027-01-01): closing
+            // the panel used to throw the whole list away.
+            try { if (_sessionRecipe != null) { ShowRecipe(_sessionRecipe, true); if (string.IsNullOrEmpty(_sessionRecipe.Name)) RecipeNameInput = ""; } }
+            catch (Exception ex) { Log.Warn("Pile panel: could not restore the last rows: " + ex.Message); }
+        }
+
+        private static PileRecipe _sessionRecipe;
+
+        // Called by the layer just before the panel goes away.
+        public void RememberRows()
+        {
+            try
+            {
+                if (Entries.Count == 0) { _sessionRecipe = null; return; }
+                if (!float.TryParse(ScatterRadiusInput, out var radius)) radius = 1.5f;
+                var recipe = new PileRecipe { Name = RecipeNameInput?.Trim() ?? "", ScatterRadius = radius, Entries = ToEntries(), PlacementTag = PlacementTagInput?.Trim() ?? "", Look = BuildLook() };
+                if (ReadScale(out var lo, out var hi) == null) { recipe.ScaleMin = Math.Min(lo, hi); recipe.ScaleMax = Math.Max(lo, hi); }
+                if (ReadMaxHeight(out var maxHeight) == null) recipe.MaxHeight = maxHeight;
+                if (ReadJitter(out var jitter) == null) recipe.ScaleJitter = jitter;
+                if (ReadSink(out var sink) == null) recipe.Sink = sink;
+                _sessionRecipe = recipe;
+            }
+            catch (Exception ex) { Log.Warn("Pile panel: could not remember the rows: " + ex.Message); }
         }
 
         // ---------------------------------------------------------------- folding sections
@@ -74,6 +109,8 @@ namespace PrefabCreatorTool.GUI
         // sections are open is kept between sessions in a small file.
 
         private static bool _showBrush, _showExtras, _showRecipes;
+        // Presets start open: they are the quickest way in, and a new install has no recipes.
+        private static bool _showPresets = true;
         private static bool _sectionsLoaded;
         private string _brushHeader = "", _extrasHeader = "", _recipesHeader = "";
 
@@ -89,6 +126,8 @@ namespace PrefabCreatorTool.GUI
                 if (!System.IO.File.Exists(SectionsFile)) return;
                 var t = System.IO.File.ReadAllText(SectionsFile);
                 _showBrush = t.Contains("brush"); _showExtras = t.Contains("extras"); _showRecipes = t.Contains("recipes");
+                // A file written before the Presets section existed says nothing about it: open.
+                _showPresets = !t.Contains("nopresets");
             }
             catch { }
         }
@@ -98,7 +137,7 @@ namespace PrefabCreatorTool.GUI
             try
             {
                 System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(SectionsFile));
-                System.IO.File.WriteAllText(SectionsFile, (_showBrush ? "brush " : "") + (_showExtras ? "extras " : "") + (_showRecipes ? "recipes" : ""));
+                System.IO.File.WriteAllText(SectionsFile, (_showBrush ? "brush " : "") + (_showExtras ? "extras " : "") + (_showRecipes ? "recipes " : "") + (_showPresets ? "presets" : "nopresets"));
             }
             catch { }
         }
@@ -111,11 +150,172 @@ namespace PrefabCreatorTool.GUI
             OnPropertyChangedWithValue(ShowBrush, nameof(ShowBrush));
             OnPropertyChangedWithValue(_showExtras, nameof(ShowExtras));
             OnPropertyChangedWithValue(_showRecipes, nameof(ShowRecipes));
+            PresetsHeader = (_showPresets ? "[-]  Presets" : "[+]  Presets") + $"  ({PilePresets.All.Count} ready-made piles: rubble, collapsed walls, barricades, wrecks ...)";
+            OnPropertyChangedWithValue(_showPresets, nameof(ShowPresets));
+        }
+
+        // Presets and Saved Recipes are the two long lists: opening one folds the other, or
+        // the panel runs off the bottom of the screen.
+        public void ExecuteTogglePresetsSection() { _showPresets = !_showPresets; if (_showPresets) _showRecipes = false; SaveSections(); RefreshSectionHeaders(); }
+        [DataSourceProperty] public bool ShowPresets => _showPresets;
+        [DataSourceProperty] public string PresetsHeader { get => _presetsHeader; set { if (value != _presetsHeader) { _presetsHeader = value; OnPropertyChangedWithValue(value, nameof(PresetsHeader)); } } }
+        [DataSourceProperty] public string PresetCategoryLabel { get => _presetCategoryLabel; set { if (value != _presetCategoryLabel) { _presetCategoryLabel = value; OnPropertyChangedWithValue(value, nameof(PresetCategoryLabel)); } } }
+        [DataSourceProperty] public string PresetSearchTerm { get => _presetSearchTerm; set { if (value != _presetSearchTerm) { _presetSearchTerm = value; OnPropertyChangedWithValue(value, nameof(PresetSearchTerm)); RefreshPresets(); } } }
+        [DataSourceProperty] public MBBindingList<PilePresetRowVM> PresetRows { get => _presetRows; set { if (value != _presetRows) { _presetRows = value; OnPropertyChangedWithValue(value, nameof(PresetRows)); } } }
+        [DataSourceProperty] public string ScaleJitterInput { get => _scaleJitterInput; set { if (value != _scaleJitterInput) { _scaleJitterInput = value; OnPropertyChangedWithValue(value, nameof(ScaleJitterInput)); } } }
+        [DataSourceProperty] public string SinkInput { get => _sinkInput; set { if (value != _sinkInput) { _sinkInput = value; OnPropertyChangedWithValue(value, nameof(SinkInput)); } } }
+        [DataSourceProperty] public string MaxHeightInput { get => _maxHeightInput; set { if (value != _maxHeightInput) { _maxHeightInput = value; OnPropertyChangedWithValue(value, nameof(MaxHeightInput)); } } }
+
+        public void ExecutePresetCategoryNext() => StepPresetCategory(1);
+        public void ExecutePresetCategoryPrev() => StepPresetCategory(-1);
+
+        private void StepPresetCategory(int step)
+        {
+            int n = PilePresets.Categories().Count;       // states: -1 (all), 0 .. n-1
+            _presetCategory = ((_presetCategory + 1 + step) % (n + 1) + (n + 1)) % (n + 1) - 1;
+            RefreshPresets();
+        }
+
+        private void RefreshPresets()
+        {
+            var cats = PilePresets.Categories();
+            if (_presetCategory >= cats.Count) _presetCategory = -1;
+            string cat = _presetCategory < 0 ? null : cats[_presetCategory];
+            var list = PilePresets.Filter(cat, PresetSearchTerm);
+            PresetRows.Clear();
+            foreach (var p in list) PresetRows.Add(new PilePresetRowVM(p, cat == null, RunLoadPreset));
+            PresetCategoryLabel = (cat ?? "All Categories") + $"  ({list.Count})";
+        }
+
+        // A preset is loaded as a copy: editing the rows afterwards never changes the preset,
+        // and Save Recipe writes the edited copy under the user's own recipes.
+        private void RunLoadPreset(PilePresetRowVM row)
+        {
+            var recipe = PilePresets.CopyRecipe(row.Preset);
+            ShowRecipe(recipe, false);
+            int pieces = recipe.Entries.Sum(e => e.Count);
+            GenerateStatus = $"Loaded preset '{recipe.Name}': {recipe.Entries.Count} row(s), {pieces} piece(s), radius {ScatterRadiusInput} m"
+                + (recipe.MaxHeight > 0f ? $", max height {MaxHeightInput} m" : "")
+                + ". Select one entity where the pile should go and press Generate. Change any row first if you like; Save Recipe keeps your version.";
+        }
+
+        // Rows and numbers of a recipe or preset into the panel. withLook: a saved recipe
+        // brings its Pile Look; a preset leaves the look that is set alone.
+        private void ShowRecipe(PileRecipe recipe, bool withLook)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            Entries.Clear();
+            foreach (var entry in recipe.Entries) Entries.Add(MakeRow(entry));
+            ScatterRadiusInput = recipe.ScatterRadius.ToString("F2");
+            RecipeNameInput = recipe.Name;
+            PlacementTagInput = recipe.PlacementTag ?? "";
+            BrushScaleInput = ScaleText(recipe.ScaleMin > 0f ? recipe.ScaleMin : 1f, recipe.ScaleMax > 0f ? recipe.ScaleMax : 1f);
+            MaxHeightInput = recipe.MaxHeight > 0f ? recipe.MaxHeight.ToString("0.##", inv) : "";
+            ScaleJitterInput = recipe.ScaleJitter > 0f ? recipe.ScaleJitter.ToString("0.##", inv) : "";
+            SinkInput = recipe.Sink ?? "";
+            if (withLook) SetLook(recipe.Look);
+        }
+
+        // The Max Height box: empty, 0 or "off" = no limit. Returns what is wrong, or null.
+        private string ReadMaxHeight(out float maxHeight)
+        {
+            maxHeight = 0f;
+            var text = (MaxHeightInput ?? "").Trim().TrimEnd('m', 'M').Trim();
+            if (text.Length == 0 || text.Equals("off", StringComparison.OrdinalIgnoreCase)) return null;
+            if (!float.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out maxHeight) || maxHeight < 0f || maxHeight > 500f)
+            {
+                maxHeight = 0f;
+                return $"Max Height '{MaxHeightInput}' is not a number of meters between 0 and 500. Leave it empty or 0 for no limit.";
+            }
+            return null;
+        }
+
+        // The Random +/- % box: empty or 0 = every piece exactly the size asked for.
+        private string ReadJitter(out float percent)
+        {
+            percent = 0f;
+            var text = (ScaleJitterInput ?? "").Trim().TrimEnd('%').Trim();
+            if (text.Length == 0) return null;
+            if (!float.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out percent) || percent < 0f || percent > 90f)
+            {
+                percent = 0f;
+                return $"Random +/- % '{ScaleJitterInput}' is not a number between 0 and 90. 20 makes each piece up to 20 percent larger or smaller.";
+            }
+            return null;
+        }
+
+        // The Sink box and the rows' own sink boxes. Returns what is wrong, or null.
+        private string ReadSink(out string sink)
+        {
+            sink = (SinkInput ?? "").Trim();
+            var problem = PileEntry.ParseSink(sink, out _, out _, out _, out _);
+            if (problem != null) return problem;
+            foreach (var row in Entries)
+            {
+                if (string.IsNullOrWhiteSpace(row.PrefabName)) continue;
+                problem = PileEntry.ParseSink(row.SinkText, out _, out _, out _, out _);
+                if (problem != null) return $"Row '{row.PrefabName.Trim()}': {problem}";
+            }
+            return null;
+        }
+
+        // For pieces that are already in the scene: which row made this one (by prefab name),
+        // and so how far it sinks. A piece no row knows uses the pile's Sink box.
+        private Func<GameEntity, TaleWorlds.Library.Vec2> BuildSinkOf(string pileSink, out bool any)
+        {
+            var rows = new Dictionary<string, PileEntry>(StringComparer.OrdinalIgnoreCase);
+            foreach (var e in ToEntries()) if (!rows.ContainsKey(e.PrefabName)) rows[e.PrefabName] = e;
+            any = (PileEntry.ParseSink(pileSink, out _, out var pHi, out _, out var pGiven) == null && pGiven && pHi > 0f)
+                  || rows.Values.Any(r => PileEntry.ParseSink(r.Sink, out _, out var hi, out _, out var given) == null && given && hi > 0f);
+            var rng = new Random();
+            var blank = new PileEntry();
+            return entity =>
+            {
+                string name = null;
+                try { name = entity.GetPrefabName(); } catch { }
+                if (string.IsNullOrEmpty(name)) { try { name = entity.Name; } catch { } }
+                var row = name != null && rows.TryGetValue(name, out var found) ? found : blank;
+                row.PickSink(rng, pileSink, out float frac, out float meters);
+                return new TaleWorlds.Library.Vec2(frac, meters);
+            };
+        }
+
+        // SINK NOW: pushes the selection (or the last pile made here) down by the Sink box,
+        // without settling anything first.
+        public void ExecuteSinkNow()
+        {
+            try
+            {
+                if (!EntitySelector.HasOpenScene) { GenerateStatus = "No scene is currently open."; return; }
+                var problem = ReadSink(out var sink);
+                if (problem != null) { GenerateStatus = problem; return; }
+                var sinkOf = BuildSinkOf(sink, out bool any);
+                if (!any) { GenerateStatus = "Type how far to sink first: 25 is a quarter of each piece's height, 10-40 a random share per piece, 0.3m is meters."; return; }
+
+                var selection = EntitySelector.GetManualSelection();
+                List<GameEntity> targets;
+                string source;
+                if (selection.Count > 0) { targets = selection.SelectMany(ExpandForSettle).Distinct().ToList(); source = $"{selection.Count} selected"; }
+                else if (_lastPlaced.Count > 0) { targets = _lastPlaced.Where(e => e != null && e.Pointer != UIntPtr.Zero).ToList(); source = "the last generated pile"; }
+                else { GenerateStatus = "Select what to sink, or generate a pile first."; return; }
+                if (targets.Count == 0) { GenerateStatus = "Nothing left to sink - those entities are gone."; return; }
+
+                BackupManager.BackupNow("before-apply");
+                PrefabSwapperTool.Core.ManipulationWatcher.SuppressSelfEdit();
+                BannerlordSceneToolkit.EditUndo.CaptureFrames($"Sink ({targets.Count})", targets);
+                int sunk = PileGenerator.SinkPieces(targets, sinkOf);
+                GenerateStatus = $"Sank {sunk} of {targets.Count} piece(s) from {source} by {sink}{(sink.EndsWith("m", StringComparison.OrdinalIgnoreCase) ? "" : " percent of their own height")} (rows with their own sink use that). Pressing again sinks them further; Undo puts them back.";
+            }
+            catch (Exception ex)
+            {
+                GenerateStatus = "Sink failed: " + ex.Message;
+                Log.Error("PileGeneratorVM.ExecuteSinkNow failed: " + ex);
+            }
         }
 
         public void ExecuteToggleBrushSection() { _showBrush = !ShowBrush; if (!_showBrush) Brush.Armed = false; SaveSections(); RefreshSectionHeaders(); }
         public void ExecuteToggleExtrasSection() { _showExtras = !_showExtras; SaveSections(); RefreshSectionHeaders(); }
-        public void ExecuteToggleRecipesSection() { _showRecipes = !_showRecipes; SaveSections(); RefreshSectionHeaders(); }
+        public void ExecuteToggleRecipesSection() { _showRecipes = !_showRecipes; if (_showRecipes) _showPresets = false; SaveSections(); RefreshSectionHeaders(); }
 
         // The brush settings are always in view while the brush is on.
         [DataSourceProperty] public bool ShowBrush => _showBrush || Brush.Armed;
@@ -171,6 +371,12 @@ namespace PrefabCreatorTool.GUI
             Brush.PerStamp = count;
             Brush.ScaleMin = Math.Min(lo, hi);
             Brush.ScaleMax = Math.Max(lo, hi);
+            var jitterProblem = ReadJitter(out float jitter);
+            if (jitterProblem != null) return jitterProblem;
+            var sinkProblem = ReadSink(out string sink);
+            if (sinkProblem != null) return sinkProblem;
+            Brush.ScaleJitter = jitter;
+            Brush.Sink = sink;
             PileGenerator.Look = BuildLook();
             return null;
         }
@@ -442,14 +648,14 @@ namespace PrefabCreatorTool.GUI
             {
                 _lastRadiusKeyEdits = Brush.RadiusKeyEdits;
                 ScatterRadiusInput = Brush.Radius.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
-                _liveBrushText = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput;
+                _liveBrushText = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput + "|" + ScaleJitterInput + "|" + SinkInput;
                 GenerateStatus = $"Brush radius {ScatterRadiusInput} m.  [ smaller, ] larger.";
             }
             // Typing in Radius, Per Stamp or Scale while the brush is on applies at once (the ring
             // follows). A half-typed value is ignored until it reads as a number again.
             if (Brush.Armed)
             {
-                var text = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput;
+                var text = ScatterRadiusInput + "|" + BrushCountInput + "|" + BrushScaleInput + "|" + ScaleJitterInput + "|" + SinkInput;
                 if (text != _liveBrushText) { _liveBrushText = text; try { ReadBrush(); } catch { } }
             }
             if (Brush.LastMessage != _lastBrushMessage)
@@ -554,7 +760,7 @@ namespace PrefabCreatorTool.GUI
 
         private PileEntryRowVM MakeRow(PileEntry entry) =>
             new PileEntryRowVM(entry.PrefabName, entry.Count, entry.PresetName, entry.SnapToSurface, OnMoveUp, OnMoveDown, OnRemoveRow, OnCyclePreset)
-            { DeletePhysics = entry.DeletePhysics, ScaleText = entry.Scale ?? "" };
+            { DeletePhysics = entry.DeletePhysics, ScaleText = entry.Scale ?? "", LayDown = entry.LayDown, SinkText = entry.Sink ?? "" };
 
         private void OnMoveUp(PileEntryRowVM row)
         {
@@ -616,6 +822,15 @@ namespace PrefabCreatorTool.GUI
             var scaleProblem = ReadScale(out var sLo, out var sHi);
             if (scaleProblem != null) { RecipeStatus = scaleProblem; return; }
             recipe.ScaleMin = Math.Min(sLo, sHi); recipe.ScaleMax = Math.Max(sLo, sHi);
+            var heightProblem = ReadMaxHeight(out var maxHeight);
+            if (heightProblem != null) { RecipeStatus = heightProblem; return; }
+            recipe.MaxHeight = maxHeight;
+            var jitterProblem = ReadJitter(out var jitter);
+            if (jitterProblem != null) { RecipeStatus = jitterProblem; return; }
+            recipe.ScaleJitter = jitter;
+            var sinkProblem = ReadSink(out var sink);
+            if (sinkProblem != null) { RecipeStatus = sinkProblem; return; }
+            recipe.Sink = sink;
             PileRecipeStore.Save(recipe);
             RecipeStatus = $"Saved recipe '{recipe.Name}' ({recipe.Entries.Count} entry(ies)).";
             RefreshRecipes();
@@ -682,13 +897,7 @@ namespace PrefabCreatorTool.GUI
 
         private void RunLoadRecipe(PileRecipeRowVM row)
         {
-            Entries.Clear();
-            foreach (var entry in row.Recipe.Entries) Entries.Add(MakeRow(entry));
-            ScatterRadiusInput = row.Recipe.ScatterRadius.ToString("F2");
-            RecipeNameInput = row.Recipe.Name;
-            PlacementTagInput = row.Recipe.PlacementTag ?? "";
-            BrushScaleInput = ScaleText(row.Recipe.ScaleMin > 0f ? row.Recipe.ScaleMin : 1f, row.Recipe.ScaleMax > 0f ? row.Recipe.ScaleMax : 1f);
-            SetLook(row.Recipe.Look);
+            ShowRecipe(row.Recipe, true);
             RecipeStatus = $"Loaded recipe '{row.Recipe.Name}' ({row.Recipe.Entries.Count} entry(ies)).";
         }
 
@@ -706,7 +915,9 @@ namespace PrefabCreatorTool.GUI
             PresetName = r.PresetName,
             SnapToSurface = r.SnapToSurface,
             DeletePhysics = r.DeletePhysics,
+            LayDown = r.LayDown,
             Scale = r.ScaleText?.Trim() ?? "",
+            Sink = r.SinkText?.Trim() ?? "",
         }).Where(e => !string.IsNullOrWhiteSpace(e.PrefabName)).ToList();
 
         // Optional tag written onto every piece as it is placed. Set BEFORE generating - it is
@@ -865,17 +1076,32 @@ namespace PrefabCreatorTool.GUI
 
                 if (targets.Count == 0) { GenerateStatus = "Nothing left to settle - those entities are gone."; return; }
 
+                var heightProblem = ReadMaxHeight(out var maxHeight);
+                if (heightProblem != null) { GenerateStatus = heightProblem; return; }
+                PileGenerator.MaxHeight = maxHeight;
+                // Settling lifts a sunk piece back out, so the Sink box is applied again after it.
+                var sinkProblem = ReadSink(out var sink);
+                if (sinkProblem != null) { GenerateStatus = sinkProblem; return; }
+                var sinkOf = BuildSinkOf(sink, out bool anySink);
+
                 BackupManager.BackupNow("before-apply");
                 PrefabSwapperTool.Core.ManipulationWatcher.SuppressSelfEdit();
 
                 // Frame-only, so the captured frames are a complete undo.
                 BannerlordSceneToolkit.EditUndo.CaptureFrames($"Re-settle ({targets.Count})", targets);
 
-                var result = PileGenerator.SettleDown(EntitySelector.CurrentScene, targets);
+                var result = PileGenerator.SettleDown(EntitySelector.CurrentScene, targets, anySink ? sinkOf : null);
 
                 var msg = $"Re-settled {result.Moved} piece(s) from {source}.";
                 if (result.Missed > 0) msg += $" {result.Missed} had nothing beneath them and were left where they were.";
                 if (result.Skipped > 0) msg += $" {result.Skipped} skipped.";
+                if (result.MaxHeight > 0f)
+                {
+                    msg += $" Max height {result.MaxHeight:0.##} m: {result.PushedDown} pushed down into the pile.";
+                    if (result.TooTall > 0) msg += $" {result.TooTall} taller than the limit on their own; they stand on the ground and stick out above it.";
+                }
+                if (result.Sunk > 0) msg += $" Sink: {result.Sunk} pushed into what they rest on.";
+                if (result.Millis >= 0) msg += $" Took {result.Millis} ms for {result.Pieces} piece(s).";
                 GenerateStatus = msg;
             }
             catch (Exception ex)
@@ -883,6 +1109,24 @@ namespace PrefabCreatorTool.GUI
                 GenerateStatus = "Re-settle failed: " + ex.Message;
                 Log.Error("PileGeneratorVM.ExecuteResettle failed: " + ex);
             }
+        }
+
+        // The pieces and the anchor of the last Generate, children first. Its undo step stays
+        // on the stack and finds them already gone.
+        private int RemoveLastPile()
+        {
+            int removed = 0;
+            PrefabSwapperTool.Core.ManipulationWatcher.SuppressSelfEdit(1.5f);
+            try { MaterialSwapTool.Core.LiveSceneChecks.SetEditorSelection(new List<GameEntity>()); } catch { }
+            foreach (var e in _lastGenerated)
+            {
+                try { if (e != null && e.Pointer != UIntPtr.Zero) { e.Remove(0); removed++; } } catch { }
+            }
+            try { if (_lastAnchor != null && _lastAnchor.Pointer != UIntPtr.Zero) _lastAnchor.Remove(0); } catch { }
+            _lastPlaced = new List<GameEntity>();
+            _lastGenerated = new List<GameEntity>();
+            _lastAnchor = null;
+            return removed;
         }
 
         // A selected pile anchor holds no geometry of its own - settle its children instead, or
@@ -900,10 +1144,51 @@ namespace PrefabCreatorTool.GUI
             yield return entity;
         }
 
-        public void ExecuteGenerate()
+        // Where the last Generate put its pile, for Reroll. Static, so closing the panel to
+        // look at the pile and opening it again does not lose it; tied to the scene it was
+        // made in, so nothing from a closed scene is ever touched.
+        private static bool _lastWasArea;
+        private static bool _hasLastPlaceRaw;
+        private static UIntPtr _lastScene;
+        private static MatrixFrame _lastReference;
+        private static float _lastStartHeight = float.NaN;
+        private static List<GameEntity> _lastAreaSelection = new List<GameEntity>();
+        private static GameEntity _lastAnchor;
+        // Not _lastPlaced: a brush stroke replaces that, and Reroll must never remove a stroke.
+        private static List<GameEntity> _lastGenerated = new List<GameEntity>();
+
+        private static UIntPtr ScenePointer()
+        {
+            try { var s = EntitySelector.CurrentScene; return s == null ? UIntPtr.Zero : s.Pointer; } catch { return UIntPtr.Zero; }
+        }
+
+        private static bool _hasLastPlace
+        {
+            get
+            {
+                if (_hasLastPlaceRaw && _lastScene != ScenePointer())
+                {
+                    _hasLastPlaceRaw = false; _lastAnchor = null;
+                    _lastGenerated = new List<GameEntity>(); _lastAreaSelection = new List<GameEntity>();
+                }
+                return _hasLastPlaceRaw;
+            }
+            set { _hasLastPlaceRaw = value; if (value) _lastScene = ScenePointer(); }
+        }
+
+        public void ExecuteGenerate() => RunGenerate(false);
+
+        // REROLL: removes the pile the last Generate made and makes a new one in the same
+        // place from the rows and numbers as they are now. Generate leaves the new pieces
+        // selected, so without this the reference entity had to be found and selected again
+        // for every try.
+        public void ExecuteReroll() => RunGenerate(true);
+
+        private void RunGenerate(bool reroll)
         {
             try
             {
+                if (reroll && !_hasLastPlace) { GenerateStatus = "Nothing to reroll yet: Generate a pile first. Reroll then replaces it with a new one in the same place."; return; }
                 if (!EntitySelector.HasOpenScene) { GenerateStatus = "No scene is currently open."; return; }
                 var selection = EntitySelector.GetManualSelection();
 
@@ -917,42 +1202,72 @@ namespace PrefabCreatorTool.GUI
                 if (scaleProblem != null) { GenerateStatus = scaleProblem; return; }
                 PileGenerator.ScaleMin = Math.Min(sLo, sHi);
                 PileGenerator.ScaleMax = Math.Max(sLo, sHi);
+                var heightProblem = ReadMaxHeight(out var maxHeight);
+                if (heightProblem != null) { GenerateStatus = heightProblem; return; }
+                PileGenerator.MaxHeight = maxHeight;
+                var jitterProblem = ReadJitter(out var jitter);
+                if (jitterProblem != null) { GenerateStatus = jitterProblem; return; }
+                PileGenerator.ScaleJitter = jitter;
+                var sinkProblem = ReadSink(out var sink);
+                if (sinkProblem != null) { GenerateStatus = sinkProblem; return; }
+                PileGenerator.Sink = sink;
                 var look = BuildLook();
                 var badLookColor = look.BadColor();
                 if (badLookColor != null) { GenerateStatus = $"Pile Look color '{badLookColor}' is not a hex color like #8a6f4d."; return; }
                 PileGenerator.Look = look;
 
                 PileGenerator.GenerateResult result;
-                if (_isAreaMode)
+                bool area = reroll ? _lastWasArea : _isAreaMode;
+                int removedOld = 0;
+                if (area)
                 {
-                    if (selection.Count == 0) { GenerateStatus = "Select the floor entity/entities to scatter onto first."; return; }
+                    var floor = reroll ? _lastAreaSelection.Where(e => e != null && e.Pointer != UIntPtr.Zero).ToList() : selection;
+                    if (floor.Count == 0) { GenerateStatus = reroll ? "The floor the last pile was scattered on is gone. Select it again and press Generate." : "Select the floor entity/entities to scatter onto first."; return; }
                     BackupManager.BackupNow("before-apply");
-                    result = PileGenerator.GenerateInArea(EntitySelector.CurrentScene, selection, entries, anchorName, PlacementTagInput);
+                    if (reroll) removedOld = RemoveLastPile();
+                    result = PileGenerator.GenerateInArea(EntitySelector.CurrentScene, floor, entries, anchorName, PlacementTagInput);
+                    if (result.Success) { _lastWasArea = true; _lastAreaSelection = floor.ToList(); _hasLastPlace = true; }
                 }
                 else
                 {
-                    if (selection.Count != 1) { GenerateStatus = $"Select exactly ONE placed entity as the pile's center (selected: {selection.Count})."; return; }
+                    if (!reroll && selection.Count != 1) { GenerateStatus = $"Select exactly ONE placed entity as the pile's center (selected: {selection.Count})."; return; }
                     if (!float.TryParse(ScatterRadiusInput, out var radius) || radius <= 0f) { GenerateStatus = "Scatter Radius must be a positive number."; return; }
 
                     BackupManager.BackupNow("before-apply");
-                    var referenceFrame = selection[0].GetGlobalFrame();
-                    // Pieces fall from the top of the reference entity (its origin if it is an empty).
+                    MatrixFrame referenceFrame;
                     float startHeight = float.NaN;
-                    try { startHeight = selection[0].GetGlobalBoundingBox().max.z; } catch { }
+                    if (reroll) { referenceFrame = _lastReference; startHeight = _lastStartHeight; removedOld = RemoveLastPile(); }
+                    else
+                    {
+                        referenceFrame = selection[0].GetGlobalFrame();
+                        // Pieces fall from the top of the reference entity (its origin if it is an empty).
+                        try { startHeight = selection[0].GetGlobalBoundingBox().max.z; } catch { }
+                    }
                     result = PileGenerator.Generate(EntitySelector.CurrentScene, referenceFrame, entries, radius, anchorName, PlacementTagInput, startHeight);
+                    if (result.Success) { _lastWasArea = false; _lastReference = referenceFrame; _lastStartHeight = startHeight; _hasLastPlace = true; }
                 }
 
                 if (!result.Success) { GenerateStatus = "Failed: " + result.Error; return; }
+                _lastAnchor = result.AnchorEntity;
 
-                var msg = $"Created '{result.AnchorEntity.Name}', placed {result.Placed.Count} of {totalRequested} requested piece(s).";
+                var msg = (reroll ? $"Rerolled: removed the last pile ({removedOld} piece(s)). " : "") + $"Created '{result.AnchorEntity.Name}', placed {result.Placed.Count} of {totalRequested} requested piece(s).";
                 if (result.TextureFailed.Count > 0) msg += $" {result.TextureFailed.Count} placed but their texture set failed to apply.";
                 if (result.Failed.Count > 0) msg += $" {result.Failed.Count} failed: {string.Join("; ", result.Failed.Take(3))}{(result.Failed.Count > 3 ? "; ..." : "")}";
                 if (result.Tagged > 0) msg += $" Tagged {result.Tagged} with '{PlacementTagInput.Trim()}'.";
                 if (result.PhysicsCleared > 0) msg += $" Cleared physics on {result.PhysicsCleared} body/bodies.";
                 if (Math.Abs(sLo - 1f) > 0.0001f || Math.Abs(sHi - 1f) > 0.0001f) msg += $" Scale {ScaleText(Math.Min(sLo, sHi), Math.Max(sLo, sHi))}.";
+                if (jitter > 0f) msg += $" Random size +/- {jitter:0.#} percent.";
+                if (result.Sunk > 0) msg += $" Sink: {result.Sunk} piece(s) pushed into what they landed on.";
                 if (!look.IsEmpty) msg += $" Look: {look.Describe()}.";
+                if (maxHeight > 0f)
+                {
+                    msg += $" Max height {maxHeight:0.##} m: {result.PushedDown} pushed down into the pile.";
+                    if (result.TooTall > 0) msg += $" {result.TooTall} taller than the limit on their own.";
+                }
+                msg += $" Took {result.Millis} ms.";
 
                 _lastPlaced = result.Placed.ToList();
+                _lastGenerated = result.Placed.ToList();
 
                 // Anchor included: undo has to remove it too, or an empty anchor is left behind
                 // looking like a real object (see EditUndo).

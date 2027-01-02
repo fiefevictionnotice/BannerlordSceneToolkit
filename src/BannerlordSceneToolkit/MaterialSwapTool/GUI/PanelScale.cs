@@ -30,12 +30,12 @@ namespace MaterialSwapTool.GUI
 
         // Apply the shared global scale to this layer. Call once, right after the movie loads and
         // the layer is added to the screen. (panelKey is unused - kept for call-site stability.)
-        public static void Apply(GauntletLayer layer, string panelKey)
+        public static void Apply(GauntletLayer layer, string panelKey, float factor = 1f)
         {
             if (layer == null) return;
             try
             {
-                layer.UIContext.ScaleModifier = PanelScaleStore.Get(panelKey);
+                layer.UIContext.ScaleModifier = PanelScaleStore.Get(panelKey) * factor;
             }
             catch (Exception ex)
             {
@@ -53,14 +53,15 @@ namespace MaterialSwapTool.GUI
         // handleKeys=false keeps only the resync. Needed by the Grow Selection panel (2026-10-04):
         // its radius keys are +/- with Ctrl meaning "0.25 step", so with the scale keys live on
         // that layer too, Ctrl+Numpad+ inside it stepped the radius AND grew the panel at once.
-        public static bool HandleHotkeys(GauntletLayer layer, string panelKey, bool handleKeys = true)
+        // factor: this panel is drawn that much bigger than the shared size (Help uses 1.1).
+        public static bool HandleHotkeys(GauntletLayer layer, string panelKey, bool handleKeys = true, float factor = 1f)
         {
             if (layer == null) return false;
 
             // Live-sync to the global scale (propagates changes made from other panels).
             try
             {
-                float g = PanelScaleStore.Get();
+                float g = PanelScaleStore.Get() * factor;
                 if (Math.Abs(layer.UIContext.ScaleModifier - g) > 0.0001f)
                     layer.UIContext.ScaleModifier = g;
             }
@@ -68,6 +69,8 @@ namespace MaterialSwapTool.GUI
             {
                 Log.Warn("[PanelScale] sync failed for '" + panelKey + "': " + ex.Message);
             }
+
+            ScrollTuning.Tick(layer, panelKey);
 
             if (!handleKeys) return false;
 
@@ -95,7 +98,7 @@ namespace MaterialSwapTool.GUI
             PanelScaleStore.Set(panelKey, next);
             try
             {
-                layer.UIContext.ScaleModifier = next;
+                layer.UIContext.ScaleModifier = next * factor;
             }
             catch (Exception ex)
             {

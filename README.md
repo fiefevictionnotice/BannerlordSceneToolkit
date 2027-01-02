@@ -166,7 +166,8 @@ has the same version number as the game.
 
 | Toolkit release | Bannerlord / Modding Kit version | Notes |
 |-----------------|----------------------------------|-------|
-| [v0.10.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.10.0) (latest) | v1.5.7 | Adds the F3 Pile Generator window with scatter brush and pile looks, and the F4 Placement panel (align, drop, settle, pile, outer meshes). Not tried on v1.4.8. |
+| [v0.11.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.11.0) (latest) | v1.5.8 | Adds F2 help, 99 pile presets with sink and random size, Decoration Sets, Too-close Flora, Terrain Layer Presets, Weapon Assembler, Wind Sway, spawn visual preview and the Seasons tab. Not tried on v1.5.7. |
+| [v0.10.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.10.0) | v1.5.7 | Adds the F3 Pile Generator window with scatter brush and pile looks, and the F4 Placement panel (align, drop, settle, pile, outer meshes). Not tried on v1.4.8. |
 | [v0.9.1](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.9.1) | v1.5.7 | v0.9.0 plus two editor-crash fixes (siege machines, tags of 64+ characters). Not tried on v1.4.8. |
 | [v0.9.0](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.9.0) | v1.5.7 | Built and tested against v1.5.7. Use v0.9.1 instead. |
 | [v0.8.1](https://github.com/fiefevictionnotice/BannerlordSceneToolkit/releases/tag/v0.8.1) | v1.4.8 | On v1.5.7, Distribute along path places every copy without rotation. Use v0.9.1 there. |

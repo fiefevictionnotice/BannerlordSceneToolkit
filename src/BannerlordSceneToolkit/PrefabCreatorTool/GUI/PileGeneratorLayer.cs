@@ -99,7 +99,7 @@ namespace PrefabCreatorTool.GUI
                 Log.Warn("PileGeneratorLayer teardown issue: " + ex.Message);
             }
             _layer = null;
-            _dataSource = null;
+            _dataSource?.RememberRows(); _dataSource = null;
             _rootWidget = null;
             _entriesBox = null; _panel = null; _sizedFor = -1; _sizedHeight = -1f; _sizedWidth = MainWidth;
         }
@@ -117,7 +117,7 @@ namespace PrefabCreatorTool.GUI
             {
                 Log.Warn("Tick threw (stale layer after a scene switch?): " + ex.Message);
                 _layer = null;
-                _dataSource = null;
+                _dataSource?.RememberRows(); _dataSource = null;
                 _rootWidget = null;
             _entriesBox = null; _panel = null; _sizedFor = -1; _sizedHeight = -1f; _sizedWidth = MainWidth;
             }
@@ -151,10 +151,11 @@ namespace PrefabCreatorTool.GUI
             float h = 32f                    // top and bottom margin
                     + 36f                    // title
                     + list + 4f              // row list
-                    + 36f + 34f + 38f        // Add Entry, mode, radius / anchor
+                    + 36f + 34f + 38f + 38f  // Add Entry, mode, radius / scale, sink / anchor
                     + 40f + 36f + 58f        // Generate row, select / look row, status
-                    + 3f * 30f               // three section headers
+                    + 4f * 30f               // four section headers
                     + 30f + 6f;              // Close, slack
+            if (_dataSource.ShowPresets) h += 38f + 286f;   // category / search row, list
             if (_dataSource.ShowBrush) h += 78f;
             if (_dataSource.ShowExtras) h += 34f + 40f + 34f;
             if (_dataSource.ShowRecipes) h += 38f + 36f + 38f + 20f + 246f;

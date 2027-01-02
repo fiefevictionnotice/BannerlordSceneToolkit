@@ -31,11 +31,14 @@
                                     <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
                                       <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@PrefabName" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="prefab name, e.g. rock_a" /></Children>
                                     </Widget>
-                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="72" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
+                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="52" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
                                       <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@CountText" Brush="PrefabCreatorTool.InputText" MarginLeft="4" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="How many of this row's prefab to place. Blank, zero or unreadable values count as 1." /></Children>
                                     </Widget>
-                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="96" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
+                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="134" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
                                       <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@ScaleText" Brush="PrefabCreatorTool.InputText" MarginLeft="4" DefaultSearchText="size" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Size of THIS row's pieces only, for Generate and for the brush. Leave it blank to use the Scale box below. One number makes every piece of the row that size (1 is the prefab's own size, 2 is double); two numbers with a dash give each piece a random size between them: 0.8-1.2. Saved with the recipe." /></Children>
+                                    </Widget>
+                                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="76" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="2">
+                                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@SinkText" Brush="PrefabCreatorTool.InputText" MarginLeft="4" DefaultSearchText="sink" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="How far THIS row's pieces are pushed into what they land on. Leave it blank to use the Sink box below; type 0 for a row that must not sink. A plain number is a percent of the piece's own height as it lies: 25 buries a quarter of it. Two numbers with a dash give each piece its own random share: 10-40. With an m it is meters: 0.3m, 0.1-0.4m. Saved with the recipe." /></Children>
                                     </Widget>
                                     <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="28" Brush="Popup.Cancel.Button" Command.Click="ExecuteMoveUp" MarginRight="1">
                                       <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="^" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Moves this row one layer up, toward the top of the pile." /></Children>
@@ -55,6 +58,9 @@
                                     </ButtonWidget>
                                     <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteTogglePhysics" MarginRight="2">
                                       <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PhysicsLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Keep: pieces keep their collision. Delete: once the pile is built, this row's pieces lose collision and are tagged pile_nophys; they stop responding to clicks, and it takes full effect after a save and reload." /></Children>
+                                    </ButtonWidget>
+                                    <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleLay" MarginRight="2">
+                                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@LayLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="On: each piece of this row is tipped onto its side before it falls. For things whose prefab stands upright but that belong lying in a heap: poles, columns, ladders, spears, beams. Saved with the recipe." /></Children>
                                     </ButtonWidget>
                                     <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleSnap">
                                       <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@SnapLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="On: each piece of this row is dropped straight down onto whatever is beneath it. Off: pieces are scattered flat at the reference height." /></Children>
@@ -96,7 +102,25 @@
                 <Widget WidthSizePolicy="Fixed" SuggestedWidth="116" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="12">
                   <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@BrushScaleInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Size of every piece this panel places, for Generate and for the brush, except rows that have a size of their own typed in their size box. One number makes every piece that size: 1 is the prefab's own size, 2 is double, 0.5 is half. Two numbers with a dash give each piece a random size between them: 0.8-1.2. Saved with the recipe." /></Children>
                 </Widget>
-                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="92" HeightSizePolicy="StretchToParent" Text="Anchor:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="118" HeightSizePolicy="StretchToParent" Text="Random +/- %:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@ScaleJitterInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="0" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Random size for every piece, in percent either way: 20 makes each piece between 0.8 and 1.2 times the size it would have had, so Scale 1 with 20 here gives 0.8 to 1.2 and Scale 2 gives 1.6 to 2.4. It also applies to rows with their own size. Empty or 0 means every piece is exactly the size asked for. Used by Generate, Reroll and the brush; saved with the recipe." /></Children>
+                </Widget>
+              </Children>
+            </ListPanel>
+
+            <!-- Sink and anchor name. Code: PileEntry.ParseSink, PlacementEngine.ApplySink. The row is
+                 counted in PileGeneratorLayer.SizeEntryList. -->
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="60" HeightSizePolicy="StretchToParent" Text="Sink %:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" SuggestedWidth="96" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="6">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@SinkInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" DefaultSearchText="off" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="How far each piece is pushed into what it lands on, so a pile sits in the ground instead of on it. A plain number is a percent of the piece's own height as it lies: 25 buries a quarter of every piece, whatever its size. Two numbers with a dash give each piece its own random share: 10-40. With an m it is meters: 0.3m, 0.1-0.4m. Empty means no sinking. Rows with their own sink box use that instead. Applied by Generate, Reroll, Re-Settle and the brush, to rows with Snap on; saved with the recipe." /></Children>
+                </Widget>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="110" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteSinkNow" MarginRight="12">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Sink Now" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Pushes pieces that are already in the scene down by the Sink box, without settling them first. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. Each press sinks them further. Backup first; undoable." /></Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="64" HeightSizePolicy="StretchToParent" Text="Anchor:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
                 <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
                   <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@AnchorNameInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Name for the empty parent entity created to hold the generated pieces. Left blank, it is Pile." /></Children>
                 </Widget>
@@ -105,13 +129,21 @@
 
             <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
               <Children>
+                <!-- Max height above ground for Generate and Re-Settle. Code: PileGenerator.MaxHeight, PlacementEngine.LimitHeight. -->
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="96" HeightSizePolicy="StretchToParent" Text="Max Height m:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" SuggestedWidth="56" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="8">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@MaxHeightInput" Brush="PrefabCreatorTool.InputText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="The highest the pile may stand above the ground, in meters, for Generate and Re-Settle. Empty or 0 means no limit. The ground is the terrain, or whatever the pile stands on; the pile's own pieces do not count. A piece that lands with its top higher than this is pushed straight down into the pieces under it, so the pile spreads out flat instead of stacking up, in one go. A piece that is taller than the limit on its own stands on the ground and sticks out; the status line counts those. Saved with the recipe. The brush does not use it." /></Children>
+                </Widget>
                 <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button" Command.Click="ExecuteGenerate" MarginRight="4">
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Generate" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Places all rows as a pile under a new anchor entity, base row first: around the one selected entity, or over the selected entities in Scatter Area mode. Backup first, no prompt. Undo with the Undo button here." /></Children>
                 </ButtonWidget>
-                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="190" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteResettle" MarginRight="4">
-                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Re-Settle (force down)" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Drops pieces straight down onto whatever is beneath them now. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. Backup first; undoable." /></Children>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="90" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#4fb96aFF" Command.Click="ExecuteReroll" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Reroll" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Removes the pile the last Generate made and makes a new one in the same place, from the rows and numbers as they are now. Nothing has to be selected again, so you can change a count, the scale or the sink and press this until the pile looks right. Brush strokes are never removed by it. Backup first." /></Children>
                 </ButtonWidget>
-                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="140" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#8a5fc9FF" Command.Click="ExecuteUndo">
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="120" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Color="#c9782fFF" Command.Click="ExecuteResettle" MarginRight="4">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Re-Settle" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Drops pieces straight down onto whatever is beneath them now. Acts on the selection (for a selected anchor, its children), or on the last generated pile when nothing is selected. If the Sink box is set, the pieces are sunk again afterwards. Backup first; undoable." /></Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="90" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#8a5fc9FF" Command.Click="ExecuteUndo">
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Undo" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Undoes the most recent undoable step from any toolkit panel: generated or distributed entities are removed, moves and rotations are put back. Up to 10 steps, this session only. Deletions cannot be undone." /></Children>
                 </ButtonWidget>
               </Children>
@@ -129,6 +161,76 @@
             </ListPanel>
 
             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="50" Text="@GenerateStatus" Brush="Popup.Description.Text" CanBreakWords="true" MarginBottom="8" DoNotAcceptEvents="true" />
+
+            <!-- Presets: the shipped ready-made piles (Core/PilePresets.cs). A separate list from
+                 Saved Recipes so that a preset can never overwrite or hide a recipe of the user's.
+                 Heights are mirrored in PileGeneratorLayer.SizeEntryList. -->
+            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" Brush="Popup.Cancel.Button" Command.Click="ExecuteTogglePresetsSection" MarginBottom="4">
+              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PresetsHeader" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides the ready-made piles that come with the tool: rubble, collapsed walls, barricades, wrecks, rock falls and more, all from native prefabs. Load one, select where it should go, press Generate. Your own saved recipes are a separate list further down and are never touched by these." /></Children>
+            </ButtonWidget>
+
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" IsVisible="@ShowPresets">
+              <Children>
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="34" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                  <Children>
+                    <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="34" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecutePresetCategoryPrev" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="&lt;" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Previous category." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="280" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button.NineGrid" Color="#3ba1c9FF" Command.Click="ExecutePresetCategoryNext" MarginRight="4">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@PresetCategoryLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Which kind of preset the list shows. Click for the next category; the number is how many presets match." /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="34" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecutePresetCategoryNext" MarginRight="10">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="&gt;" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Next category." /></Children>
+                    </ButtonWidget>
+                    <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="60" HeightSizePolicy="StretchToParent" Text="Search:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF">
+                      <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@PresetSearchTerm" Brush="PrefabCreatorTool.InputText" MarginLeft="8" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Narrows the list as you type. Every word must be in the preset's name, its description, its category or one of its prefab names: try wall, cart, desert, barrel." /></Children>
+                    </Widget>
+                  </Children>
+                </ListPanel>
+
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="280" MarginBottom="6">
+                  <Children>
+                    <ScrollablePanel Id="PresetRowsScrollablePanel" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="14" AutoHideScrollBars="true" ClipRect="PresetRowsClipRect" InnerPanel="PresetRowsClipRect\PresetRowsListPanel" VerticalScrollbar="..\PresetRowsScrollbar">
+                      <Children>
+                        <Widget Id="PresetRowsClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true">
+                          <Children>
+                            <ListPanel Id="PresetRowsListPanel" DataSource="{PresetRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" ClipContents="true">
+                              <ItemTemplate>
+                                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Sprite="BlankWhiteSquare_9" Color="#241f1aFF" MarginBottom="4">
+                                  <Children>
+                                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" MarginLeft="8" MarginTop="4" MarginRight="8" MarginBottom="4" DoNotAcceptEvents="true">
+                                      <Children>
+                                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="2">
+                                          <Children>
+                                            <ButtonWidget WidthSizePolicy="Fixed" SuggestedWidth="70" HeightSizePolicy="StretchToParent" Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteLoad" MarginRight="8">
+                                              <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Load" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="@HintText" /></Children>
+                                            </ButtonWidget>
+                                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@Name" Brush="Popup.Title.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" MarginRight="6" />
+                                            <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="130" HeightSizePolicy="StretchToParent" Text="@CountText" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                                          </Children>
+                                        </ListPanel>
+                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" Text="@NoteText" Brush="Popup.Description.Text" DoNotAcceptEvents="true" />
+                                      </Children>
+                                    </ListPanel>
+                                  </Children>
+                                </Widget>
+                              </ItemTemplate>
+                            </ListPanel>
+                          </Children>
+                        </Widget>
+                      </Children>
+                    </ScrollablePanel>
+                    <ScrollbarWidget Id="PresetRowsScrollbar" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" AlignmentAxis="Vertical" Handle="PresetRowsScrollbarHandle" MaxValue="100" MinValue="0">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="4" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#5a4033FF" AlphaFactor="0.2" />
+                        <ImageWidget Id="PresetRowsScrollbarHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="10" SuggestedWidth="8" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                      </Children>
+                    </ScrollbarWidget>
+                  </Children>
+                </Widget>
+              </Children>
+            </ListPanel>
 
             <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" Brush="Popup.Cancel.Button" Command.Click="ExecuteToggleBrushSection" MarginBottom="4">
               <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@BrushHeader" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Shows or hides the scatter brush settings. The brush paints the rows above around the cursor while the paint key is held. This section opens by itself while the brush is on." /></Children>
@@ -235,7 +337,7 @@
                       <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@RecipeNameInput" Brush="PrefabCreatorTool.InputText" MarginLeft="8" DefaultSearchText="recipe name" /></Children>
                     </Widget>
                     <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="120" Brush="Popup.Done.Button" Command.Click="ExecuteSaveRecipe">
-                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Save Recipe" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Saves the rows, scatter radius and placement tag under the typed recipe name, to disk, without asking. A recipe with the same name is overwritten." /></Children>
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Save Recipe" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Saves the rows (with their size, sink and lay down), scatter radius, scale, random size, sink, max height, pile look and placement tag under the typed recipe name, to disk, without asking. A recipe with the same name is overwritten." /></Children>
                     </ButtonWidget>
                   </Children>
                 </ListPanel>

@@ -43,25 +43,17 @@ namespace PrefabSwapperTool.Patches
                 bool typing = PlacementLayer.IsFocusedOnInput || PrefabSwapperLayer.IsFocusedOnInput;
 
                 string message = null;
-                if (!alt && Input.IsKeyPressed(PlacementKey))
-                {
-                    if (!ctrl && !shift) PlacementLayer.Toggle();
-                    // Ctrl+F4 with something selected takes the line from it; with nothing
-                    // selected it starts the two-click pick.
-                    else if (ctrl && !shift) message = Core.EntitySelector.GetLiveManualSelection().Count > 0 ? Core.PlacementActions.SetLineFromSelection() : Core.PlacementActions.BeginPickLine();
-                    else if (!ctrl && shift) message = Core.PlacementActions.Align();
-                    else message = Core.PlacementActions.AlignAndSnap();
-                }
-                else if (!alt && !typing && shift && !ctrl && Input.IsKeyPressed(InputKey.Home))
-                {
-                    message = Core.PlacementActions.AlignSnapResize();
-                }
-                else if (!alt && !typing && Input.IsKeyPressed(InputKey.End) && (ctrl || shift))
-                {
-                    if (ctrl && shift) message = Core.PlacementActions.Pile();
-                    else if (shift) message = Core.PlacementActions.Settle();
-                    else message = Core.PlacementActions.Drop();
-                }
+                // Keys come from the shared list (Core/Keybinds.cs; rebindable on the F1 screen).
+                if (BannerlordSceneToolkit.Keybinds.Pressed("panel.placement")) PlacementLayer.Toggle();
+                // Set line: with something selected takes the line from it; with nothing
+                // selected it starts the two-click pick.
+                else if (BannerlordSceneToolkit.Keybinds.Pressed("placement.line")) message = Core.EntitySelector.GetLiveManualSelection().Count > 0 ? Core.PlacementActions.SetLineFromSelection() : Core.PlacementActions.BeginPickLine();
+                else if (BannerlordSceneToolkit.Keybinds.Pressed("placement.align")) message = Core.PlacementActions.Align();
+                else if (BannerlordSceneToolkit.Keybinds.Pressed("placement.alignsnap")) message = Core.PlacementActions.AlignAndSnap();
+                else if (!typing && BannerlordSceneToolkit.Keybinds.Pressed("placement.alignsnapresize")) message = Core.PlacementActions.AlignSnapResize();
+                else if (!typing && BannerlordSceneToolkit.Keybinds.Pressed("placement.pile")) message = Core.PlacementActions.Pile();
+                else if (!typing && BannerlordSceneToolkit.Keybinds.Pressed("placement.settle")) message = Core.PlacementActions.Settle();
+                else if (!typing && BannerlordSceneToolkit.Keybinds.Pressed("placement.drop")) message = Core.PlacementActions.Drop();
 
                 var picked = Core.PlacementActions.TickPick(dt, PlacementLayer.IsMouseOverPanel, typing);
                 if (picked != null) { message = picked; Core.PlacementActions.LastPickMessage = picked; }
@@ -92,7 +84,7 @@ namespace PrefabSwapperTool.Patches
         {
             if (!MBEditor.IsEditModeOn) return;
 
-            if (Input.IsKeyPressed(ToggleKey))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.swapper"))
                 PrefabSwapperLayer.Toggle();
 
             TickPlacement(dt);

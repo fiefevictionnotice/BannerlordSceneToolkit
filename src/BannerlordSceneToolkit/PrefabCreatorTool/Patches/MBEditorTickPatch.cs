@@ -31,13 +31,12 @@ namespace PrefabCreatorTool.Patches
         {
             if (!MBEditor.IsEditModeOn) return;
 
-            if (Input.IsKeyPressed(ToggleKey))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.prefabcreator"))
                 PrefabCreatorLayer.Toggle();
 
             // F3: the Pile Generator on its own key (it used to open only from a button on F5,
             // which is still there). Plain F3 only, so Ctrl/Shift/Alt+F3 stay free.
-            if (Input.IsKeyPressed(InputKey.F3) && !Input.IsKeyDown(InputKey.LeftControl) && !Input.IsKeyDown(InputKey.RightControl)
-                && !Input.IsKeyDown(InputKey.LeftShift) && !Input.IsKeyDown(InputKey.RightShift) && !Input.IsKeyDown(InputKey.LeftAlt) && !Input.IsKeyDown(InputKey.RightAlt))
+            if (BannerlordSceneToolkit.Keybinds.Pressed("panel.pile"))
                 PileGeneratorLayer.Toggle();
 
             PrefabCreatorLayer.Tick(dt);

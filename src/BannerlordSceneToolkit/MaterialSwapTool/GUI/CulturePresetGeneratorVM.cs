@@ -40,8 +40,52 @@ namespace MaterialSwapTool.GUI
         public void ExecuteChoose() => _onClick?.Invoke(_name);
     }
 
+    // One button in the Seasons tab's From / To rows. Selected rows turn gold.
+    public class SeasonPickItemVM : ViewModel
+    {
+        public const string SelectedColor = "#c9a23bFF";
+        public const string IdleColor = "#5a5a5aFF";
+        private readonly Action<string> _onClick;
+        private string _rowColor = IdleColor;
+        public readonly string Key;
+
+        public SeasonPickItemVM(string key, string label, Action<string> onClick)
+        {
+            Key = key;
+            Name = label;
+            _onClick = onClick;
+        }
+
+        [DataSourceProperty]
+        public string Name { get; private set; }
+        private string _label;
+
+        // The tint alone is hard to read on these small buttons, so the picked one also gets brackets.
+        public void SetSelected(bool selected)
+        {
+            if (_label == null) _label = Name;
+            var c = selected ? SelectedColor : IdleColor;
+            if (c != _rowColor) { _rowColor = c; OnPropertyChangedWithValue(c, nameof(RowColor)); }
+            var n = selected ? "[ " + _label + " ]" : _label;
+            if (n != Name) { Name = n; OnPropertyChangedWithValue(n, nameof(Name)); }
+        }
+
+        [DataSourceProperty]
+        public string RowColor => _rowColor;
+
+        public void ExecuteChoose() => _onClick?.Invoke(Key);
+    }
+
     public class CulturePresetGeneratorVM : ViewModel
     {
+        // Tab + season picks survive closing the panel (same idea as the pile generator rows).
+        private static bool _sessionSeasonTab;
+        private static string _sessionSeasonFrom = "summer";
+        private static string _sessionSeasonTo = "winter";
+        private static bool _sessionSeasonFlora = true;
+        private static bool _sessionSeasonOuter;
+        private static bool _sessionSeasonMesh;
+        private static bool _sessionSeasonTimber;
         private readonly Action _closeAction;
         private readonly Action _beginDragAction;
         private string _fromCultureInput = "";
@@ -62,7 +106,151 @@ namespace MaterialSwapTool.GUI
 
             _cultureStubList = new MBBindingList<CulturePickItemVM>();
             RebuildCultureStubList();
+
+            _seasonFromList = new MBBindingList<SeasonPickItemVM>();
+            _seasonToList = new MBBindingList<SeasonPickItemVM>();
+            _seasonFromList.Add(new SeasonPickItemVM(SeasonSwap.Any, "Any", PickSeasonFrom));
+            foreach (var s in SeasonSwap.Seasons)
+            {
+                var label = char.ToUpperInvariant(s[0]) + s.Substring(1);
+                _seasonFromList.Add(new SeasonPickItemVM(s, label, PickSeasonFrom));
+                _seasonToList.Add(new SeasonPickItemVM(s, label, PickSeasonTo));
+            }
+            RefreshSeasonState();
         }
+
+        // ---------------- Seasons tab ----------------
+        private MBBindingList<SeasonPickItemVM> _seasonFromList;
+        private MBBindingList<SeasonPickItemVM> _seasonToList;
+        private string _seasonSummary = "";
+        private string _seasonNameInput = "";
+
+        [DataSourceProperty]
+        public MBBindingList<SeasonPickItemVM> SeasonFromList
+        {
+            get => _seasonFromList;
+            set { if (value != _seasonFromList) { _seasonFromList = value; OnPropertyChangedWithValue(value, nameof(SeasonFromList)); } }
+        }
+
+        [DataSourceProperty]
+        public MBBindingList<SeasonPickItemVM> SeasonToList
+        {
+            get => _seasonToList;
+            set { if (value != _seasonToList) { _seasonToList = value; OnPropertyChangedWithValue(value, nameof(SeasonToList)); } }
+        }
+
+        [DataSourceProperty] public bool IsCultureTab => !_sessionSeasonTab;
+        [DataSourceProperty] public bool IsSeasonTab => _sessionSeasonTab;
+        [DataSourceProperty] public string CultureTabColor => _sessionSeasonTab ? SeasonPickItemVM.IdleColor : SeasonPickItemVM.SelectedColor;
+        [DataSourceProperty] public string SeasonTabColor => _sessionSeasonTab ? SeasonPickItemVM.SelectedColor : SeasonPickItemVM.IdleColor;
+        [DataSourceProperty] public string SeasonFloraText => _sessionSeasonFlora ? "Flora: ON" : "Flora: off";
+        [DataSourceProperty] public string SeasonOuterText => _sessionSeasonOuter ? "Outer meshes + borders: ON" : "Outer meshes + borders: off";
+        [DataSourceProperty] public string SeasonMeshText => _sessionSeasonMesh ? "Season-mesh trees (rough): ON" : "Season-mesh trees (rough): off";
+        [DataSourceProperty] public string SeasonTimberText => _sessionSeasonTimber ? "Log timber: ON" : "Log timber: off";
+        [DataSourceProperty] public string SeasonMeshColor => _sessionSeasonMesh ? SeasonPickItemVM.SelectedColor : SeasonPickItemVM.IdleColor;
+        [DataSourceProperty] public string SeasonTimberColor => _sessionSeasonTimber ? SeasonPickItemVM.SelectedColor : SeasonPickItemVM.IdleColor;
+        [DataSourceProperty] public string CultureTabText => _sessionSeasonTab ? "Cultures" : "[ Cultures ]";
+        [DataSourceProperty] public string SeasonTabText => _sessionSeasonTab ? "[ Seasons ]" : "Seasons";
+        [DataSourceProperty] public string SeasonFloraColor => _sessionSeasonFlora ? SeasonPickItemVM.SelectedColor : SeasonPickItemVM.IdleColor;
+        [DataSourceProperty] public string SeasonOuterColor => _sessionSeasonOuter ? SeasonPickItemVM.SelectedColor : SeasonPickItemVM.IdleColor;
+
+        [DataSourceProperty]
+        public string SeasonSummary
+        {
+            get => _seasonSummary;
+            set { if (value != _seasonSummary) { _seasonSummary = value; OnPropertyChangedWithValue(value, nameof(SeasonSummary)); } }
+        }
+
+        [DataSourceProperty]
+        public string SeasonNameInput
+        {
+            get => _seasonNameInput;
+            set { if (value != _seasonNameInput) { _seasonNameInput = value; OnPropertyChangedWithValue(value, nameof(SeasonNameInput)); } }
+        }
+
+        public void ExecuteShowCultureTab() { _sessionSeasonTab = false; RefreshSeasonState(); }
+        public void ExecuteShowSeasonTab() { _sessionSeasonTab = true; RefreshSeasonState(); }
+        public void ExecuteToggleSeasonFlora() { _sessionSeasonFlora = !_sessionSeasonFlora; RefreshSeasonState(); }
+        public void ExecuteToggleSeasonOuter() { _sessionSeasonOuter = !_sessionSeasonOuter; RefreshSeasonState(); }
+        public void ExecuteToggleSeasonMesh() { _sessionSeasonMesh = !_sessionSeasonMesh; RefreshSeasonState(); }
+        public void ExecuteToggleSeasonTimber() { _sessionSeasonTimber = !_sessionSeasonTimber; RefreshSeasonState(); }
+
+        private static System.Collections.Generic.List<string> SeasonGroups()
+        {
+            var g = new System.Collections.Generic.List<string>();
+            if (_sessionSeasonFlora) g.Add("flora");
+            if (_sessionSeasonMesh) g.Add("seasonmesh");
+            if (_sessionSeasonOuter) g.Add("outer");
+            if (_sessionSeasonTimber) g.Add("timber");
+            return g;
+        }
+        private void PickSeasonFrom(string key) { _sessionSeasonFrom = key; RefreshSeasonState(); }
+        private void PickSeasonTo(string key) { _sessionSeasonTo = key; RefreshSeasonState(); }
+
+        private static string SeasonLabel(string key) =>
+            key == SeasonSwap.Any ? "Any season" : char.ToUpperInvariant(key[0]) + key.Substring(1);
+
+        private string DefaultSeasonPresetName()
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            if (_sessionSeasonFlora) parts.Add("Flora");
+            if (_sessionSeasonMesh) parts.Add("Season Trees");
+            if (_sessionSeasonOuter) parts.Add("Outer");
+            if (_sessionSeasonTimber) parts.Add("Timber");
+            var scope = string.Join(" + ", parts);
+            return $"Season - {scope} - {SeasonLabel(_sessionSeasonFrom)} to {SeasonLabel(_sessionSeasonTo)}";
+        }
+
+        private void RefreshSeasonState()
+        {
+            foreach (var i in _seasonFromList) i.SetSelected(i.Key == _sessionSeasonFrom);
+            foreach (var i in _seasonToList) i.SetSelected(i.Key == _sessionSeasonTo);
+            foreach (var p in new[] { nameof(IsCultureTab), nameof(IsSeasonTab), nameof(CultureTabColor), nameof(SeasonTabColor),
+                                      nameof(SeasonFloraText), nameof(SeasonOuterText), nameof(SeasonFloraColor), nameof(SeasonOuterColor),
+                                      nameof(SeasonMeshText), nameof(SeasonTimberText), nameof(SeasonMeshColor), nameof(SeasonTimberColor),
+                                      nameof(CultureTabText), nameof(SeasonTabText) })
+                OnPropertyChanged(p);
+
+            try
+            {
+                if (_sessionSeasonFrom == _sessionSeasonTo) { SeasonSummary = "From and To are the same season - nothing to swap."; return; }
+                if (SeasonGroups().Count == 0) { SeasonSummary = "Turn on at least one group."; return; }
+                var rules = SeasonSwap.BuildRules(_sessionSeasonFrom, _sessionSeasonTo, SeasonGroups(), out var used, out var skipped);
+                SeasonSummary = $"{rules.Count} rule(s) from {used} material families"
+                    + (skipped > 0 ? $"; {skipped} families have no different {SeasonLabel(_sessionSeasonTo).ToLowerInvariant()} look and are left alone." : ".")
+                    + $"  Default name: {DefaultSeasonPresetName()}";
+            }
+            catch (Exception ex)
+            {
+                SeasonSummary = "Season data could not be read: " + ex.Message;
+            }
+        }
+
+        public void ExecuteGenerateSeason()
+        {
+            try
+            {
+                if (_sessionSeasonFrom == _sessionSeasonTo) { StatusText = "From and To are the same season - nothing to swap."; return; }
+                if (SeasonGroups().Count == 0) { StatusText = "Turn on at least one group first."; return; }
+
+                var rules = SeasonSwap.BuildRules(_sessionSeasonFrom, _sessionSeasonTo, SeasonGroups(), out var used, out _);
+                if (rules.Count == 0) { StatusText = "No season variants found for that pair - nothing generated."; return; }
+
+                var name = string.IsNullOrWhiteSpace(SeasonNameInput) ? DefaultSeasonPresetName() : SeasonNameInput.Trim();
+                var preset = new MaterialSwapPreset { Name = name };
+                preset.Rules.AddRange(rules);
+                preset.Tags = new System.Collections.Generic.List<string> { "season-swap", _sessionSeasonFrom, _sessionSeasonTo };
+                preset.Tags.AddRange(SeasonGroups());
+                preset.Save();
+                StatusText = $"Generated '{name}': {rules.Count} rule(s) from {used} families. Find it under Personal in Browse Presets; the scene is not changed until you apply it.";
+            }
+            catch (Exception ex)
+            {
+                StatusText = "Generate failed: " + ex.Message;
+                Log.Error("Season preset generate failed: " + ex);
+            }
+        }
+        // ---------------- end Seasons tab ----------------
 
         // Built-ins first, then Personal (which includes anything the stub generator just wrote and
         // any hand-made custom-culture preset). This list used to be built-ins ONLY, which meant a

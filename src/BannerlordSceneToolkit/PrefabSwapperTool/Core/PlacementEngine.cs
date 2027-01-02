@@ -75,7 +75,44 @@ namespace PrefabSwapperTool.Core
             // collision. For floor pieces painted side by side, which otherwise climb onto each
             // other and tip. The piece's own underside is still measured.
             public bool TerrainOnly = false;
+            // Max height above ground, in metres. 0 = off. After a piece has come to rest,
+            // its top may be at most this far above the ground under it; a piece that is
+            // higher is pushed straight down into the pile. See LimitHeight.
+            public float MaxHeight = 0f;
+            // Work out how high each piece ends up above the ground even with MaxHeight off
+            // (Result.HighestAboveGround). Costs one extra look under every piece.
+            public bool MeasureHeight = false;
+            // Sink: once a piece has come to rest (and Max Height has had its say) it is pushed
+            // straight down by SinkFraction of its own height as it lies, plus SinkMeters, into
+            // whatever it rests on. The pieces that follow land on where it ended up.
+            public float SinkFraction = 0f, SinkMeters = 0f;
+            // Per piece instead of the two above (Re-Settle of many pieces): x = fraction,
+            // y = meters for that entity.
+            public Func<GameEntity, Vec2> SinkOf;
         }
+
+        // Returns how far the piece was pushed down, in meters (0 = not at all).
+        private static float ApplySink(Body body, Options opt)
+        {
+            try
+            {
+                float frac = opt.SinkFraction, meters = opt.SinkMeters;
+                if (opt.SinkOf != null && body.Roots.Count == 1) { var v = opt.SinkOf(body.Roots[0]); frac = v.x; meters = v.y; }
+                if (frac <= 0f && meters <= 0f) return 0f;
+                float height = Math.Max(0f, body.WMax.z - body.WMin.z);
+                float down = Math.Max(0f, Math.Min(1f, frac)) * height + Math.Max(0f, meters);
+                if (!Finite(down) || down < 0.001f) return 0f;
+                down = Math.Min(down, 10f);
+                body.Translate(V(0f, 0f, -down));
+                return down;
+            }
+            catch { return 0f; }
+        }
+
+        // false = the pre-2026-12-31 way of finding what is under a point (every solid near the
+        // work area is asked, one after another). Kept for A/B timing from the test hook; the
+        // answers are the same.
+        public static bool UseGrid = true;
 
         public class Result
         {
@@ -87,6 +124,15 @@ namespace PrefabSwapperTool.Core
             public string FewerWhy;
             public string RestingOn;      // one piece only: what it ended up touching
             public int NothingBelow;
+            // Max height: pieces pushed down into the pile, and pieces that still stand higher
+            // than the limit because they are taller than it on their own.
+            public int PushedDown, TooTall, Sunk;
+            public float MaxHeight;
+            // Highest top above the ground under it, over all pieces (NaN = not measured).
+            public float HighestAboveGround = float.NaN;
+            // Timing: pieces handled, the whole operation, and the part spent reading the scene.
+            public int Pieces;
+            public long Millis = -1, WorldMillis;
             public List<string> Failed = new List<string>();
             public StringBuilder Diag = new StringBuilder();
 
@@ -109,8 +155,14 @@ namespace PrefabSwapperTool.Core
                 if (noSecond > 0) s += $" WARNING: {noSecond} could not be tipped onto a second thing (Max Lean reached or it kept slipping off) and rest on one thing only. Raise Max Lean or move the piece closer to the edge.";
                 if (oneOnly > 0) s += $" {oneOnly} had only one thing under them, so Separate Things did nothing there.";
                 if (NothingBelow > 0) s += $" {NothingBelow} had nothing below them.";
+                if (MaxHeight > 0f)
+                {
+                    s += $" Max height {MaxHeight:0.##} m: {PushedDown} pushed down into the pile.";
+                    if (TooTall > 0) s += $" {TooTall} taller than the limit on their own; they stand on the ground and stick out above it.";
+                }
                 if (Failed.Count > 0) s += $" {Failed.Count} failed: {Failed[0]}";
                 if (RestingOn != null) s += " " + RestingOn;
+                if (Millis >= 0) s += $" Took {Millis} ms for {Pieces} piece(s).";
                 return s;
             }
         }
@@ -427,9 +479,64 @@ namespace PrefabSwapperTool.Core
 
         // ------------------------------------------------------------------ the world under a piece
 
+        // Buckets of parts by where they are on the ground, so that "what is under this point"
+        // only has to look at the few parts over that point instead of at every part near the
+        // work area. Part of the 2026-12-31 speed-up, see World.
+        private sealed class Grid
+        {
+            private readonly float _inv;
+            private readonly Dictionary<long, List<Part>> _cells = new Dictionary<long, List<Part>>();
+
+            public Grid(float cell) { _inv = 1f / cell; }
+
+            public int Cell(float v) => (int)Math.Floor(v * _inv);
+            private static long Key(int ix, int iy) => ((long)ix << 32) ^ (uint)iy;
+
+            public void Add(Part p, int x0, int x1, int y0, int y1)
+            {
+                for (int ix = x0; ix <= x1; ix++)
+                    for (int iy = y0; iy <= y1; iy++)
+                    {
+                        long k = Key(ix, iy);
+                        if (!_cells.TryGetValue(k, out var list)) { list = new List<Part>(4); _cells[k] = list; }
+                        list.Add(p);
+                    }
+            }
+
+            public void Remove(Part p, int x0, int x1, int y0, int y1)
+            {
+                for (int ix = x0; ix <= x1; ix++)
+                    for (int iy = y0; iy <= y1; iy++)
+                        if (_cells.TryGetValue(Key(ix, iy), out var list)) list.Remove(p);
+            }
+
+            public List<Part> At(float x, float y)
+            {
+                _cells.TryGetValue(Key(Cell(x), Cell(y)), out var list);
+                return list;
+            }
+
+            public void Clear() => _cells.Clear();
+        }
+
         // Everything with a visible shape near the work area, gathered ONCE per operation. The
         // scene can hold tens of thousands of entities and walking them per ray would be the
         // whole cost of the tool.
+        //
+        // SPEED (2026-12-31, "settle one by one is VERY SLOW over 100 entities"). Gathering once
+        // was not enough: SupportAt still walked the whole gathered list for every sample point
+        // of every pass of every piece. With a few hundred pieces selected across a map the
+        // list is every solid in that area, so the cost was pieces x samples x solids. The
+        // parts are now also kept in two grids by their ground box (1 m cells for ordinary
+        // props, 16 m cells for buildings and walls; the few things wider than that in a
+        // plain list), and a sample only asks the parts whose cell it is in, tallest first, and
+        // stops at the first answer nothing lower can beat. The tests on each part are
+        // unchanged, so the answers are the same; only when two things are at exactly the same
+        // height under a point can the one named as the support differ from before.
+        //
+        // What is in the grids: every part that does not move during the operation, from the
+        // start; a moved piece from the moment it has come to rest (Landed). A piece that has
+        // not fallen yet is not looked up at all, which is what Waiting already meant.
         private class World
         {
             public Scene Scene;
@@ -443,7 +550,89 @@ namespace PrefabSwapperTool.Core
             // when they fell away (measured). A piece counts as solid once it has come to rest.
             public HashSet<UIntPtr> Waiting = new HashSet<UIntPtr>();
 
-            public void Landed(Body body) { foreach (var ptr in body.Pointers) Waiting.Remove(ptr); }
+            // Every piece of this operation, fallen or not. "The ground" for Max Height is
+            // whatever is left when these are taken away.
+            public HashSet<UIntPtr> Moving = new HashSet<UIntPtr>();
+
+            // Counters for the timing line: points asked, parts looked at, rays shot.
+            public long Queries, Tests, Rays;
+
+            private const float FineCell = 1f, CoarseCell = 16f;
+            private const int MaxCellsPerPart = 64;
+            private const float GridLimit = 1e7f;
+            private readonly Grid _fine = new Grid(FineCell), _coarse = new Grid(CoarseCell);
+            private readonly List<Part> _huge = new List<Part>();
+
+            private struct Spot { public int Level, X0, X1, Y0, Y1; }   // Level: 0 fine, 1 coarse, 2 huge
+            private readonly Dictionary<Part, Spot> _spots = new Dictionary<Part, Spot>();
+
+            private static bool Cells(Grid g, Part p, out Spot s)
+            {
+                s = new Spot { X0 = g.Cell(p.WMin.x), X1 = g.Cell(p.WMax.x), Y0 = g.Cell(p.WMin.y), Y1 = g.Cell(p.WMax.y) };
+                long n = ((long)s.X1 - s.X0 + 1) * ((long)s.Y1 - s.Y0 + 1);
+                return n >= 1 && n <= MaxCellsPerPart;
+            }
+
+            // remember: keep where the part was put, so it can be taken out again (moved pieces).
+            private void Index(Part p, bool remember)
+            {
+                Spot s;
+                bool sane = Math.Abs(p.WMin.x) < GridLimit && Math.Abs(p.WMin.y) < GridLimit && Math.Abs(p.WMax.x) < GridLimit && Math.Abs(p.WMax.y) < GridLimit;
+                if (sane && Cells(_fine, p, out s)) { s.Level = 0; _fine.Add(p, s.X0, s.X1, s.Y0, s.Y1); }
+                else if (sane && Cells(_coarse, p, out s)) { s.Level = 1; _coarse.Add(p, s.X0, s.X1, s.Y0, s.Y1); }
+                else { s = new Spot { Level = 2 }; _huge.Add(p); }
+                if (remember) _spots[p] = s;
+            }
+
+            private void Unindex(Part p)
+            {
+                if (!_spots.TryGetValue(p, out var s)) return;
+                if (s.Level == 0) _fine.Remove(p, s.X0, s.X1, s.Y0, s.Y1);
+                else if (s.Level == 1) _coarse.Remove(p, s.X0, s.X1, s.Y0, s.Y1);
+                else _huge.Remove(p);
+                _spots.Remove(p);
+            }
+
+            // The piece has come to rest where it is now: from here on it catches the others.
+            public void Landed(Body body)
+            {
+                foreach (var ptr in body.Pointers) Waiting.Remove(ptr);
+                foreach (var p in body.Parts)
+                {
+                    if (!ByPtr.TryGetValue(p.Ptr, out var mine) || !ReferenceEquals(mine, p)) continue;
+                    Unindex(p);
+                    Index(p, true);
+                }
+            }
+
+            // One more piece of this operation, made after the world was gathered (Pile
+            // Generator). It waits, like the others, until Landed is called for it.
+            public void AddMoving(Body body)
+            {
+                foreach (var ptr in body.Pointers) { Moving.Add(ptr); Waiting.Add(ptr); }
+                foreach (var p in body.Parts)
+                    if ((p.HasBody || UseMeshes) && !ByPtr.ContainsKey(p.Ptr)) { Meshes.Add(p); ByPtr[p.Ptr] = p; }
+            }
+
+            // Take a piece of this operation out again (it is about to be moved by other code).
+            public void Forget(Body body)
+            {
+                foreach (var ptr in body.Pointers) { Moving.Remove(ptr); Waiting.Remove(ptr); }
+                foreach (var p in body.Parts)
+                {
+                    if (!ByPtr.TryGetValue(p.Ptr, out var mine) || !ReferenceEquals(mine, p)) continue;
+                    Unindex(p);
+                    ByPtr.Remove(p.Ptr);
+                    Meshes.Remove(p);
+                }
+            }
+
+            // Terrain Only: nothing but the ground is ever landed on.
+            public void ClearSupports()
+            {
+                Meshes.Clear(); ByPtr.Clear();
+                _fine.Clear(); _coarse.Clear(); _huge.Clear(); _spots.Clear();
+            }
 
             public static World Build(Scene scene, Vec3 min, Vec3 max, bool useMeshes, IEnumerable<Body> alwaysInclude)
             {
@@ -454,7 +643,7 @@ namespace PrefabSwapperTool.Core
                 // would keep the box from before the move, and the next piece would look for
                 // the last one where it used to be (measured: three crates dropped together all
                 // went to the ground instead of stacking).
-                var moving = new HashSet<UIntPtr>();
+                var moving = w.Moving;
                 foreach (var b in alwaysInclude) foreach (var ptr in b.Pointers) moving.Add(ptr);
 
                 var all = new List<GameEntity>();
@@ -474,11 +663,14 @@ namespace PrefabSwapperTool.Core
                         if (!p.HasBody && p.Shape == null && (!useMeshes || e.MultiMeshComponentCount <= 0)) continue;
                         w.Meshes.Add(p);
                         w.ByPtr[p.Ptr] = p;
+                        w.Index(p, false);
                     }
                     catch { }
                 }
 
-                // The pieces being moved land on each other, wherever they started.
+                // The pieces being moved land on each other, wherever they started. They go
+                // into the grids when they have landed (see Landed), not here: until then
+                // they are either waiting or the piece being worked on, and neither is asked.
                 foreach (var b in alwaysInclude)
                     foreach (var p in b.Parts)
                         if ((p.HasBody || useMeshes) && !w.ByPtr.ContainsKey(p.Ptr)) { w.Meshes.Add(p); w.ByPtr[p.Ptr] = p; }
@@ -493,48 +685,64 @@ namespace PrefabSwapperTool.Core
             // piece's own body and the engine reports a hit at distance zero, so the piece
             // "lands" on its own top. That is fault 3 of the retired tool, reproduced and
             // measured here before this was written.
-            public float SupportAt(float x, float y, float zStart, Body self, bool terrainFloor) => SupportAt(x, y, zStart, self, terrainFloor, out _);
+            public float SupportAt(float x, float y, float zStart, Body self, bool terrainFloor)
+                => Support(x, y, zStart, self, terrainFloor, false, out _, out _);
 
             // owner: the name of the thing that support belongs to ("terrain" for the ground).
+            // The name is only read here, for the one caller that shows it: reading it for
+            // every sample of every pass was a native call and a string each time.
             public float SupportAt(float x, float y, float zStart, Body self, bool terrainFloor, out string owner)
-                => SupportAt(x, y, zStart, self, terrainFloor, out owner, out _);
+            {
+                float z = Support(x, y, zStart, self, terrainFloor, false, out var part, out int kind);
+                owner = null;
+                if (kind == KindTerrain) owner = "terrain";
+                else if (part != null)
+                {
+                    string name = Safe(() => part.E.Name);
+                    owner = name + (kind == KindBody ? " (its collision)" : kind == KindShape ? " (its outer mesh surface)" : " (its bounding box, it has no collision)");
+                }
+                return z;
+            }
 
             // ownerPtr: which thing the support belongs to (TerrainOwner for the ground).
-            public float SupportAt(float x, float y, float zStart, Body self, bool terrainFloor, out string owner, out UIntPtr ownerPtr)
+            // staticOnly: the pieces of this operation are left out, landed or not.
+            public float SupportAt(float x, float y, float zStart, Body self, bool terrainFloor, bool staticOnly, out UIntPtr ownerPtr)
             {
-                owner = null; ownerPtr = UIntPtr.Zero;
+                float z = Support(x, y, zStart, self, terrainFloor, staticOnly, out var part, out int kind);
+                ownerPtr = kind == KindTerrain ? TerrainOwner : part != null ? part.Ptr : UIntPtr.Zero;
+                return z;
+            }
+
+            private const int KindBody = 1, KindShape = 2, KindBox = 3, KindTerrain = 4;
+
+            private float Support(float x, float y, float zStart, Body self, bool terrainFloor, bool staticOnly, out Part owner, out int kind)
+            {
+                owner = null; kind = 0;
+                Queries++;
                 float best = float.NegativeInfinity;
                 var origin = V(x, y, zStart);
-                for (int i = 0; i < Meshes.Count; i++)
-                {
-                    var m = Meshes[i];
-                    if (x < m.WMin.x || x > m.WMax.x || y < m.WMin.y || y > m.WMax.y) continue;
-                    if (m.WMin.z > zStart || m.WMax.z <= best) continue;
-                    if (self.Pointers.Contains(m.Ptr) || Waiting.Contains(m.Ptr)) continue;
 
-                    if (m.HasBody)
+                if (!UseGrid)
+                {
+                    for (int i = 0; i < Meshes.Count; i++) Ask(Meshes[i], x, y, zStart, ref origin, self, staticOnly, ref best, ref owner, ref kind);
+                }
+                else
+                {
+                    // The parts over this point, tallest first: as soon as one answers, every
+                    // part whose top is lower than that answer is skipped without a ray. Under a
+                    // stack of a hundred crates that is one or two rays instead of a hundred.
+                    var cand = _cand;
+                    cand.Clear();
+                    Gather(_fine.At(x, y), x, y, zStart, self, staticOnly, cand);
+                    Gather(_coarse.At(x, y), x, y, zStart, self, staticOnly, cand);
+                    Gather(_huge, x, y, zStart, self, staticOnly, cand);
+                    if (cand.Count > 1) cand.Sort(TallestFirst);
+                    for (int i = 0; i < cand.Count; i++)
                     {
-                        float len = 0f;
-                        try
-                        {
-                            if (m.E.RayHitEntity(origin, Down, zStart - m.WMin.z + 0.1f, ref len) && Finite(len) && len > 1e-4f)
-                            {
-                                float z = zStart - len;
-                                if (z > best) { best = z; owner = Safe(() => m.E.Name) + " (its collision)"; ownerPtr = m.Ptr; }
-                            }
-                        }
-                        catch { }
+                        if (cand[i].WMax.z <= best) break;
+                        Hit(cand[i], x, y, zStart, ref origin, ref best, ref owner, ref kind);
                     }
-                    else if (m.Shape != null)
-                    {
-                        if (m.Shape.TopBelow(x, y, zStart, out float zs) && zs > best) { best = zs; owner = Safe(() => m.E.Name) + " (its outer mesh surface)"; ownerPtr = m.Ptr; }
-                    }
-                    else if (m.RayBox(origin, Down, out float t) && t > 1e-4f)
-                    {
-                        // A prop without collision: the top of its oriented box.
-                        float z = zStart - t;
-                        if (z > best) { best = z; owner = Safe(() => m.E.Name) + " (its bounding box, it has no collision)"; ownerPtr = m.Ptr; }
-                    }
+                    cand.Clear();
                 }
 
                 if (terrainFloor)
@@ -542,11 +750,67 @@ namespace PrefabSwapperTool.Core
                     try
                     {
                         float t = Scene.GetTerrainHeight(new Vec2(x, y), true);
-                        if (Finite(t) && t > best) { best = t; owner = "terrain"; ownerPtr = TerrainOwner; }
+                        if (Finite(t) && t > best) { best = t; owner = null; kind = KindTerrain; }
                     }
                     catch { }
                 }
                 return best;
+            }
+
+            private readonly List<Part> _cand = new List<Part>(32);
+            private static readonly Comparison<Part> TallestFirst = (a, b) => b.WMax.z.CompareTo(a.WMax.z);
+
+            // Could this part be under the point at all: its box, and whether it counts now.
+            private bool Counts(Part m, float x, float y, float zStart, Body self, bool staticOnly)
+            {
+                Tests++;
+                if (x < m.WMin.x || x > m.WMax.x || y < m.WMin.y || y > m.WMax.y) return false;
+                if (m.WMin.z > zStart) return false;
+                if (self.Pointers.Contains(m.Ptr) || Waiting.Contains(m.Ptr)) return false;
+                if (staticOnly && Moving.Contains(m.Ptr)) return false;
+                return true;
+            }
+
+            private void Gather(List<Part> list, float x, float y, float zStart, Body self, bool staticOnly, List<Part> into)
+            {
+                if (list == null) return;
+                for (int i = 0; i < list.Count; i++)
+                    if (Counts(list[i], x, y, zStart, self, staticOnly)) into.Add(list[i]);
+            }
+
+            // The old order: every part as it comes.
+            private void Ask(Part m, float x, float y, float zStart, ref Vec3 origin, Body self, bool staticOnly, ref float best, ref Part owner, ref int kind)
+            {
+                if (!Counts(m, x, y, zStart, self, staticOnly) || m.WMax.z <= best) return;
+                Hit(m, x, y, zStart, ref origin, ref best, ref owner, ref kind);
+            }
+
+            private void Hit(Part m, float x, float y, float zStart, ref Vec3 origin, ref float best, ref Part owner, ref int kind)
+            {
+                if (m.HasBody)
+                {
+                    float len = 0f;
+                    try
+                    {
+                        Rays++;
+                        if (m.E.RayHitEntity(origin, Down, zStart - m.WMin.z + 0.1f, ref len) && Finite(len) && len > 1e-4f)
+                        {
+                            float z = zStart - len;
+                            if (z > best) { best = z; owner = m; kind = KindBody; }
+                        }
+                    }
+                    catch { }
+                }
+                else if (m.Shape != null)
+                {
+                    if (m.Shape.TopBelow(x, y, zStart, out float zs) && zs > best) { best = zs; owner = m; kind = KindShape; }
+                }
+                else if (m.RayBox(origin, Down, out float t) && t > 1e-4f)
+                {
+                    // A prop without collision: the top of its oriented box.
+                    float z = zStart - t;
+                    if (z > best) { best = z; owner = m; kind = KindBox; }
+                }
             }
         }
 
@@ -642,7 +906,9 @@ namespace PrefabSwapperTool.Core
         // fine: a closer grid (8 cm, up to 49 a side) used once at the end. The working grid is
         // at most 11 a side, which on a 5 m pole is a sample every 49 cm: a leaning pole then
         // cut 10 cm into the rim of the barrel it rested on, between two samples (measured).
-        private static List<Sample> SampleBody(Body body, World world, ShapeMode shape, out bool usedMesh, bool fine = false)
+        // staticOnly: supports are looked for among the things that do not move in this operation
+        // (terrain included), whatever the other pieces are doing. Used by Max Height.
+        private static List<Sample> SampleBody(Body body, World world, ShapeMode shape, out bool usedMesh, bool fine = false, bool staticOnly = false)
         {
             float w = body.WMax.x - body.WMin.x, d = body.WMax.y - body.WMin.y;
             // Working grid 10 cm (was 20): a crate fell straight through an upright 28 cm pole
@@ -669,7 +935,7 @@ namespace PrefabSwapperTool.Core
             for (int i = 0; i < samples.Count; i++)
             {
                 var s = samples[i];
-                s.Support = world.SupportAt(s.X, s.Y, zStart, body, true, out _, out s.Owner);
+                s.Support = world.SupportAt(s.X, s.Y, zStart, body, true, staticOnly, out s.Owner);
                 s.Gap = float.IsNegativeInfinity(s.Support) ? float.PositiveInfinity : s.Bottom - s.Support;
                 samples[i] = s;
             }
@@ -1120,6 +1386,106 @@ namespace PrefabSwapperTool.Core
 
         private static float Turn(Vec3 a, Vec3 b, Vec3 c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 
+        // ------------------------------------------------------------------ max height above ground
+        //
+        // "Define a maximum height above the terrain and force things to crush into each other
+        // if that is exceeded with excessive self-stacking" (owner, 2026-12-31).
+        //
+        // THE RULE. Right after a piece has come to rest, and before the next piece falls:
+        //   ground = the height of what is under the piece when every piece of this operation
+        //            is taken away: the terrain, or whatever the pile stands on (a floor, a
+        //            wall walk, a cart that was not selected). It is read on the same grid of
+        //            points as the settle, and the MIDDLE value (median) is used, so a pole or
+        //            a step under one corner does not decide it.
+        //   top    = the top of the piece's box.
+        // If top is more than MaxHeight above ground, the piece is pushed straight down by the
+        // difference. Its pose is kept and it is allowed to cut into the pieces under it. It is
+        // never pushed further than the point where it would touch the ground itself: a piece
+        // that is taller than the limit on its own ends up standing on the ground, sticking
+        // out above the limit, and is counted (TooTall).
+        // Because the push is done before the next piece falls, the following pieces land on
+        // the lowered pile, so one run is enough and nothing is left hanging above a gap.
+        //
+        // ground and room (how far the piece can go down before it touches the ground) are
+        // only known when something that does not move is under the piece.
+        private static bool GroundUnder(Body body, World world, ShapeMode shape, out float ground, out float room)
+        {
+            ground = float.NaN; room = 0f;
+            var samples = SampleBody(body, world, shape, out _, false, true);
+            var heights = new List<float>(samples.Count);
+            room = float.MaxValue;
+            foreach (var s in samples)
+            {
+                if (float.IsNegativeInfinity(s.Support) || !Finite(s.Support)) continue;
+                heights.Add(s.Support);
+                if (s.Gap < room) room = s.Gap;
+            }
+            if (heights.Count == 0) { room = 0f; return false; }
+            heights.Sort();
+            ground = heights[heights.Count / 2];
+            return true;
+        }
+
+        // Returns bit 1 = pushed down, bit 2 = still above the limit afterwards (too tall on
+        // its own). above: how high its top is over the ground afterwards (NaN = no ground).
+        private static int LimitHeight(Body body, World world, Options opt, StringBuilder diag, out float above)
+        {
+            above = float.NaN;
+            if (!body.HasShape || (opt.MaxHeight <= 0f && !opt.MeasureHeight)) return 0;
+            if (!GroundUnder(body, world, opt.Shape, out float ground, out float room)) return 0;
+            above = body.WMax.z - ground;
+            if (opt.MaxHeight <= 0f) return 0;
+            float excess = above - opt.MaxHeight;
+            if (excess <= 0.005f) return 0;
+
+            int flags = 0;
+            float push = Math.Min(excess, Math.Max(0f, room));
+            if (push > 0.005f)
+            {
+                body.Translate(V(0f, 0f, -push));
+                above -= push;
+                flags |= 1;
+            }
+            if (excess - push > 0.01f) flags |= 2;
+            diag?.AppendLine($"  {body.Name}: top was {above + push:0.00} m above the ground (limit {opt.MaxHeight:0.##}), pushed down {push:0.00} m{((flags & 2) != 0 ? ", still above the limit: it is taller than the limit on its own" : "")}.");
+            return flags;
+        }
+
+        private static void AfterLanding(Body body, World world, Options opt, Result result)
+        {
+            if (opt.MaxHeight > 0f || opt.MeasureHeight)
+            {
+                int flags = LimitHeight(body, world, opt, result.Diag, out float above);
+                if ((flags & 1) != 0) result.PushedDown++;
+                if ((flags & 2) != 0) result.TooTall++;
+                if (Finite(above) && (float.IsNaN(result.HighestAboveGround) || above > result.HighestAboveGround)) result.HighestAboveGround = above;
+            }
+            if (ApplySink(body, opt) > 0f) result.Sunk++;
+        }
+
+        // How high a set of pieces stands above the ground under them, by the same measure
+        // as Max Height (the other pieces of the set do not count as ground). For the test hook.
+        public static bool HeightAboveGround(Scene scene, List<GameEntity> pieces, float limit, out float highest, out int over, out int measured)
+        {
+            highest = float.NaN; over = 0; measured = 0;
+            try
+            {
+                var bodies = MakeBodies(pieces ?? new List<GameEntity>(), false).Where(b => b.HasShape).ToList();
+                if (scene == null || bodies.Count == 0) return false;
+                var world = BuildWorld(scene, bodies, new Options { Tilt = false, UseMeshSupports = true }, 0.5f);
+                foreach (var body in bodies)
+                {
+                    if (!GroundUnder(body, world, ShapeMode.Auto, out float ground, out _)) continue;
+                    float above = body.WMax.z - ground;
+                    measured++;
+                    if (float.IsNaN(highest) || above > highest) highest = above;
+                    if (limit > 0f && above > limit + 0.01f) over++;
+                }
+                return measured > 0;
+            }
+            catch (Exception ex) { Log.Error("PlacementEngine.HeightAboveGround failed: " + ex); return false; }
+        }
+
         // ------------------------------------------------------------------ operations
 
         private static List<Body> MakeBodies(List<GameEntity> selection, bool asGroup)
@@ -1154,7 +1520,7 @@ namespace PrefabSwapperTool.Core
             min = V(min.x - margin, min.y - margin, min.z);
             max = V(max.x + margin, max.y + margin, max.z + margin + 1000f);
             var world = World.Build(scene, min, max, opt.UseMeshSupports, bodies);
-            if (opt.TerrainOnly) { world.Meshes.Clear(); world.ByPtr.Clear(); }
+            if (opt.TerrainOnly) world.ClearSupports();
             foreach (var b in bodies) foreach (var ptr in b.Pointers) world.Waiting.Add(ptr);
             return world;
         }
@@ -1309,22 +1675,54 @@ namespace PrefabSwapperTool.Core
             }
         }
 
+        // World box and the eight corners of every part of a set of entities (children included).
+        // For tools that only need to know how big something is and where its top is.
+        public static bool Measure(IEnumerable<GameEntity> roots, out Vec3 min, out Vec3 max, List<Vec3> corners = null)
+        {
+            min = max = default(Vec3);
+            try
+            {
+                var body = Body.From(roots);
+                if (!body.HasShape) return false;
+                min = body.WMin; max = body.WMax;
+                if (corners != null)
+                    foreach (var p in body.Parts)
+                        for (int i = 0; i < 8; i++) corners.Add(p.Corner(i));
+                return Finite(min.x) && Finite(max.x);
+            }
+            catch { return false; }
+        }
+
+        // The timing line of Drop and Pile: how long, and how much looking-up it took.
+        private static void Timing(Result result, World world, System.Diagnostics.Stopwatch watch, string what)
+        {
+            result.Millis = watch.ElapsedMilliseconds;
+            string line = $"{what} timing: {result.Pieces} piece(s) in {result.Millis} ms (reading the scene {result.WorldMillis} ms), {world.Queries} point(s) asked, {world.Tests} part test(s), {world.Rays} ray(s), grid={(UseGrid ? "on" : "off")}.";
+            result.Diag.AppendLine(line);
+        }
+
         public static Result Drop(Scene scene, List<GameEntity> selection, Options opt)
         {
             var result = new Result();
             if (scene == null || selection == null || selection.Count == 0) { result.Error = "Nothing selected."; return result; }
             try
             {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
                 var bodies = MakeBodies(selection, opt.AsGroup).OrderBy(b => b.HasShape ? b.WMin.z : float.MaxValue).ToList();
                 if (bodies.Count == 0) { result.Error = "Nothing selected."; return result; }
                 var world = BuildWorld(scene, bodies, opt, 0.5f);
+                result.WorldMillis = watch.ElapsedMilliseconds;
+                result.Pieces = bodies.Count;
+                result.MaxHeight = Math.Max(0f, opt.MaxHeight);
                 result.Diag.AppendLine($"drop: {bodies.Count} piece(s), {world.Meshes.Count} mesh candidate(s), tilt={opt.Tilt}.");
 
                 foreach (var body in bodies)
                 {
                     try
                     {
-                        Tally(result, SettleBody(body, world, opt, result.Diag), body);
+                        int code = SettleBody(body, world, opt, result.Diag);
+                        Tally(result, code, body);
+                        if (code != 2 && code != 3) AfterLanding(body, world, opt, result);
                         body.SyncEditor();
                         if (bodies.Count == 1) result.RestingOn = RestingOn(body, world, opt);
                     }
@@ -1332,6 +1730,7 @@ namespace PrefabSwapperTool.Core
                     world.Landed(body);
                 }
                 if (result.RestingOn != null) result.Diag.AppendLine("  " + result.RestingOn);
+                Timing(result, world, watch, "drop");
                 result.Success = result.Moved > 0;
                 if (!result.Success) result.Error = result.Failed.Count > 0 ? result.Failed[0] : "Nothing below the selection to land on.";
             }
@@ -1385,6 +1784,43 @@ namespace PrefabSwapperTool.Core
                 y = p.WMin.y + (float)rng.NextDouble() * (p.WMax.y - p.WMin.y);
             }
 
+            private MeshShapes.Placed[] _mesh;
+            private bool[] _meshTried;
+
+            // Highest point of the visible mesh under (x, y) that is not above zFrom. Unlike TopAt
+            // this can look inside a thing: the shelves of a cabinet, the bed of a cart.
+            public bool MeshTopBelow(float x, float y, float zFrom, out float z)
+            {
+                z = float.NegativeInfinity;
+                int n = _body.Parts.Count;
+                if (_mesh == null) { _mesh = new MeshShapes.Placed[n]; _meshTried = new bool[n]; }
+                for (int i = 0; i < n; i++)
+                {
+                    var p = _body.Parts[i];
+                    if (x < p.WMin.x || x > p.WMax.x || y < p.WMin.y || y > p.WMax.y || p.WMin.z > zFrom) continue;
+                    if (!_meshTried[i])
+                    {
+                        _meshTried[i] = true;
+                        try { _mesh[i] = p.Shape ?? MeshShapes.For(p.E); } catch { }
+                    }
+                    // The visible mesh when its shape is known (collision is often a plain box
+                    // that closes off the bed of a cart), else a collision ray from inside.
+                    if (_mesh[i] != null) { if (_mesh[i].TopBelow(x, y, zFrom, out float zs) && zs > z) z = zs; }
+                    else if (p.HasBody)
+                    {
+                        float len = 0f;
+                        try
+                        {
+                            if (p.E.RayHitEntity(V(x, y, zFrom), Down, zFrom - p.WMin.z + 0.1f, ref len) && Finite(len) && len > 1e-4f && zFrom - len > z)
+                                z = zFrom - len;
+                        }
+                        catch { }
+                    }
+                    else if (p.WMax.z <= zFrom && p.WMax.z > z) z = p.WMax.z;      // no shape known: the top of its box
+                }
+                return z > float.NegativeInfinity;
+            }
+
             public bool TopAt(float x, float y, out float z)
             {
                 z = float.NegativeInfinity;
@@ -1430,11 +1866,154 @@ namespace PrefabSwapperTool.Core
                 var bodies = new List<Body> { body };
                 var world = BuildWorld(scene, bodies, opt, 0.5f);
                 int code = SettleBody(body, world, opt, diag);
+                if (code != 2 && code != 3) { LimitHeight(body, world, opt, diag, out _); ApplySink(body, opt); }
                 body.SyncEditor();
                 topZ = body.WMax.z;
                 return code;
             }
             catch (Exception ex) { Log.Error("PlacementEngine.LandOne failed: " + ex); return 4; }
+        }
+
+        // MANY freshly made pieces, one after another, in ONE call of the caller (a generated
+        // pile). LandOne above reads the whole scene again for every piece, which for a pile of
+        // 100 pieces in a scene of 30,000 entities is three million entities read. A session
+        // reads the scene once and adds each new piece to what it already knows.
+        //
+        // It must not be kept across frames: it holds entities as they were when it was made,
+        // and anything the user deletes or moves afterwards is not noticed.
+        //
+        // The area it knows grows when a piece needs more room than the ones before it (a long
+        // piece can slide further); the scene is then read again, once.
+        public sealed class LandSession
+        {
+            internal Scene Scene;
+            // The gathered scene and the pieces landed so far. Typed as object because the
+            // types behind them are private to the engine; see WorldOf / BodiesOf.
+            internal object WorldRef;
+            internal object BodiesRef;
+            internal bool UseMeshes;
+            internal float MinX, MinY, MaxX, MaxY;               // the area World covers
+            internal float HintMinX, HintMinY, HintMaxX, HintMaxY;
+            internal float Margin;
+            // For the result line.
+            public int Pieces, SceneReads, PushedDown, TooTall, Sunk;
+            public long SceneReadMillis;
+            public float HighestAboveGround = float.NaN;
+        }
+
+        private static World WorldOf(LandSession s) => (World)s.WorldRef;
+        private static List<Body> BodiesOf(LandSession s)
+        {
+            if (s.BodiesRef == null) s.BodiesRef = new List<Body>();
+            return (List<Body>)s.BodiesRef;
+        }
+
+        // min / max: the area the pieces will be dropped in (height is not used).
+        public static LandSession BeginLanding(Scene scene, Vec3 min, Vec3 max)
+        {
+            return new LandSession
+            {
+                Scene = scene,
+                HintMinX = Math.Min(min.x, max.x), HintMinY = Math.Min(min.y, max.y),
+                HintMaxX = Math.Max(min.x, max.x), HintMaxY = Math.Max(min.y, max.y),
+            };
+        }
+
+        // A piece the caller put somewhere by other means (the single-ray fallback): from now
+        // on it is there for the pieces that follow, as it was when every piece read the scene
+        // again.
+        public static void AddPlaced(LandSession session, GameEntity piece)
+        {
+            try
+            {
+                if (session == null || WorldOf(session) == null || piece == null || piece.Pointer == UIntPtr.Zero) return;
+                var body = Body.From(new[] { piece });
+                if (!body.HasShape) return;
+                WorldOf(session).AddMoving(body);
+                WorldOf(session).Landed(body);
+                BodiesOf(session).Add(body);
+            }
+            catch (Exception ex) { Log.Error("PlacementEngine.AddPlaced failed: " + ex); }
+        }
+
+        // As LandOne, inside a session. Terrain Only, or no session, falls back to LandOne.
+        public static int LandOne(LandSession session, GameEntity piece, float startBottom, Options opt, out float topZ, StringBuilder diag = null)
+        {
+            topZ = float.MinValue;
+            if (session == null || session.Scene == null) return 4;
+            if (opt.TerrainOnly) return LandOne(session.Scene, piece, startBottom, opt, out topZ, diag);
+            Body body = null;
+            bool added = false;
+            try
+            {
+                if (piece == null || piece.Pointer == UIntPtr.Zero) return 4;
+                body = Body.From(new[] { piece });
+                if (!body.HasShape) return 3;
+                if (body.WMin.z < startBottom) body.Translate(V(0f, 0f, startBottom - body.WMin.z));
+
+                // The same room round the piece as BuildWorld gives it.
+                float margin = 0.5f;
+                if (opt.Tilt) margin += 10f * Math.Max(0.1f, ((body.WMax.x - body.WMin.x) + (body.WMax.y - body.WMin.y)) * 0.4f);
+                float nx0 = body.WMin.x - margin, ny0 = body.WMin.y - margin, nx1 = body.WMax.x + margin, ny1 = body.WMax.y + margin;
+
+                bool covered = WorldOf(session) != null && session.UseMeshes == opt.UseMeshSupports
+                    && nx0 >= session.MinX && ny0 >= session.MinY && nx1 <= session.MaxX && ny1 <= session.MaxY;
+                if (!covered)
+                {
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    session.Margin = Math.Max(session.Margin, margin);
+                    float x0 = Math.Min(nx0, session.HintMinX - session.Margin), y0 = Math.Min(ny0, session.HintMinY - session.Margin);
+                    float x1 = Math.Max(nx1, session.HintMaxX + session.Margin), y1 = Math.Max(ny1, session.HintMaxY + session.Margin);
+                    if (WorldOf(session) != null)
+                    {
+                        x0 = Math.Min(x0, session.MinX); y0 = Math.Min(y0, session.MinY);
+                        x1 = Math.Max(x1, session.MaxX); y1 = Math.Max(y1, session.MaxY);
+                    }
+                    var all = new List<Body>(BodiesOf(session)) { body };
+                    var world = World.Build(session.Scene, V(x0, y0, 0f), V(x1, y1, float.MaxValue), opt.UseMeshSupports, all);
+                    // The earlier pieces have landed already; the new one waits.
+                    foreach (var b in BodiesOf(session)) world.Landed(b);
+                    foreach (var ptr in body.Pointers) world.Waiting.Add(ptr);
+                    session.WorldRef = world;
+                    session.UseMeshes = opt.UseMeshSupports;
+                    session.MinX = x0; session.MinY = y0; session.MaxX = x1; session.MaxY = y1;
+                    session.SceneReads++;
+                    session.SceneReadMillis += watch.ElapsedMilliseconds;
+                }
+                else WorldOf(session).AddMoving(body);
+                added = true;
+
+                int code = SettleBody(body, WorldOf(session), opt, diag);
+                if (code != 2 && code != 3)
+                {
+                    int flags = LimitHeight(body, WorldOf(session), opt, diag, out float above);
+                    if ((flags & 1) != 0) session.PushedDown++;
+                    if ((flags & 2) != 0) session.TooTall++;
+                    if (Finite(above) && (float.IsNaN(session.HighestAboveGround) || above > session.HighestAboveGround)) session.HighestAboveGround = above;
+                    if (ApplySink(body, opt) > 0f) session.Sunk++;
+                }
+                body.SyncEditor();
+                topZ = body.WMax.z;
+                session.Pieces++;
+                if (code == 2)
+                {
+                    // Nothing below: the caller puts the piece somewhere by other means, so
+                    // where it is now must not be remembered.
+                    WorldOf(session).Forget(body);
+                    added = false;
+                    return code;
+                }
+                WorldOf(session).Landed(body);
+                BodiesOf(session).Add(body);
+                added = false;
+                return code;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("PlacementEngine.LandOne (session) failed: " + ex);
+                try { if (added && body != null) WorldOf(session).Forget(body); } catch { }
+                return 4;
+            }
         }
 
         // Pile: gather the selection over one spot and let the pieces fall one after another,
@@ -1454,6 +2033,7 @@ namespace PrefabSwapperTool.Core
             if (scene == null || selection == null || selection.Count == 0) { result.Error = "Nothing selected."; return result; }
             try
             {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
                 var rng = seed == 0 ? new Random() : new Random(seed);
                 var bodies = MakeBodies(selection, false).Where(b => b.HasShape).ToList();
                 if (bodies.Count == 0) { result.Error = "Nothing in the selection has a mesh to measure."; return result; }
@@ -1473,7 +2053,11 @@ namespace PrefabSwapperTool.Core
                     radius = Math.Max(0.5f, (float)Math.Sqrt(area / (Math.PI * 1.3)));
                 }
 
+                var worldWatch = System.Diagnostics.Stopwatch.StartNew();
                 var world = BuildWorld(scene, bodies, opt, Math.Max(0f, radius) + 0.5f);
+                result.WorldMillis = worldWatch.ElapsedMilliseconds;
+                result.Pieces = bodies.Count;
+                result.MaxHeight = Math.Max(0f, opt.MaxHeight);
                 result.Diag.AppendLine($"pile: {bodies.Count} piece(s), radius {radius:0.##}, {world.Meshes.Count} mesh candidate(s).");
 
                 // Every piece starts above everything that has been stacked so far.
@@ -1510,13 +2094,16 @@ namespace PrefabSwapperTool.Core
                         }
                         body.Translate(V(tx - c.x, ty - c.y, ceiling - body.WMin.z));
 
-                        Tally(result, SettleBody(body, world, opt, result.Diag), body);
+                        int code = SettleBody(body, world, opt, result.Diag);
+                        Tally(result, code, body);
+                        if (code != 2 && code != 3) AfterLanding(body, world, opt, result);
                         body.SyncEditor();
                         ceiling = Math.Max(ceiling, body.WMax.z + 0.5f);
                     }
                     catch (Exception ex) { result.Failed.Add($"'{body.Name}': {ex.Message}"); }
                     world.Landed(body);
                 }
+                Timing(result, world, watch, "pile");
                 result.Success = result.Moved > 0;
                 if (!result.Success) result.Error = result.Failed.Count > 0 ? result.Failed[0] : "Nothing landed.";
             }

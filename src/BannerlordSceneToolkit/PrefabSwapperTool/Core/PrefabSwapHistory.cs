@@ -102,6 +102,9 @@ namespace PrefabSwapperTool.Core
                         if (back.Success)
                         {
                             restored++;
+                            // Exact pre-swap materials and colors (2026-12-30).
+                            try { LivePrefabSwapper.RestoreMeshState(back.NewEntity, swap.OriginalMeshState); }
+                            catch (Exception meshEx) { Log.Warn($"Undo: could not restore materials for '{swap.OldPrefabName}': {meshEx.Message}"); }
 
                             // Restore at the PRE-swap frame, not the swapped entity's current one
                             // (2026-08-23, "undo doesn't undo the Z or Scale"): the current frame

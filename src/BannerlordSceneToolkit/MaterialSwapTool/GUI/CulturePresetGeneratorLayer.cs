@@ -27,6 +27,7 @@ namespace MaterialSwapTool.GUI
         private static readonly PanelDrag Drag = new PanelDrag("CulturePresetGeneratorPanel", InitialXOffset, InitialYOffset);
 
         public static bool IsOpen => _layer != null;
+        public static CulturePresetGeneratorVM DataSource => _dataSource;   // test hook
         // CONFIRMED CRASH CAUSE (2026-08-19, full dump analysis): the engine's own
         // GauntletLayer.IsFocusedOnInput() throws a NullReferenceException if the layer's
         // underlying native movie/screen was torn down without our code being told - a scene

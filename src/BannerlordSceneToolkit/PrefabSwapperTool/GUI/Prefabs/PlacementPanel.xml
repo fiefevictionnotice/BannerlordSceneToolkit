@@ -2,7 +2,7 @@
   <Window>
     <!-- F4 Placement: line alignment on top, drop / settle / pile below. Buttons only call
          PlacementVM, which calls Core/PlacementActions - the same code the hotkeys run. -->
-    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="640" SuggestedHeight="740" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="640" SuggestedHeight="774" HorizontalAlignment="Center" VerticalAlignment="Center">
       <Children>
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas" IsEnabled="false" />
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas_gradient" IsEnabled="false" />
@@ -132,6 +132,17 @@
                 <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Popup.Cancel.Button" Command.Click="ExecuteSelectPiles">
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Select Pile + Brush Pieces" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Selects every piece in the scene that was made with the Pile Generator (F3): generated piles and brush strokes. The pieces are selected, not their parents, so Drop, Settle and Pile act on each piece." /></Children>
                 </ButtonWidget>
+              </Children>
+            </ListPanel>
+
+            <!-- Max height above ground for Drop / Settle / Pile. Code: PlacementEngine.LimitHeight. -->
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="28" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" SuggestedWidth="108" HeightSizePolicy="StretchToParent" Text="Max Height m:" Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" SuggestedWidth="60" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#111111FF" MarginRight="10">
+                  <Children><EditableTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" RealText="@MaxHeightInput" Brush="MaterialSwapTool.RuleText" MarginLeft="6" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="Used by Drop, Settle and Pile. The highest a piece may end up above the ground, in meters. Empty or 0 switches it off. The ground is the terrain, or whatever the pile stands on (a floor, a wall walk); the other selected pieces do not count. A piece whose top ends higher than this is pushed straight down into the pieces under it, as soon as it has come to rest, so the pieces after it land on the lowered pile and one run is enough. A piece is never pushed into the ground itself: one that is taller than the limit on its own stands on the ground and sticks out, and the status line counts those. One undo step takes everything back." /></Children>
+                </Widget>
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="above ground. Empty or 0 = off. Higher pieces are pushed down into the pile." Brush="Popup.Description.Text" VerticalAlignment="Center" DoNotAcceptEvents="true" />
               </Children>
             </ListPanel>
 

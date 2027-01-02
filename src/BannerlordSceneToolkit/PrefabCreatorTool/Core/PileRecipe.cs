@@ -23,10 +23,54 @@ namespace PrefabCreatorTool.Core
         // physics is invisible to that raycast, so stripping early would drop everything above it
         // straight through to the terrain. See PileGenerator.StripPhysics.
         public bool DeletePhysics { get; set; } = false;
+        // Tip the piece onto its side before it falls (poles, columns, ladders, spears: things
+        // whose prefab stands upright but that belong lying in a heap).
+        public bool LayDown { get; set; } = false;
 
         // Size of this row's pieces: "" = the pile's own Scale box, "1.5" = that size,
         // "0.8-1.2" = a random size between the two for each piece.
         public string Scale { get; set; } = "";
+
+        // How far this row's pieces are pushed into what they landed on: "" = the pile's own
+        // Sink box, "0" = not at all, "25" = a quarter of the piece's height, "10-40" = a
+        // random share per piece, "0.3m" or "0.1-0.4m" = meters. See ParseSink.
+        public string Sink { get; set; } = "";
+
+        // The Sink text. Plain numbers are percent of the piece's own height as it lies
+        // (0 to 100); with an m at the end they are meters (0 to 10). Two numbers with a dash
+        // give each piece its own random value between them. null when the text is fine;
+        // given is false for a blank box.
+        public static string ParseSink(string text, out float lo, out float hi, out bool meters, out bool given)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var num = System.Globalization.NumberStyles.Float;
+            lo = hi = 0f; meters = false; given = false;
+            text = (text ?? "").Trim().ToLowerInvariant();
+            if (text.Length == 0) return null;
+            string shown = text;
+            if (text.EndsWith("m")) { meters = true; text = text.Substring(0, text.Length - 1).Trim(); }
+            text = text.Replace("%", "").Trim();
+            var parts = text.Split(new[] { '-', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 1 && float.TryParse(parts[0], num, inv, out lo)) hi = lo;
+            else if (parts.Length != 2 || !float.TryParse(parts[0], num, inv, out lo) || !float.TryParse(parts[1], num, inv, out hi))
+            { lo = hi = 0f; return $"Sink '{shown}' should be a percent of the piece's height (25), a random range (10-40), or meters with an m (0.3m, 0.1-0.4m)."; }
+            float top = meters ? 10f : 100f;
+            if (lo < 0f || hi < 0f || lo > top || hi > top) { lo = hi = 0f; return meters ? "Sink in meters must stay between 0 and 10." : "Sink in percent must stay between 0 and 100. Add an m for meters (0.3m)."; }
+            if (lo > hi) { var t = lo; lo = hi; hi = t; }
+            given = true;
+            return null;
+        }
+
+        // This row's sink for one piece: its own box if it has one, else the pile's.
+        // fraction is a share of the piece's height (0.25), meters is added on top.
+        public void PickSink(Random rng, string pileSink, out float fraction, out float meters)
+        {
+            fraction = 0f; meters = 0f;
+            if (!(ParseSink(Sink, out var lo, out var hi, out var inMeters, out var given) == null && given)
+                && !(ParseSink(pileSink, out lo, out hi, out inMeters, out given) == null && given)) return;
+            float v = lo + (float)rng.NextDouble() * (hi - lo);
+            if (inMeters) meters = v; else fraction = v / 100f;
+        }
 
         // null when the text is fine. given is false for a blank box (lo and hi are then 1).
         public static string ParseScale(string text, out float lo, out float hi, out bool given)
@@ -47,11 +91,18 @@ namespace PrefabCreatorTool.Core
         }
 
         // This row's own size if it has a usable one, else the fallback range.
-        public float PickScale(Random rng, float fallbackLo, float fallbackHi)
+        // jitterPercent: each piece is then made up to that many percent larger or smaller
+        // (20 = between 0.8 and 1.2 times the size picked), on top of any range.
+        public float PickScale(Random rng, float fallbackLo, float fallbackHi, float jitterPercent = 0f)
         {
             float lo = Math.Min(fallbackLo, fallbackHi), hi = Math.Max(fallbackLo, fallbackHi);
             if (ParseScale(Scale, out var rLo, out var rHi, out var given) == null && given) { lo = rLo; hi = rHi; }
             float v = lo + (float)rng.NextDouble() * (hi - lo);
+            if (jitterPercent > 0f)
+            {
+                float j = Math.Min(90f, jitterPercent) / 100f;
+                v *= 1f + ((float)rng.NextDouble() * 2f - 1f) * j;
+            }
             return v > 0.01f && v < 100f ? v : 1f;
         }
     }
@@ -70,6 +121,15 @@ namespace PrefabCreatorTool.Core
         // Size of each piece, picked at random between the two (1 and 1 = prefab size).
         public float ScaleMin { get; set; } = 1f;
         public float ScaleMax { get; set; } = 1f;
+        // Random size, in percent either way, on top of the scale above and of the rows' own
+        // sizes: 20 makes each piece between 0.8 and 1.2 times its size. 0 = off.
+        public float ScaleJitter { get; set; } = 0f;
+        // How far each piece is pushed into what it landed on, for rows without a Sink of
+        // their own. Same text as PileEntry.Sink; "" = not at all.
+        public string Sink { get; set; } = "";
+        // Max height above ground in metres for the generated pile, 0 = no limit (recipes saved
+        // before 2026-12-31 have no such value and read as 0). See PileGenerator.MaxHeight.
+        public float MaxHeight { get; set; } = 0f;
         // Material swaps and colour for the whole pile. See PileLook.
         public PileLook Look { get; set; } = new PileLook();
     }

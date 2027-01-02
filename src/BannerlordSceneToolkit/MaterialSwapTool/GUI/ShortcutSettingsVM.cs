@@ -139,6 +139,46 @@ namespace MaterialSwapTool.GUI
         }
 
         [DataSourceProperty]
+        public string FrameSelLabel =>
+            ShortcutSettings.Current.FrameSelectionEnabled ? "Frame selection: ON" : "Frame selection: OFF";
+
+        [DataSourceProperty]
+        public string FrameSelColor =>
+            ShortcutSettings.Current.FrameSelectionEnabled ? "#4fb96aFF" : "#c9484eFF";
+
+        public void ExecuteToggleFrameSel()
+        {
+            var s = ShortcutSettings.Current;
+            s.FrameSelectionEnabled = !s.FrameSelectionEnabled;
+            s.Save();
+            OnPropertyChanged(nameof(FrameSelLabel));
+            OnPropertyChanged(nameof(FrameSelColor));
+            StatusText = s.FrameSelectionEnabled
+                ? "Numpad . moves the camera to the selection so it fills a good part of the view."
+                : "Frame selection off.";
+        }
+
+        [DataSourceProperty]
+        public string SpawnVisualLabel =>
+            ShortcutSettings.Current.SpawnVisualEnabled ? "Spawn visual: ON" : "Spawn visual: OFF";
+
+        [DataSourceProperty]
+        public string SpawnVisualColor =>
+            ShortcutSettings.Current.SpawnVisualEnabled ? "#4fb96aFF" : "#c9484eFF";
+
+        public void ExecuteToggleSpawnVisual()
+        {
+            var s = ShortcutSettings.Current;
+            s.SpawnVisualEnabled = !s.SpawnVisualEnabled;
+            s.Save();
+            OnPropertyChanged(nameof(SpawnVisualLabel));
+            OnPropertyChanged(nameof(SpawnVisualColor));
+            StatusText = s.SpawnVisualEnabled
+                ? "Ctrl+Shift+K shows the spawn visual line-up from the game's camera at point 0. Ctrl+Shift+Alt+K removes the figures."
+                : "Spawn visual preview off.";
+        }
+
+        [DataSourceProperty]
         public string SelectRootLabel =>
             ShortcutSettings.Current.SelectRootEnabled ? "Select root: ON" : "Select root: OFF";
 

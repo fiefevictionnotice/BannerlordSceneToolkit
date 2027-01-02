@@ -1,0 +1,51 @@
+{
+  "Name": "Season - Flora - Winter to Summer",
+  "Tags": [
+    "season-swap",
+    "winter",
+    "summer",
+    "flora"
+  ],
+  "Rules": [
+    {
+      "FromMaterial": "desert_plant_a_winter",
+      "ToMaterial": "desert_plant_a"
+    },
+    {
+      "FromMaterial": "new_tree_a_winter",
+      "ToMaterial": "new_tree_a"
+    },
+    {
+      "FromMaterial": "new_tree_a2_winter",
+      "ToMaterial": "new_tree_a2"
+    },
+    {
+      "FromMaterial": "new_tree_b_winter",
+      "ToMaterial": "new_tree_b"
+    },
+    {
+      "FromMaterial": "new_tree_b2_winter",
+      "ToMaterial": "new_tree_b2"
+    },
+    {
+      "FromMaterial": "new_tree_sycamore_a_winter",
+      "ToMaterial": "new_tree_sycamore_a"
+    },
+    {
+      "FromMaterial": "olive_tree_branch_a_winter",
+      "ToMaterial": "olive_tree_branch_a"
+    },
+    {
+      "FromMaterial": "tree_beech_b_winter",
+      "ToMaterial": "tree_beech_b"
+    },
+    {
+      "FromMaterial": "tree_beech_c_winter",
+      "ToMaterial": "tree_beech_c"
+    },
+    {
+      "FromMaterial": "tree_far_winter",
+      "ToMaterial": "tree_far"
+    }
+  ]
+}

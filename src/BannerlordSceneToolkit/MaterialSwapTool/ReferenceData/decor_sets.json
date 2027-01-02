@@ -1,0 +1,8411 @@
+{
+ "layDown": [
+  "kitchen_garlic_a",
+  "kitchen_garlic_b",
+  "kitchen_garlic_bundle",
+  "kitchen_food_flora",
+  "kitchen_sausage_a",
+  "kitchen_sausage_b",
+  "kitchen_pan_a",
+  "merchandise_meat",
+  "bd_cleaver",
+  "blacksmith_sword",
+  "bd_broom_a",
+  "bd_pickaxe_b",
+  "bd_pickaxe_c",
+  "digging_axe",
+  "fishing_rod",
+  "lumberjack_axe",
+  "merchandise_ironware_pitchfork",
+  "merchandise_ironware_scythe",
+  "pitchfork",
+  "shovel",
+  "musical_instrument_dombra",
+  "musical_instrument_flute",
+  "musical_instrument_nay",
+  "tavern_guitar"
+ ],
+ "sets": [
+  {
+   "id": "tavern_table",
+   "name": "Tavern table",
+   "category": "Tables",
+   "hint": "Mugs, pitchers, bread and a few plates, loosely scattered.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_plate_a",
+      "kitchen_plate_b",
+      "kitchen_plate_c",
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice",
+      "kitchen_sausage_a",
+      "kitchen_sausage_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "feast_table",
+   "name": "Feast table",
+   "category": "Tables",
+   "hint": "A place setting along each long edge, roasts and fruit down the middle, candles.",
+   "ground": [
+    3.0,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_plate_a",
+      "kitchen_plate_b",
+      "kitchen_plate_c",
+      "kitchen_plate_grape",
+      "kitchen_plate_sauce",
+      "kitchen_plate_steak"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "settings",
+     "spacing": 1.0,
+     "fill": 0.95,
+     "with": [
+      {
+       "items": [
+        "mead_cup_metal_a",
+        "mead_cup_metal_b",
+        "mead_cup_metal_c",
+        "bd_goblet_sturgia_a",
+        "bd_sturgia_horn_cup",
+        "kitchen_mug_a",
+        "kitchen_mug_b",
+        "kitchen_mug_c",
+        "kitchen_mug_d",
+        "mead_cup",
+        "mead_cup_foam",
+        "mead_cup_wooden_a",
+        "mead_cup_wooden_a_foam",
+        "mead_cup_wooden_b",
+        "mead_cup_wooden_c"
+       ],
+       "du": 0.1,
+       "dv": 0.06,
+       "chance": 1.0,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_knife",
+        "kitchen_spoon"
+       ],
+       "du": -0.03,
+       "dv": -0.05,
+       "chance": 0.8,
+       "onTop": false,
+       "yaw": "same"
+      },
+      {
+       "items": [
+        "kitchen_food_bread_a",
+        "foods_bread",
+        "foods_bread_piece"
+       ],
+       "du": -0.14,
+       "dv": 0.15,
+       "chance": 0.4,
+       "onTop": false,
+       "yaw": "random"
+      }
+     ]
+    },
+    {
+     "items": [
+      "foods_chicken_roast",
+      "foods_Cooked ribs",
+      "foods_Cooked mutton",
+      "foods_Cooked pig head",
+      "foods_Cooked lobster",
+      "foods_cured_ham_leg",
+      "kitchen_pie"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "row",
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e",
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple",
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape_b",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_carrots_basket"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "feast_table_chairs",
+   "name": "Feast table with chairs",
+   "category": "Tables",
+   "hint": "The feast table plus chairs along both long sides and the ends.",
+   "ground": [
+    3.0,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_plate_a",
+      "kitchen_plate_b",
+      "kitchen_plate_c",
+      "kitchen_plate_grape",
+      "kitchen_plate_sauce",
+      "kitchen_plate_steak"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "settings",
+     "spacing": 1.0,
+     "fill": 0.95,
+     "with": [
+      {
+       "items": [
+        "mead_cup_metal_a",
+        "mead_cup_metal_b",
+        "mead_cup_metal_c",
+        "bd_goblet_sturgia_a",
+        "bd_sturgia_horn_cup",
+        "kitchen_mug_a",
+        "kitchen_mug_b",
+        "kitchen_mug_c",
+        "kitchen_mug_d",
+        "mead_cup",
+        "mead_cup_foam",
+        "mead_cup_wooden_a",
+        "mead_cup_wooden_a_foam",
+        "mead_cup_wooden_b",
+        "mead_cup_wooden_c"
+       ],
+       "du": 0.1,
+       "dv": 0.06,
+       "chance": 1.0,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_knife",
+        "kitchen_spoon"
+       ],
+       "du": -0.03,
+       "dv": -0.05,
+       "chance": 0.8,
+       "onTop": false,
+       "yaw": "same"
+      },
+      {
+       "items": [
+        "kitchen_food_bread_a",
+        "foods_bread",
+        "foods_bread_piece"
+       ],
+       "du": -0.14,
+       "dv": 0.15,
+       "chance": 0.4,
+       "onTop": false,
+       "yaw": "random"
+      }
+     ]
+    },
+    {
+     "items": [
+      "foods_chicken_roast",
+      "foods_Cooked ribs",
+      "foods_Cooked mutton",
+      "foods_Cooked pig head",
+      "foods_Cooked lobster",
+      "foods_cured_ham_leg",
+      "kitchen_pie"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "row",
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e",
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple",
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_chair_a_unsittable",
+      "bd_chair_b_unsittable",
+      "bd_chair_e_unsittable",
+      "bd_chair_f_unsittable",
+      "bd_chair_g_unsittable",
+      "bd_sturgian_chair_a_unsittable",
+      "bd_sturgian_chair_b_unsittable"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "seats",
+     "spacing": 1.0,
+     "fill": 0.95,
+     "ends": true
+    }
+   ]
+  },
+  {
+   "id": "peasant_meal",
+   "name": "Peasant meal",
+   "category": "Tables",
+   "hint": "Bowls of stew, bread, a pitcher and wooden cups.",
+   "ground": [
+    1.6,
+    0.9
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d",
+      "kitchen_bowl_fish",
+      "kitchen_bowl_stew_a",
+      "kitchen_bowl_stew_b",
+      "foods_clay_pot_stew"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "settings",
+     "spacing": 0.9,
+     "fill": 0.85,
+     "with": [
+      {
+       "items": [
+        "kitchen_mug_a",
+        "kitchen_mug_b",
+        "kitchen_mug_c",
+        "kitchen_mug_d",
+        "mead_cup",
+        "mead_cup_foam",
+        "mead_cup_wooden_a",
+        "mead_cup_wooden_a_foam",
+        "mead_cup_wooden_b",
+        "mead_cup_wooden_c"
+       ],
+       "du": 0.1,
+       "dv": 0.04,
+       "chance": 0.7,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_food_bread_a",
+        "foods_bread",
+        "foods_bread_piece"
+       ],
+       "du": -0.12,
+       "dv": 0.0,
+       "chance": 0.6,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_spoon"
+       ],
+       "du": 0.03,
+       "dv": -0.1,
+       "chance": 0.6,
+       "onTop": false,
+       "yaw": "same"
+      }
+     ]
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "foods_carrots_a",
+      "foods_carrots_b",
+      "foods_cabbage_a",
+      "kitchen_food_leek",
+      "kitchen_garlic_a",
+      "kitchen_garlic_b",
+      "kitchen_garlic_c",
+      "kitchen_garlic_bundle",
+      "kitchen_food_egg",
+      "kitchen_food_flora"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "place_settings",
+   "name": "Place settings only",
+   "category": "Tables",
+   "hint": "A plate, cup and cutlery at every seat along the long edges. Nothing in the middle.",
+   "ground": [
+    2.4,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_plate_a",
+      "kitchen_plate_b",
+      "kitchen_plate_c"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "settings",
+     "spacing": 1.0,
+     "fill": 1.0,
+     "ends": true,
+     "with": [
+      {
+       "items": [
+        "kitchen_mug_a",
+        "kitchen_mug_b",
+        "kitchen_mug_c",
+        "kitchen_mug_d",
+        "mead_cup",
+        "mead_cup_foam",
+        "mead_cup_wooden_a",
+        "mead_cup_wooden_a_foam",
+        "mead_cup_wooden_b",
+        "mead_cup_wooden_c"
+       ],
+       "du": 0.1,
+       "dv": 0.05,
+       "chance": 0.9,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_food_bread_a",
+        "foods_bread",
+        "foods_bread_piece",
+        "foods_apple_a",
+        "merchandise_cheese_a",
+        "merchandise_cheese_b",
+        "merchandise_cheese_b_slice"
+       ],
+       "du": -0.12,
+       "dv": 0.0,
+       "chance": 0.5,
+       "onTop": false,
+       "yaw": "random"
+      },
+      {
+       "items": [
+        "kitchen_knife",
+        "kitchen_spoon"
+       ],
+       "du": 0.03,
+       "dv": -0.12,
+       "chance": 0.5,
+       "onTop": false,
+       "yaw": "same"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chairs_only",
+   "name": "Chairs around a table",
+   "category": "Tables",
+   "hint": "Chairs on the floor along both long sides and the ends, facing in.",
+   "ground": [
+    2.4,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_chair_a_unsittable",
+      "bd_chair_b_unsittable",
+      "bd_chair_e_unsittable",
+      "bd_chair_f_unsittable",
+      "bd_chair_g_unsittable",
+      "bd_sturgian_chair_a_unsittable",
+      "bd_sturgian_chair_b_unsittable"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "seats",
+     "spacing": 1.0,
+     "fill": 1.0,
+     "ends": true
+    }
+   ]
+  },
+  {
+   "id": "benches_only",
+   "name": "Benches along a table",
+   "category": "Tables",
+   "hint": "A bench on the floor along each long side.",
+   "ground": [
+    2.4,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_chair_d_unsittable",
+      "bd_chair_d_tavern_unsittable",
+      "vlandia_bench_a_unsittable",
+      "vlandia_bench_b_unsittable",
+      "bd_sturgia_bench_c_unsittable"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "seats",
+     "spacing": 3.2,
+     "fill": 1.0
+    }
+   ]
+  },
+  {
+   "id": "lord_chairs",
+   "name": "Lordly chairs around a table",
+   "category": "Tables",
+   "hint": "High-backed chairs along both long sides and the ends.",
+   "ground": [
+    3.0,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_chair_empire_a_unsittable",
+      "bd_chair_king_a_unsittable"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "seats",
+     "spacing": 1.4,
+     "fill": 1.0,
+     "ends": true
+    }
+   ]
+  },
+  {
+   "id": "kitchen_prep",
+   "name": "Kitchen prep table",
+   "category": "Tables",
+   "hint": "Chopping boards, a knife, vegetables, raw meat, pots and eggs.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_chopping_board_a",
+      "kitchen_chopping_board_b",
+      "kitchen_cutting_food_bread",
+      "kitchen_cutting_food_leek"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_knife",
+      "bd_cleaver"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_carrots_a",
+      "foods_carrots_b",
+      "foods_cabbage_a",
+      "kitchen_food_leek",
+      "kitchen_garlic_a",
+      "kitchen_garlic_b",
+      "kitchen_garlic_c",
+      "kitchen_garlic_bundle",
+      "kitchen_food_egg",
+      "kitchen_food_flora"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_chicken_raw",
+      "foods_Mutton",
+      "foods_Ribs",
+      "foods_Hare_leg",
+      "kitchen_cutting_food_meat",
+      "kitchen_cutting_food_meat_b",
+      "kitchen_food_fish",
+      "merchandise_fish_a",
+      "merchandise_fish_b",
+      "kitchen_cutting_food_fish"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_dough",
+      "foods_flour_pile"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "bakery_table",
+   "name": "Bakery table",
+   "category": "Tables",
+   "hint": "Loaves, dough, flour and a basket of bread.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread"
+     ],
+     "count": [
+      6,
+      12
+     ],
+     "layout": "scatter",
+     "overlap": 0.2
+    },
+    {
+     "items": [
+      "foods_dough",
+      "foods_flour_pile"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape_b",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_carrots_basket"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_flour_sack",
+      "bd_mill_flour_sack"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "butcher_table",
+   "name": "Butcher table",
+   "category": "Tables",
+   "hint": "Raw cuts, a cleaver, sausages and a board.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "foods_chicken_raw",
+      "foods_Mutton",
+      "foods_Ribs",
+      "foods_Hare_leg",
+      "kitchen_cutting_food_meat",
+      "kitchen_cutting_food_meat_b"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_cleaver",
+      "kitchen_knife"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_sausage_a",
+      "kitchen_sausage_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_chopping_board_a",
+      "kitchen_chopping_board_b",
+      "kitchen_cutting_food_bread",
+      "kitchen_cutting_food_leek"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_Pig head",
+      "foods_Sheep head"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "fishmonger_table",
+   "name": "Fishmonger table",
+   "category": "Tables",
+   "hint": "Fish laid out, a knife and a basket.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_food_fish",
+      "merchandise_fish_a",
+      "merchandise_fish_b",
+      "kitchen_cutting_food_fish"
+     ],
+     "count": [
+      6,
+      12
+     ],
+     "layout": "scatter",
+     "overlap": 0.25
+    },
+    {
+     "items": [
+      "kitchen_knife"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape_b",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_carrots_basket"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_crab_green",
+      "foods_Lobster"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "fruit_display",
+   "name": "Fruit and vegetable display",
+   "category": "Tables",
+   "hint": "Fruit, vegetables and baskets, densely packed.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape_b",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_carrots_basket"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_pumpkin_a",
+      "foods_pumpkin_b",
+      "foods_watermelon_a",
+      "foods_watermelon_b",
+      "foods_cabbage_a"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple"
+     ],
+     "count": [
+      6,
+      12
+     ],
+     "layout": "scatter",
+     "overlap": 0.15
+    },
+    {
+     "items": [
+      "foods_carrots_a",
+      "foods_carrots_b",
+      "foods_cabbage_a",
+      "kitchen_food_leek",
+      "kitchen_garlic_a",
+      "kitchen_garlic_b",
+      "kitchen_garlic_c",
+      "kitchen_garlic_bundle",
+      "kitchen_food_egg",
+      "kitchen_food_flora"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter",
+     "overlap": 0.15
+    }
+   ]
+  },
+  {
+   "id": "cheese_and_wine",
+   "name": "Cheese and wine",
+   "category": "Tables",
+   "hint": "Cheese wheels, bottles, metal cups and bread.",
+   "ground": [
+    1.6,
+    0.9
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_knife"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "drinking_table",
+   "name": "Drinking table",
+   "category": "Tables",
+   "hint": "Many cups, pitchers and bottles, nothing to eat.",
+   "ground": [
+    1.8,
+    0.9
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      6,
+      10
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "scribe_desk",
+   "name": "Scribe desk",
+   "category": "Tables",
+   "hint": "Books, scrolls, an inkwell and quill, a candle.",
+   "ground": [
+    1.6,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_book_open_a",
+      "lib_book_open_b",
+      "lib_book_open_c",
+      "lib_book_open_d"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "lib_inkwell"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_quill_pen"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "library_table",
+   "name": "Library table",
+   "category": "Tables",
+   "hint": "Stacks of books and scrolls.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      6,
+      12
+     ],
+     "layout": "scatter",
+     "stack": 0.65
+    },
+    {
+     "items": [
+      "lib_book_open_a",
+      "lib_book_open_b",
+      "lib_book_open_c",
+      "lib_book_open_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_inkwell",
+      "lib_quill_pen"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "war_council",
+   "name": "War council table",
+   "category": "Tables",
+   "hint": "Scrolls and books, cups, a dagger and a candle, as if a plan is being made.",
+   "ground": [
+    2.4,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_open_a",
+      "lib_book_open_b",
+      "lib_book_open_c",
+      "lib_book_open_d",
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Dagger|ThrowingKnife"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "flat"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_inkwell",
+      "lib_quill_pen"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "game_table",
+   "name": "Board game table",
+   "category": "Tables",
+   "hint": "A board game in the middle with cups around it.",
+   "ground": [
+    1.4,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "Boardgame Aserai",
+      "Boardgame Baghchai",
+      "Boardgame Khuzait",
+      "Boardgame Sturgia",
+      "Boardgame Tablut",
+      "Boardgame Vlandia"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "merchant_counter",
+   "name": "Merchant counter",
+   "category": "Tables",
+   "hint": "Cloth, leather, a few coins, scales of goods.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "clay_pot"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice",
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "treasure_table",
+   "name": "Treasure table",
+   "category": "Tables",
+   "hint": "A heap of coins, metal cups and fine vessels.",
+   "ground": [
+    2.0,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_gold_b"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter",
+     "overlap": 0.3
+    },
+    {
+     "items": [
+      "chest_empire_b"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "clay_pot"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_aserai_plate_cupper"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "armory_table",
+   "name": "Armory table",
+   "category": "Tables",
+   "hint": "Weapons lying on the table, helmets and a shield.",
+   "ground": [
+    2.4,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "flat",
+     "overlap": 0.45
+    },
+    {
+     "items": [
+      "armor_merchant_helmet_a",
+      "armor_merchant_helmet_b",
+      "armor_merchant_helmet_c",
+      "armor_merchant_helmet_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Dagger|ThrowingKnife|ThrowingAxe"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "flat",
+     "overlap": 0.45
+    }
+   ]
+  },
+  {
+   "id": "smith_bench",
+   "name": "Smith workbench",
+   "category": "Tables",
+   "hint": "Hammers, tools, iron bars and a half-finished blade.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_hammer",
+      "bd_hammer_a",
+      "blacksmith_hammer",
+      "hammer_metal",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "drawknife",
+      "bd_mortar_and_pestle",
+      "bd_sieve"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_iron_b",
+      "merchandise_ironware_horseshoe"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "blacksmith_sword",
+      "weapon:Sword"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "flat",
+     "overlap": 0.4
+    }
+   ]
+  },
+  {
+   "id": "alchemist_table",
+   "name": "Herbalist table",
+   "category": "Tables",
+   "hint": "Mortar, flasks, small pots, garlic and herbs, a candle.",
+   "ground": [
+    1.6,
+    0.9
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_mortar_and_pestle"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "clay_pot"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_garlic_a",
+      "kitchen_garlic_b",
+      "kitchen_garlic_bundle",
+      "kitchen_food_flora"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c",
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "shrine_table",
+   "name": "Shrine / offering table",
+   "category": "Tables",
+   "hint": "Candles, fruit, bread and small vessels left as offerings.",
+   "ground": [
+    1.4,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "foods_bread"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "clay_pot",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "musicians_table",
+   "name": "Musicians table",
+   "category": "Tables",
+   "hint": "Instruments laid down between cups.",
+   "ground": [
+    2.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "musical_instrument_bodhran",
+      "musical_instrument_dombra",
+      "musical_instrument_flute",
+      "musical_instrument_harp",
+      "musical_instrument_hurdygurdy",
+      "musical_instrument_kemane",
+      "musical_instrument_khomus",
+      "musical_instrument_nay",
+      "musical_instrument_oud",
+      "musical_instrument_vielle",
+      "tavern_guitar"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "candles_only",
+   "name": "Candles",
+   "category": "Tables",
+   "hint": "Just a few candles or an oil lamp.",
+   "ground": [
+    1.0,
+    0.6
+   ],
+   "groups": [
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "random_clutter",
+   "name": "Small clutter",
+   "category": "Tables",
+   "hint": "A light mix of everyday things: cups, a book, a pot, bread.",
+   "ground": [
+    1.6,
+    0.9
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "clay_pot",
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c",
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d",
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "bd_oil_lamp_for_table",
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll",
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "weapons_leaning",
+   "name": "Weapons leaning in a row",
+   "category": "Weapons",
+   "hint": "Swords, axes, maces and polearms standing in a row, leaning back slightly. Good against a wall or on a rack.",
+   "ground": [
+    2.4,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace",
+      "weapon:Polearm"
+     ],
+     "count": [
+      5,
+      8
+     ],
+     "layout": "lean",
+     "tilt": 9,
+     "yaw": "across",
+     "yawJitter": 4
+    }
+   ]
+  },
+  {
+   "id": "polearms_leaning",
+   "name": "Polearms leaning in a row",
+   "category": "Weapons",
+   "hint": "Spears, pikes and glaives leaning in a row.",
+   "ground": [
+    2.4,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      5,
+      9
+     ],
+     "layout": "lean",
+     "tilt": 8,
+     "yaw": "across",
+     "yawJitter": 3
+    }
+   ]
+  },
+  {
+   "id": "swords_leaning",
+   "name": "Swords leaning in a row",
+   "category": "Weapons",
+   "hint": "Swords only, leaning in a row.",
+   "ground": [
+    1.8,
+    0.4
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "lean",
+     "tilt": 10,
+     "yaw": "across",
+     "yawJitter": 4
+    }
+   ]
+  },
+  {
+   "id": "shields_leaning",
+   "name": "Shields in a row",
+   "category": "Weapons",
+   "hint": "Shields standing in a row.",
+   "ground": [
+    3.0,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Shield"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "row",
+     "yaw": "across",
+     "yawJitter": 5
+    }
+   ]
+  },
+  {
+   "id": "spear_tripod",
+   "name": "Spear stack",
+   "category": "Weapons",
+   "hint": "Polearms leaning together into a cone, the way soldiers stack them in camp.",
+   "ground": [
+    1.2,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      4,
+      6
+     ],
+     "layout": "tripod",
+     "offset": 0.45
+    }
+   ]
+  },
+  {
+   "id": "weapon_pile",
+   "name": "Weapon pile",
+   "category": "Weapons",
+   "hint": "A heap of weapons lying on top of each other.",
+   "ground": [
+    1.6,
+    1.2
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace",
+      "weapon:Polearm",
+      "weapon:Thrown"
+     ],
+     "count": [
+      8,
+      14
+     ],
+     "layout": "flat",
+     "overlap": 0.8
+    },
+    {
+     "items": [
+      "weapon:Shield"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter",
+     "overlap": 0.6
+    }
+   ]
+  },
+  {
+   "id": "weapons_in_ground",
+   "name": "Weapons stuck in the ground",
+   "category": "Weapons",
+   "hint": "Swords and spears driven into the ground at odd angles.",
+   "ground": [
+    5.0,
+    5.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Polearm",
+      "weapon:Thrown",
+      "weapon:Axe"
+     ],
+     "count": [
+      6,
+      10
+     ],
+     "layout": "stuck",
+     "tilt": 22
+    }
+   ]
+  },
+  {
+   "id": "battlefield_debris",
+   "name": "Battlefield debris",
+   "category": "Weapons",
+   "hint": "Dropped weapons and shields, some stuck in the ground, over a wide area. Nothing selected: laid out where you look.",
+   "ground": [
+    12.0,
+    12.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace",
+      "weapon:Polearm",
+      "weapon:Thrown"
+     ],
+     "count": [
+      10,
+      16
+     ],
+     "layout": "flat"
+    },
+    {
+     "items": [
+      "weapon:Shield"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Polearm",
+      "weapon:Thrown"
+     ],
+     "count": [
+      5,
+      9
+     ],
+     "layout": "stuck",
+     "tilt": 25
+    },
+    {
+     "items": [
+      "weapon:Bow|Crossbow"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "javelins_in_ground",
+   "name": "Javelins stuck in the ground",
+   "category": "Weapons",
+   "hint": "A volley of javelins and throwing axes landed in the ground.",
+   "ground": [
+    6.0,
+    6.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Javelin",
+      "weapon:ThrowingAxe"
+     ],
+     "count": [
+      8,
+      14
+     ],
+     "layout": "stuck",
+     "tilt": 28
+    }
+   ]
+  },
+  {
+   "id": "armory_corner",
+   "name": "Armory corner",
+   "category": "Weapons",
+   "hint": "Weapon racks, heaps of arms, an arrow barrel and leaning polearms.",
+   "ground": [
+    6.0,
+    4.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon_rack_a",
+      "weapon_rack_aserai_a",
+      "weapon_rack_sturgia_a",
+      "weapon_rack_vlandia_a",
+      "spear_rack"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "row",
+     "offset": 0.6,
+     "yaw": "along"
+    },
+    {
+     "items": [
+      "weapon_heap_arrow_a",
+      "weapon_heap_axe_a",
+      "weapon_heap_bow_a",
+      "weapon_heap_crossbow_a",
+      "weapon_heap_sword_a",
+      "arrow_barrel"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "lean",
+     "tilt": 9,
+     "offset": -0.7,
+     "yaw": "across"
+    },
+    {
+     "items": [
+      "weapon:Shield"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "training_yard",
+   "name": "Training yard",
+   "category": "Weapons",
+   "hint": "Archery targets, a weapon rack and practice weapons.",
+   "ground": [
+    12.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "archery_target",
+      "bd_target_board",
+      "bd_target_board_2",
+      "target_board_colored"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "row",
+     "offset": 0.8,
+     "yaw": "along"
+    },
+    {
+     "items": [
+      "weapon_rack_a",
+      "weapon_rack_vlandia_a"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon_heap_arrow_a",
+      "arrow_barrel"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Bow",
+      "weapon:Sword"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "flat"
+    },
+    {
+     "items": [
+      "bd_straw_d",
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g",
+      "bd_straw_h"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "archer_post",
+   "name": "Archer post",
+   "category": "Weapons",
+   "hint": "Bows and quivers with an arrow barrel, for a wall or tower top.",
+   "ground": [
+    2.0,
+    1.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "arrow_barrel",
+      "weapon_heap_arrow_a"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Bow|Crossbow"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "lean",
+     "tilt": 10,
+     "yaw": "across"
+    },
+    {
+     "items": [
+      "weapon:Arrows|Bolts"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "single_weapon_flat",
+   "name": "One weapon lying down",
+   "category": "Weapons",
+   "hint": "A single random weapon lying on the surface.",
+   "ground": [
+    1.0,
+    1.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "flat"
+    }
+   ]
+  },
+  {
+   "id": "crate_stack",
+   "name": "Crates",
+   "category": "Storage",
+   "hint": "Crates, some stacked.",
+   "ground": [
+    4.5,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter",
+     "stack": 0.45,
+     "yawJitter": 10
+    }
+   ]
+  },
+  {
+   "id": "barrel_cluster",
+   "name": "Barrels",
+   "category": "Storage",
+   "hint": "A cluster of barrels.",
+   "ground": [
+    4.5,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_barrel_heap_a",
+      "bd_barrel_heap_b"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "sack_pile",
+   "name": "Sacks",
+   "category": "Storage",
+   "hint": "Grain and flour sacks heaped together.",
+   "ground": [
+    4.0,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      5,
+      10
+     ],
+     "layout": "scatter",
+     "overlap": 0.3
+    },
+    {
+     "items": [
+      "bd_sack_heap_a",
+      "bd_sack_heap_b",
+      "bd_sack_heap_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "mixed_storage",
+   "name": "Mixed storage",
+   "category": "Storage",
+   "hint": "Crates, barrels, sacks and baskets.",
+   "ground": [
+    6.0,
+    4.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter",
+     "stack": 0.4
+    },
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter",
+     "overlap": 0.2
+    },
+    {
+     "items": [
+      "bd_basket_a",
+      "bd_basket_aserai_a",
+      "bd_basket_aserai_b",
+      "bd_basket_aserai_c",
+      "bd_basket_aserai_d",
+      "bd_basket_aserai_e",
+      "market_cabbage_basket",
+      "market_leek_basket",
+      "market_chicken_basket",
+      "market_ribs_basket"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "cellar",
+   "name": "Cellar",
+   "category": "Storage",
+   "hint": "Barrels, bottles and pitchers, a mead tub.",
+   "ground": [
+    6.0,
+    4.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_tub"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_a",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "pantry_shelf",
+   "name": "Cupboard top",
+   "category": "Storage",
+   "hint": "Pots, baskets, bottles and food for the top of a shelf or cupboard (for the shelves inside, use the Shelves sets).",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape",
+      "kitchen_basket_grape_b",
+      "foods_basket_a",
+      "foods_basket_b",
+      "foods_basket_c",
+      "foods_basket_d",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_basket_cabbage",
+      "foods_basket_olive_a",
+      "foods_carrots_basket",
+      "foods_orange_basket"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c",
+      "bd_flask_sturgia_a",
+      "bd_flask_sturgia_b",
+      "bd_flask_sturgia_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice",
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_b",
+      "kitchen_food_bread_c",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "merchandise_bread",
+      "kitchen_sausage_a",
+      "kitchen_sausage_b",
+      "kitchen_sausage_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "pottery_cluster",
+   "name": "Pottery",
+   "category": "Storage",
+   "hint": "Large jars, vases and pots standing together.",
+   "ground": [
+    4.5,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_street_pottery_01",
+      "empire_street_pottery_02",
+      "empire_street_pottery_03",
+      "empire_street_pottery_04",
+      "empire_street_pottery_05",
+      "empire_street_pottery_06",
+      "empire_street_pottery_07",
+      "empire_street_pottery_08",
+      "empire_street_pottery_09",
+      "empire_street_pottery_10",
+      "empire_street_pottery_11",
+      "empire_street_pottery_12",
+      "pot_a",
+      "pot_b",
+      "vase",
+      "bd_aserai_vaze_a",
+      "bd_aserai_vaze_b",
+      "bd_aserai_vaze_c",
+      "bd_aserai_vaze_d"
+     ],
+     "count": [
+      5,
+      10
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "treasure_hoard",
+   "name": "Treasure hoard",
+   "category": "Storage",
+   "hint": "Chests, coins and fine vessels.",
+   "ground": [
+    5.0,
+    4.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_chest_a",
+      "bd_chest_b",
+      "bd_chest_c",
+      "bd_chest_d",
+      "bd_chest_sturgia_a",
+      "bd_chest_sturgia_b",
+      "bd_chest_sturgia_c",
+      "chest_empire_a",
+      "chest_empire_b",
+      "vlandia_chest_a",
+      "vlandia_chest_b"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_gold",
+      "merchandise_gold_b"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Sword"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "flat"
+    }
+   ]
+  },
+  {
+   "id": "trade_goods",
+   "name": "Trade goods",
+   "category": "Storage",
+   "hint": "Bolts of cloth, hides, iron, grain and salt, as at a warehouse or caravan stop.",
+   "ground": [
+    6.0,
+    5.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet",
+      "merchandise_raw_silk",
+      "merchandise_hides_a",
+      "merchandise_hides_b"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_iron_a",
+      "merchandise_iron_b",
+      "merchandise_ironware",
+      "merchandise_ironware_horseshoe",
+      "merchandise_clay",
+      "merchandise_salt",
+      "merchandise_grain",
+      "merchandise_flour",
+      "merchandise_pottery",
+      "merchandise_wood",
+      "merchandise_wooden_stick",
+      "merchandise_stones"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "market_produce",
+   "name": "Market produce",
+   "category": "Storage",
+   "hint": "Heaps and baskets of produce for a stall or the ground beside it.",
+   "ground": [
+    9.0,
+    5.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "market_applePile",
+      "market_breadPile",
+      "market_breadPile2",
+      "market_breadPile3",
+      "market_breadPile4",
+      "market_cabbagePile",
+      "market_cabbagePile2",
+      "market_cabbagePile3",
+      "market_leekPile",
+      "market_melonPile",
+      "market_orangePile",
+      "market_pumpkinPile",
+      "market_pumpkinPile2"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_basket_a",
+      "bd_basket_aserai_a",
+      "bd_basket_aserai_b",
+      "bd_basket_aserai_c",
+      "bd_basket_aserai_d",
+      "bd_basket_aserai_e",
+      "market_cabbage_basket",
+      "market_leek_basket",
+      "market_chicken_basket",
+      "market_ribs_basket"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_pumpkin_a",
+      "foods_pumpkin_b",
+      "foods_watermelon_a",
+      "foods_watermelon_b",
+      "foods_cabbage_a"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "firewood",
+   "name": "Logs and firewood",
+   "category": "Storage",
+   "hint": "Logs and log piles with an axe.",
+   "ground": [
+    9.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "log_beech_group_a",
+      "log_beech_group_b",
+      "log_beech_group_c",
+      "log_pine_group_a",
+      "log_pine_group_b",
+      "log_pine_group_c",
+      "log_pine_group_d"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 8
+    },
+    {
+     "items": [
+      "log_beech_a",
+      "log_beech_b",
+      "log_beech_c",
+      "log_pine_a",
+      "log_pine_b",
+      "log_pine_c",
+      "log_pine_d"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 12
+    },
+    {
+     "items": [
+      "bd_log_and_axe"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lumberjack_axe",
+      "lumberyard_axe"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "campfire_ring",
+   "name": "Campfire with seats",
+   "category": "Camp",
+   "hint": "A campfire, log seats around it, a cooking pot and cups.",
+   "ground": [
+    7.0,
+    7.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "campfire"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "log_bench_beech_a_unsittable",
+      "log_bench_beech_b_unsittable",
+      "log_bench_default_a_unsittable",
+      "log_bench_default_b_unsittable",
+      "log_bench_pine_a_unsittable",
+      "log_bench_pine_b_unsittable"
+     ],
+     "count": [
+      3,
+      4
+     ],
+     "layout": "ring",
+     "offset": 0.8
+    },
+    {
+     "items": [
+      "cauldron",
+      "foods_cauldron_stew",
+      "kitchen_pan_a"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "camp_sleeping",
+   "name": "Camp with bedrolls",
+   "category": "Camp",
+   "hint": "A campfire with bedrolls around it and packs.",
+   "ground": [
+    12.0,
+    12.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "campfire"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "bed_ground_a",
+      "bed_ground_b",
+      "bed_ground_c",
+      "bed_ground_d",
+      "bed_ground_e",
+      "bed_ground_f",
+      "bed_ground_g",
+      "bed_ground_h",
+      "bed_ground_i",
+      "bed_ground_j"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "ring",
+     "offset": 0.72,
+     "yaw": "in",
+     "yawOffset": 90
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      3,
+      4
+     ],
+     "layout": "tripod",
+     "offset": 0.4
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "tent_camp",
+   "name": "Tent camp",
+   "category": "Camp",
+   "hint": "Tents in a ring around a fire, with a spear stack and supplies.",
+   "ground": [
+    28.0,
+    28.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "campfire"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "tent_vlandia_c",
+      "village_tent_c",
+      "village_tent_d",
+      "village_tent_e",
+      "sturgia_village_tent_a"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "ring",
+     "offset": 0.75,
+     "yaw": "in"
+    },
+    {
+     "items": [
+      "log_bench_beech_a_unsittable",
+      "log_bench_beech_b_unsittable",
+      "log_bench_default_a_unsittable",
+      "log_bench_default_b_unsittable",
+      "log_bench_pine_a_unsittable",
+      "log_bench_pine_b_unsittable"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "ring",
+     "offset": 0.22,
+     "yaw": "longacross"
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate",
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      4,
+      5
+     ],
+     "layout": "tripod",
+     "offset": 0.45
+    }
+   ]
+  },
+  {
+   "id": "bedrolls_row",
+   "name": "Bedrolls in a row",
+   "category": "Camp",
+   "hint": "Bedrolls side by side, for a barracks floor or a camp.",
+   "ground": [
+    14.0,
+    4.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "bed_ground_a",
+      "bed_ground_b",
+      "bed_ground_c",
+      "bed_ground_d",
+      "bed_ground_e",
+      "bed_ground_f",
+      "bed_ground_g",
+      "bed_ground_h",
+      "bed_ground_i",
+      "bed_ground_j"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "row",
+     "yaw": "longacross",
+     "yawJitter": 5
+    }
+   ]
+  },
+  {
+   "id": "straw_beds",
+   "name": "Straw beds in a row",
+   "category": "Camp",
+   "hint": "Straw beds side by side.",
+   "ground": [
+    14.0,
+    4.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "bed_straw_a",
+      "bed_straw_b",
+      "bed_straw_c",
+      "bed_straw_d",
+      "bed_straw_e",
+      "bed_straw_f",
+      "bed_straw_g"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "row",
+     "yaw": "longacross",
+     "yawJitter": 5
+    }
+   ]
+  },
+  {
+   "id": "hunter_camp",
+   "name": "Hunter camp",
+   "category": "Camp",
+   "hint": "Furs, bones and skulls around a fire.",
+   "ground": [
+    8.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "campfire"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "mat_fur_a",
+      "mat_fur_b",
+      "mat_fur_c"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "desert_bones_a",
+      "desert_bones_b",
+      "desert_bones_c",
+      "desert_bones_d",
+      "bd_skull_antilope_a",
+      "bd_skull_antilope_b",
+      "bd_skull_ram",
+      "desert_cow_skull"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Bow"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "flat"
+    },
+    {
+     "items": [
+      "merchandise_hides_a",
+      "merchandise_hides_b"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "log_bench_beech_a_unsittable",
+      "log_bench_beech_b_unsittable",
+      "log_bench_default_a_unsittable",
+      "log_bench_default_b_unsittable",
+      "log_bench_pine_a_unsittable",
+      "log_bench_pine_b_unsittable"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "ring",
+     "offset": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cooking_spot",
+   "name": "Cooking spot",
+   "category": "Camp",
+   "hint": "A cooking pot or spit with buckets, baskets and pots beside it.",
+   "ground": [
+    5.0,
+    5.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "cooking_pot",
+      "kitchen_cauldron",
+      "bd_cauldron_sturgia",
+      "bd_roasting_spit_a",
+      "bd_roasting_spit_b"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape",
+      "kitchen_basket_grape_b",
+      "foods_basket_a",
+      "foods_basket_b",
+      "foods_basket_c",
+      "foods_basket_d",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_basket_cabbage",
+      "foods_basket_olive_a",
+      "foods_carrots_basket",
+      "foods_orange_basket",
+      "bd_basket_a",
+      "bd_basket_aserai_a",
+      "bd_basket_aserai_b",
+      "bd_basket_aserai_c",
+      "bd_basket_aserai_d",
+      "bd_basket_aserai_e",
+      "market_cabbage_basket",
+      "market_leek_basket",
+      "market_chicken_basket",
+      "market_ribs_basket"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "farm_yard",
+   "name": "Farm yard",
+   "category": "Yard",
+   "hint": "Tools, buckets, baskets, straw and sacks.",
+   "ground": [
+    10.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "pitchfork",
+      "shovel",
+      "bd_pickaxe_a",
+      "bd_pickaxe_b",
+      "bd_pickaxe_c",
+      "lumberjack_axe",
+      "digging_axe",
+      "bd_broom_a",
+      "merchandise_ironware_scythe",
+      "merchandise_ironware_pitchfork"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_basket_a",
+      "bd_basket_aserai_a",
+      "bd_basket_aserai_b",
+      "bd_basket_aserai_c",
+      "bd_basket_aserai_d",
+      "bd_basket_aserai_e",
+      "market_cabbage_basket",
+      "market_leek_basket",
+      "market_chicken_basket",
+      "market_ribs_basket"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_straw_d",
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g",
+      "bd_straw_h"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_wheelbarrow_a",
+      "bd_trough_a"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "smithy_yard",
+   "name": "Smithy yard",
+   "category": "Yard",
+   "hint": "An anvil, tools, iron and a water bucket.",
+   "ground": [
+    5.0,
+    4.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_anvil",
+      "bd_smithy_anvil"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center"
+    },
+    {
+     "items": [
+      "bd_hammer",
+      "bd_hammer_a",
+      "blacksmith_hammer",
+      "hammer_metal",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "drawknife",
+      "bd_mortar_and_pestle",
+      "bd_sieve"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_iron_a",
+      "merchandise_iron_b",
+      "merchandise_ironware"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "flat"
+    }
+   ]
+  },
+  {
+   "id": "fishing_spot",
+   "name": "Fishing spot",
+   "category": "Yard",
+   "hint": "Nets, fish baskets, a rod and a barrel of fish.",
+   "ground": [
+    8.0,
+    6.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "fishnet_a",
+      "fishnet_b",
+      "fishnet_e",
+      "fish_basket",
+      "fishing_rod",
+      "merchandise_fish_barrel_a"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_food_fish",
+      "merchandise_fish_a",
+      "merchandise_fish_b",
+      "merchandise_fish_c",
+      "kitchen_cutting_food_fish"
+     ],
+     "count": [
+      2,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "lumber_camp",
+   "name": "Lumber camp",
+   "category": "Yard",
+   "hint": "Log piles, loose logs and axes.",
+   "ground": [
+    16.0,
+    12.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "log_beech_group_a",
+      "log_beech_group_b",
+      "log_beech_group_c",
+      "log_pine_group_a",
+      "log_pine_group_b",
+      "log_pine_group_c",
+      "log_pine_group_d"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 15
+    },
+    {
+     "items": [
+      "log_beech_a",
+      "log_beech_b",
+      "log_beech_c",
+      "log_pine_a",
+      "log_pine_b",
+      "log_pine_c",
+      "log_pine_d"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_log_and_axe",
+      "lumberjack_axe",
+      "lumberyard_axe"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "garden_pots",
+   "name": "Flower pots in a row",
+   "category": "Yard",
+   "hint": "Flower pots in a line, for a wall foot or a ledge.",
+   "ground": [
+    9.0,
+    1.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "aserai_courtyard_flowerpot_a",
+      "empire_garden_flowerpot_a",
+      "empire_garden_flowerpot_c"
+     ],
+     "count": [
+      4,
+      7
+     ],
+     "layout": "row",
+     "yaw": "random"
+    }
+   ]
+  },
+  {
+   "id": "bone_field",
+   "name": "Bones and skulls",
+   "category": "Yard",
+   "hint": "Old bones scattered about.",
+   "ground": [
+    8.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "desert_bones_a",
+      "desert_bones_b",
+      "desert_bones_c",
+      "desert_bones_d",
+      "bd_skull_antilope_a",
+      "bd_skull_antilope_b",
+      "bd_skull_ram",
+      "desert_cow_skull"
+     ],
+     "count": [
+      8,
+      14
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "straw_floor",
+   "name": "Straw on the floor",
+   "category": "Yard",
+   "hint": "Loose straw patches, for a stable or a cell.",
+   "ground": [
+    8.0,
+    8.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_d",
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g",
+      "bd_straw_h"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter",
+     "overlap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "lounge",
+   "name": "Carpet and pillows",
+   "category": "Interior",
+   "hint": "A carpet with pillows on it and a few cups.",
+   "ground": [
+    5.0,
+    4.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "arabian_carpet_a",
+      "arabian_carpet_b",
+      "arabian_carpet_c",
+      "arabian_carpet_d",
+      "arabian_carpet_e",
+      "arabian_carpet_f",
+      "carpet_empire_a",
+      "carpet_empire_b",
+      "carpet_empire_c",
+      "mat_carpet_a",
+      "mat_carpet_b",
+      "mat_carpet_c"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "center",
+     "yaw": "longalong",
+     "yawJitter": 0
+    },
+    {
+     "items": [
+      "bd_pillow_a",
+      "bd_pillow_b",
+      "bd_pillow_c",
+      "bd_pillow_d",
+      "bd_pillow_e",
+      "bd_pillow_f",
+      "bd_pillow_g",
+      "bd_pillow_h",
+      "bd_pillow_i",
+      "bd_pillow_j",
+      "lord_pillow_a",
+      "lord_pillow_b",
+      "lord_pillow_c",
+      "lord_pillow_d"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "pillows",
+   "name": "Pillows",
+   "category": "Interior",
+   "hint": "Pillows scattered on a bed, bench or floor.",
+   "ground": [
+    4.0,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_pillow_a",
+      "bd_pillow_b",
+      "bd_pillow_c",
+      "bd_pillow_d",
+      "bd_pillow_e",
+      "bd_pillow_f",
+      "bd_pillow_g",
+      "bd_pillow_h",
+      "bd_pillow_i",
+      "bd_pillow_j",
+      "lord_pillow_a",
+      "lord_pillow_b",
+      "lord_pillow_c",
+      "lord_pillow_d"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter",
+     "overlap": 0.25
+    }
+   ]
+  },
+  {
+   "id": "fur_rugs",
+   "name": "Fur rugs",
+   "category": "Interior",
+   "hint": "Fur rugs on the floor.",
+   "ground": [
+    9.0,
+    7.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "mat_fur_a",
+      "mat_fur_b",
+      "mat_fur_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "musicians_corner",
+   "name": "Musicians corner",
+   "category": "Interior",
+   "hint": "Instruments set down beside a couple of seats.",
+   "ground": [
+    4.0,
+    3.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "musical_instrument_bodhran",
+      "musical_instrument_cornu",
+      "musical_instrument_dombra",
+      "musical_instrument_flute",
+      "musical_instrument_harp",
+      "musical_instrument_hurdygurdy",
+      "musical_instrument_kemane",
+      "musical_instrument_khomus",
+      "musical_instrument_nay",
+      "musical_instrument_oud",
+      "musical_instrument_vielle",
+      "tavern_guitar",
+      "bd_khuzait_drums_a",
+      "bd_khuzait_drums_b"
+     ],
+     "count": [
+      3,
+      5
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_sturgia_seat_a_unsittable",
+      "bd_empire_seat_a_unsittable",
+      "bd_khuzait_seat_a_unsittable",
+      "bd_aserai_seat_a_unsittable"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "incense",
+   "name": "Incense burners",
+   "category": "Interior",
+   "hint": "Standing incense burners on the floor.",
+   "ground": [
+    4.0,
+    3.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_incense_a",
+      "bd_incense_b",
+      "bd_incense_c",
+      "bd_incense_d",
+      "bd_incense_e",
+      "bd_incense_f",
+      "bd_incense_g",
+      "bd_incense_h"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "cargo_supplies",
+   "name": "Cart: supplies",
+   "category": "Cargo",
+   "hint": "Sacks, barrels and crates packed onto the bed. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      3,
+      10
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      4,
+      11
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      6,
+      18
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_produce",
+   "name": "Cart: produce",
+   "category": "Cargo",
+   "hint": "Baskets, crates of vegetables, pumpkins and melons. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_basket_a",
+      "bd_basket_aserai_a",
+      "bd_basket_aserai_b",
+      "bd_basket_aserai_c",
+      "bd_basket_aserai_d",
+      "bd_basket_aserai_e",
+      "market_cabbage_basket",
+      "market_leek_basket",
+      "market_chicken_basket",
+      "market_ribs_basket",
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "kitchen_basket_grape",
+      "kitchen_basket_grape_b",
+      "foods_basket_a",
+      "foods_basket_b",
+      "foods_basket_c",
+      "foods_basket_d",
+      "foods_basket_e",
+      "foods_basket_apple",
+      "foods_basket_cabbage",
+      "foods_basket_olive_a",
+      "foods_carrots_basket",
+      "foods_orange_basket"
+     ],
+     "count": [
+      4,
+      11
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      3,
+      8
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "foods_pumpkin_a",
+      "foods_pumpkin_b",
+      "foods_watermelon_a",
+      "foods_watermelon_b",
+      "foods_cabbage_a"
+     ],
+     "count": [
+      4,
+      11
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      3,
+      8
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_weapons",
+   "name": "Cart: weapons",
+   "category": "Cargo",
+   "hint": "Bundles of weapons, shields and an arrow barrel. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe",
+      "weapon:Mace",
+      "weapon:Sword"
+     ],
+     "count": [
+      8,
+      14
+     ],
+     "layout": "flat",
+     "overlap": 0.8,
+     "yaw": "along",
+     "yawJitter": 3
+    },
+    {
+     "items": [
+      "weapon:Shield"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter",
+     "overlap": 0.6
+    },
+    {
+     "items": [
+      "arrow_barrel",
+      "weapon_heap_arrow_a"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_loot",
+   "name": "Cart: loot",
+   "category": "Cargo",
+   "hint": "Chests, fine vessels, cloth and coin. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_chest_a",
+      "bd_chest_b",
+      "bd_chest_c",
+      "bd_chest_d",
+      "bd_chest_sturgia_a",
+      "bd_chest_sturgia_b",
+      "bd_chest_sturgia_c",
+      "chest_empire_a",
+      "chest_empire_b",
+      "vlandia_chest_a",
+      "vlandia_chest_b"
+     ],
+     "count": [
+      3,
+      10
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet",
+      "merchandise_raw_silk",
+      "merchandise_hides_a",
+      "merchandise_hides_b"
+     ],
+     "count": [
+      4,
+      11
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      3,
+      8
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "merchandise_gold",
+      "merchandise_gold_b"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "arabian_carpet_a",
+      "arabian_carpet_b",
+      "arabian_carpet_c",
+      "arabian_carpet_d",
+      "arabian_carpet_e",
+      "arabian_carpet_f",
+      "carpet_empire_a",
+      "carpet_empire_b",
+      "carpet_empire_c",
+      "mat_carpet_a",
+      "mat_carpet_b",
+      "mat_carpet_c"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_trade",
+   "name": "Cart: trade goods",
+   "category": "Cargo",
+   "hint": "Cloth, hides, iron, grain and salt. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet",
+      "merchandise_raw_silk",
+      "merchandise_hides_a",
+      "merchandise_hides_b"
+     ],
+     "count": [
+      5,
+      13
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "merchandise_iron_a",
+      "merchandise_iron_b",
+      "merchandise_ironware",
+      "merchandise_ironware_horseshoe",
+      "merchandise_clay",
+      "merchandise_salt",
+      "merchandise_grain",
+      "merchandise_flour",
+      "merchandise_pottery",
+      "merchandise_wood",
+      "merchandise_wooden_stick",
+      "merchandise_stones"
+     ],
+     "count": [
+      5,
+      13
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      3,
+      10
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate"
+     ],
+     "count": [
+      3,
+      8
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_hay",
+   "name": "Cart: straw and grain",
+   "category": "Cargo",
+   "hint": "Grain sacks on a bed of loose straw, a pitchfork on top. (The bd_hay_cart prefabs already carry a hay heap of their own.) Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      5,
+      13
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "merchandise_grain",
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      5,
+      13
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "pitchfork"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_camp",
+   "name": "Cart: camp gear",
+   "category": "Cargo",
+   "hint": "Bedrolls, pots, sacks and a spear or two: an army baggage cart. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bed_ground_a",
+      "bed_ground_b",
+      "bed_ground_c",
+      "bed_ground_d",
+      "bed_ground_e",
+      "bed_ground_f",
+      "bed_ground_g",
+      "bed_ground_h",
+      "bed_ground_i",
+      "bed_ground_j"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "scale": [
+      0.58,
+      0.72
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      3,
+      7
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      4,
+      11
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "weapon:Sword",
+      "weapon:Axe"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "flat",
+     "overlap": 0.8,
+     "yaw": "along"
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_pottery",
+   "name": "Cart: pottery",
+   "category": "Cargo",
+   "hint": "Jars and pots packed in straw. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      3,
+      10
+     ],
+     "layout": "fill",
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    },
+    {
+     "items": [
+      "empire_street_pottery_01",
+      "empire_street_pottery_02",
+      "empire_street_pottery_03",
+      "empire_street_pottery_04",
+      "empire_street_pottery_05",
+      "empire_street_pottery_06",
+      "empire_street_pottery_07",
+      "empire_street_pottery_08",
+      "empire_street_pottery_09",
+      "empire_street_pottery_10",
+      "empire_street_pottery_11",
+      "empire_street_pottery_12",
+      "pot_a",
+      "pot_b",
+      "vase",
+      "bd_aserai_vaze_a",
+      "bd_aserai_vaze_b",
+      "bd_aserai_vaze_c",
+      "bd_aserai_vaze_d",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      6,
+      14
+     ],
+     "layout": "fill",
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "cargo_timber",
+   "name": "Cart: timber",
+   "category": "Cargo",
+   "hint": "Cut wood and poles. Select carts or wagons to load them; with nothing selected a cart is made where you look.",
+   "ground": [
+    2.2,
+    1.1
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_wood",
+      "merchandise_wooden_stick"
+     ],
+     "count": [
+      5,
+      14
+     ],
+     "layout": "fill",
+     "yaw": "longalong",
+     "yawJitter": 6,
+     "scale": [
+      0.72,
+      0.9
+     ],
+     "stack": 1.3
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "bd_cart_a",
+    "bd_cart_b",
+    "bd_cart_c"
+   ]
+  },
+  {
+   "id": "wagon_train",
+   "name": "Baggage train",
+   "category": "Cargo",
+   "hint": "Several carts in a line with supplies scattered between them. Laid out on the ground where you look.",
+   "ground": [
+    24.0,
+    6.0
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_cart_a",
+      "bd_cart_b",
+      "bd_cart_c",
+      "bd_hay_cart_a",
+      "bd_hay_cart_b"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "row",
+     "yaw": "longalong",
+     "yawJitter": 10
+    },
+    {
+     "items": [
+      "crate_a",
+      "crate_a_empty",
+      "crate_b",
+      "crate_b_empty",
+      "crate_c",
+      "market_apple_crate",
+      "market_cabbage_crate",
+      "market_leek_crate",
+      "bd_barrel_a",
+      "bd_barrel_b",
+      "bd_barrel_c",
+      "bd_barrel_d",
+      "bd_barrel_e",
+      "bd_barrel_f"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_sack_a",
+      "bd_sack_b",
+      "bd_sack_c",
+      "sack",
+      "sack_s",
+      "bd_mill_flour_sack",
+      "foods_flour_sack"
+     ],
+     "count": [
+      3,
+      6
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "weapon:Polearm"
+     ],
+     "count": [
+      4,
+      5
+     ],
+     "layout": "tripod",
+     "offset": 0.45
+    },
+    {
+     "items": [
+      "bd_bucket_a",
+      "bd_bucket_b",
+      "bucket_empty",
+      "bucket_filled"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ]
+  },
+  {
+   "id": "bookshelf",
+   "name": "Bookshelf: full",
+   "category": "Shelves",
+   "hint": "Books standing in rows on every shelf, a few lying in stacks. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.88,
+     "chance": 0.92,
+     "pose": "stand",
+     "yaw": "along",
+     "yawJitter": 2,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "stack": 0.7,
+     "overlap": 0.1,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_big_shelf_a",
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "bookshelf_sparse",
+   "name": "Bookshelf: half empty",
+   "category": "Shelves",
+   "hint": "Short rows of books, scrolls, a candle and the odd pot. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.45,
+     "chance": 0.75,
+     "pose": "stand",
+     "yaw": "along",
+     "yawJitter": 2,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d"
+     ],
+     "count": [
+      0,
+      3
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 6,
+     "overlap": 0.3
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "stack": 0.6,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.4
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.4
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_big_shelf_a",
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "scroll_shelf",
+   "name": "Scroll shelf",
+   "category": "Shelves",
+   "hint": "Scrolls heaped on each shelf with a few books: an archive. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d"
+     ],
+     "count": [
+      4,
+      8
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 8,
+     "overlap": 0.5,
+     "stack": 0.4
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.3,
+     "chance": 0.4,
+     "pose": "stand",
+     "yaw": "along",
+     "yawJitter": 2,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "lib_inkwell",
+      "lib_quill_pen"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.3
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_big_shelf_a",
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "scholar_shelf",
+   "name": "Scholar shelf",
+   "category": "Shelves",
+   "hint": "Books, scrolls, ink, candles and curios mixed. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.5,
+     "chance": 0.7,
+     "pose": "stand",
+     "yaw": "along",
+     "yawJitter": 2,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 6,
+     "overlap": 0.3
+    },
+    {
+     "items": [
+      "lib_inkwell",
+      "lib_quill_pen"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.5
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.5
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_mortar_and_pestle"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.25
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_big_shelf_a",
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "wine_cabinet",
+   "name": "Wine cabinet",
+   "category": "Shelves",
+   "hint": "Rows of bottles on every shelf, with a few cups and pitchers. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.9,
+     "chance": 0.9,
+     "gap": [
+      0.0,
+      0.04
+     ],
+     "scale": [
+      0.55,
+      0.7
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup",
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      0,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.3,
+     "scale": [
+      0.6,
+      0.75
+     ]
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "wine_cabinet_sparse",
+   "name": "Wine cabinet: picked over",
+   "category": "Shelves",
+   "hint": "A few bottles left, some lying down, empty cups. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.4,
+     "chance": 0.7,
+     "gap": [
+      0.01,
+      0.12
+     ],
+     "scale": [
+      0.55,
+      0.7
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "shelfrow",
+     "scale": [
+      0.55,
+      0.7
+     ],
+     "pose": "stand",
+     "fill": 0.3,
+     "chance": 0.3
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup",
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "tavern_shelf",
+   "name": "Tavern shelf",
+   "category": "Shelves",
+   "hint": "Mugs in rows, pitchers, bottles and a small keg of cups. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.6,
+     "chance": 0.8,
+     "gap": [
+      0.01,
+      0.05
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "kitchen_pitcher_a",
+      "kitchen_pitcher_b",
+      "kitchen_pitcher_c",
+      "kitchen_pitcher_d",
+      "kitchen_pitcher_e"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.6,
+      0.8
+     ]
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      0,
+      3
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.55,
+      0.7
+     ]
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "kitchen_cabinet",
+   "name": "Kitchen cabinet",
+   "category": "Shelves",
+   "hint": "Stacked plates and bowls, cups, pots, bread and cheese. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "kitchen_plate_a",
+      "kitchen_plate_b",
+      "kitchen_plate_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "stack": 0.8,
+     "overlap": 0.1,
+     "scale": [
+      0.55,
+      0.7
+     ]
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.35,
+     "chance": 0.5,
+     "gap": [
+      0.01,
+      0.04
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot",
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice",
+      "kitchen_food_bread_a",
+      "foods_bread"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_knife",
+      "kitchen_spoon"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "pantry_cabinet",
+   "name": "Pantry cabinet",
+   "category": "Shelves",
+   "hint": "Food stores: jars, cheese, bread, sausages, fruit, flour and small baskets. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      1,
+      4
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice"
+     ],
+     "count": [
+      0,
+      3
+     ],
+     "layout": "scatter",
+     "stack": 0.3
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "foods_bread",
+      "kitchen_food_bread_b"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.7,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "kitchen_sausage_a",
+      "kitchen_sausage_b",
+      "kitchen_sausage_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple"
+     ],
+     "count": [
+      0,
+      4
+     ],
+     "layout": "scatter",
+     "overlap": 0.2
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b",
+      "foods_flour_sack"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.55,
+      0.7
+     ]
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "storage_cabinet",
+   "name": "Storage cabinet: mixed",
+   "category": "Shelves",
+   "hint": "Miscellaneous household storage: jars, bottles, cloth, tools, candles, baskets, a book or two. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot",
+      "kitchen_pan_a",
+      "clay_pot",
+      "cauldron",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.55,
+      0.7
+     ]
+    },
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 6,
+     "scale": [
+      0.6,
+      0.8
+     ],
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "bd_hammer",
+      "bd_hammer_a",
+      "blacksmith_hammer",
+      "hammer_metal",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "drawknife",
+      "bd_mortar_and_pestle",
+      "bd_sieve"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "overlap": 0.3
+    },
+    {
+     "items": [
+      "kitchen_basket_a",
+      "kitchen_basket_b"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "stack": 0.4
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "storage_cabinet_sparse",
+   "name": "Storage cabinet: nearly empty",
+   "category": "Shelves",
+   "hint": "A few forgotten things on otherwise bare shelves. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot",
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d",
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "chance": 0.7
+    },
+    {
+     "items": [
+      "bd_hammer",
+      "bd_hammer_a",
+      "blacksmith_hammer",
+      "hammer_metal",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "drawknife",
+      "bd_mortar_and_pestle",
+      "bd_sieve",
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.3
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "apothecary_shelf",
+   "name": "Apothecary shelf",
+   "category": "Shelves",
+   "hint": "Small jars and bottles in rows, bowls, a mortar, books and candles. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.6,
+     "chance": 0.8,
+     "gap": [
+      0.01,
+      0.06
+     ],
+     "yaw": "random",
+     "scale": [
+      0.7,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter",
+     "scale": [
+      0.4,
+      0.55
+     ]
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "bd_mortar_and_pestle"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.5
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.5
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "pottery_shelf",
+   "name": "Potter shelf",
+   "category": "Shelves",
+   "hint": "Pots, cups and bowls for sale, lined up. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "bd_aserai_pot_cupper_a",
+      "bd_aserai_pot_cupper_b",
+      "clay_pot"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.85,
+     "chance": 0.9,
+     "gap": [
+      0.02,
+      0.08
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      0,
+      3
+     ],
+     "layout": "scatter"
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "armory_shelf",
+   "name": "Armory shelf",
+   "category": "Shelves",
+   "hint": "Helmets in rows with a few small arms. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "armor_merchant_helmet_a",
+      "armor_merchant_helmet_b",
+      "armor_merchant_helmet_c",
+      "armor_merchant_helmet_d"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.7,
+     "chance": 0.85,
+     "gap": [
+      0.04,
+      0.12
+     ],
+     "yaw": "across",
+     "yawJitter": 8
+    },
+    {
+     "items": [
+      "weapon:Dagger",
+      "weapon:Mace",
+      "weapon:Axe"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "flat",
+     "overlap": 0.6,
+     "yaw": "along",
+     "yawJitter": 15
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "shop_cloth_shelf",
+   "name": "Cloth merchant shelf",
+   "category": "Shelves",
+   "hint": "Bolts of cloth stacked on every shelf. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet",
+      "merchandise_raw_silk"
+     ],
+     "count": [
+      2,
+      4
+     ],
+     "layout": "scatter",
+     "yaw": "longalong",
+     "yawJitter": 5,
+     "scale": [
+      0.7,
+      0.9
+     ],
+     "stack": 0.7,
+     "overlap": 0.15
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "treasury_shelf",
+   "name": "Treasury shelf",
+   "category": "Shelves",
+   "hint": "Metal cups, fine vessels and small chests of valuables. Select shelves, bookcases or cupboards: every shelf is filled. With nothing selected a shelf is made where you look.",
+   "ground": [
+    1.6,
+    0.5
+   ],
+   "groups": [
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      99,
+      99
+     ],
+     "layout": "shelfrow",
+     "fill": 0.5,
+     "chance": 0.7,
+     "gap": [
+      0.02,
+      0.08
+     ],
+     "yaw": "random"
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h"
+     ],
+     "count": [
+      1,
+      3
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter"
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      0,
+      1
+     ],
+     "layout": "scatter",
+     "chance": 0.4
+    }
+   ],
+   "levels": "shelves",
+   "spawn": [
+    "bd_cupboard_a",
+    "cupboard_empire_a",
+    "bd_big_shelf_a",
+    "empire_cupboard_a",
+    "bd_shelf_a",
+    "bd_shelf_b",
+    "shelf_empire_a"
+   ]
+  },
+  {
+   "id": "crate_apples",
+   "name": "Crate: apples",
+   "category": "Crates",
+   "hint": "An open crate heaped with apples. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.15
+    },
+    {
+     "items": [
+      "foods_apple_a"
+     ],
+     "count": [
+      32,
+      44
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_oranges",
+   "name": "Crate: oranges",
+   "category": "Crates",
+   "hint": "An open crate of oranges. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.17
+    },
+    {
+     "items": [
+      "foods_orange"
+     ],
+     "count": [
+      34,
+      47
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_cabbages",
+   "name": "Crate: cabbages",
+   "category": "Crates",
+   "hint": "Cabbages packed side by side. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.2
+    },
+    {
+     "items": [
+      "foods_cabbage_a"
+     ],
+     "count": [
+      10,
+      14
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_produce",
+   "name": "Crate: mixed produce",
+   "category": "Crates",
+   "hint": "Fruit and vegetables thrown in together. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.17
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple",
+      "foods_carrots_a",
+      "foods_carrots_b",
+      "foods_cabbage_a",
+      "kitchen_food_leek",
+      "kitchen_garlic_a",
+      "kitchen_garlic_b",
+      "kitchen_garlic_c",
+      "kitchen_garlic_bundle",
+      "kitchen_food_egg",
+      "kitchen_food_flora"
+     ],
+     "count": [
+      11,
+      15
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_bread",
+   "name": "Crate: bread",
+   "category": "Crates",
+   "hint": "Loaves stacked in a crate. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece"
+     ],
+     "count": [
+      11,
+      15
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_cheese",
+   "name": "Crate: cheese",
+   "category": "Crates",
+   "hint": "Cheese wheels in stacks. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "merchandise_cheese_a",
+      "merchandise_cheese_b",
+      "merchandise_cheese_b_slice"
+     ],
+     "count": [
+      5,
+      7
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_fish",
+   "name": "Crate: fish",
+   "category": "Crates",
+   "hint": "Fish laid on straw. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "kitchen_food_fish",
+      "merchandise_fish_b"
+     ],
+     "count": [
+      9,
+      12
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_wine",
+   "name": "Crate: wine bottles",
+   "category": "Crates",
+   "hint": "Bottles standing in straw. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.4
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      15,
+      20
+     ],
+     "layout": "fill",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_flasks",
+   "name": "Crate: flasks and bottles",
+   "category": "Crates",
+   "hint": "A mixed case of bottles and flasks. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.4
+    },
+    {
+     "items": [
+      "kitchen_bottle_a",
+      "kitchen_bottle_b",
+      "kitchen_bottle_c"
+     ],
+     "count": [
+      15,
+      20
+     ],
+     "layout": "fill",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_pottery",
+   "name": "Crate: pottery in straw",
+   "category": "Crates",
+   "hint": "Small pots and jars packed in straw. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.18
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "clay_pot"
+     ],
+     "count": [
+      4,
+      5
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_kitchen",
+   "name": "Crate: kitchenware",
+   "category": "Crates",
+   "hint": "Bowls, plates, mugs and cups being unpacked. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.21
+    },
+    {
+     "items": [
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d"
+     ],
+     "count": [
+      5,
+      7
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      8,
+      13
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_books",
+   "name": "Crate: books",
+   "category": "Crates",
+   "hint": "Books stacked flat in a crate. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      6,
+      8
+     ],
+     "layout": "fill",
+     "stack": 0.6,
+     "yaw": "along",
+     "yawJitter": 8
+    },
+    {
+     "items": [
+      "lib_scroll_c",
+      "lib_scroll_d"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 0.6,
+     "yaw": "longalong"
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_scrolls",
+   "name": "Crate: scrolls",
+   "category": "Crates",
+   "hint": "A crate of scrolls and a book or two. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "lib_scroll_a",
+      "lib_scroll_b",
+      "lib_scroll_c",
+      "lib_scroll_d",
+      "lib_scroll_e",
+      "khuzait_scroll"
+     ],
+     "count": [
+      6,
+      8
+     ],
+     "layout": "fill",
+     "stack": 0.6,
+     "yaw": "longalong",
+     "yawJitter": 10,
+     "scale": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "items": [
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c"
+     ],
+     "count": [
+      0,
+      2
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_helmets",
+   "name": "Crate: helmets",
+   "category": "Crates",
+   "hint": "Helmets packed for the armory. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.31
+    },
+    {
+     "items": [
+      "armor_merchant_helmet_a",
+      "armor_merchant_helmet_b",
+      "armor_merchant_helmet_c",
+      "armor_merchant_helmet_d"
+     ],
+     "count": [
+      9,
+      12
+     ],
+     "layout": "fill",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_weapons",
+   "name": "Crate: small arms",
+   "category": "Crates",
+   "hint": "Daggers, maces and hand axes lying in a crate. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "weapon:Dagger",
+      "weapon:Mace",
+      "weapon:Axe",
+      "weapon:Dagger"
+     ],
+     "count": [
+      5,
+      9
+     ],
+     "layout": "flat",
+     "yaw": "along",
+     "yawJitter": 10,
+     "overlap": 0.85
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_tools",
+   "name": "Crate: tools",
+   "category": "Crates",
+   "hint": "Hammers, chisels and other hand tools. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.12
+    },
+    {
+     "items": [
+      "bd_hammer",
+      "bd_hammer_a",
+      "blacksmith_hammer",
+      "hammer_metal",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "drawknife",
+      "bd_mortar_and_pestle",
+      "bd_sieve"
+     ],
+     "count": [
+      8,
+      12
+     ],
+     "layout": "fill",
+     "stack": 0.6,
+     "scale": [
+      0.75,
+      0.9
+     ],
+     "yaw": "longalong",
+     "yawJitter": 20
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_cloth",
+   "name": "Crate: cloth",
+   "category": "Crates",
+   "hint": "Bolts of cloth laid lengthwise. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.13
+    },
+    {
+     "items": [
+      "merchandise_cloth_a",
+      "merchandise_cloth_b",
+      "merchandise_linen",
+      "merchandise_velvet",
+      "merchandise_raw_silk"
+     ],
+     "count": [
+      5,
+      7
+     ],
+     "layout": "fill",
+     "scale": [
+      0.55,
+      0.66
+     ],
+     "stack": 0.6,
+     "yaw": "longalong",
+     "yawJitter": 5
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_treasure",
+   "name": "Crate: valuables",
+   "category": "Crates",
+   "hint": "Coin, cups and fine vessels. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.2
+    },
+    {
+     "items": [
+      "merchandise_gold_b"
+     ],
+     "count": [
+      3,
+      4
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "mead_cup_metal_a",
+      "mead_cup_metal_b",
+      "mead_cup_metal_c",
+      "bd_goblet_sturgia_a",
+      "bd_sturgia_horn_cup"
+     ],
+     "count": [
+      8,
+      12
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h"
+     ],
+     "count": [
+      3,
+      4
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_candles",
+   "name": "Crate: candles and lamps",
+   "category": "Crates",
+   "hint": "Candles and oil lamps packed in straw. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.31
+    },
+    {
+     "items": [
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c"
+     ],
+     "count": [
+      14,
+      20
+     ],
+     "layout": "fill",
+     "stack": 0.5
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_mixed",
+   "name": "Crate: odds and ends",
+   "category": "Crates",
+   "hint": "Whatever was lying around: a bit of everything. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "bedding",
+     "offset": 0.2
+    },
+    {
+     "items": [
+      "foods_apple_a",
+      "foods_orange",
+      "foods_orange_slice",
+      "foods_melon_a",
+      "foods_melon_b",
+      "foods_melon_b_piece",
+      "foods_watermelon_b_piece",
+      "apple",
+      "kitchen_food_bread_a",
+      "kitchen_food_bread_c_slice",
+      "foods_bread",
+      "foods_bread_piece",
+      "kitchen_bowl_a",
+      "kitchen_bowl_b",
+      "kitchen_bowl_c",
+      "kitchen_bowl_d",
+      "kitchen_mug_a",
+      "kitchen_mug_b",
+      "kitchen_mug_c",
+      "kitchen_mug_d",
+      "mead_cup",
+      "mead_cup_foam",
+      "mead_cup_wooden_a",
+      "mead_cup_wooden_a_foam",
+      "mead_cup_wooden_b",
+      "mead_cup_wooden_c",
+      "lib_book_closed_a",
+      "lib_book_closed_b",
+      "lib_book_closed_c",
+      "empire_lord_pot_a",
+      "empire_lord_pot_b",
+      "empire_lord_pot_c",
+      "empire_lord_pot_d",
+      "empire_lord_pot_e",
+      "empire_lord_pot_f",
+      "empire_lord_pot_g",
+      "empire_lord_pot_h",
+      "clay_pot",
+      "torch_candle_a",
+      "torch_candle_b",
+      "torch_candle_c",
+      "blacksmith_hammer",
+      "hammer_wooden",
+      "bd_chisel",
+      "bd_cleaver",
+      "bd_mortar_and_pestle",
+      "bd_sieve"
+     ],
+     "count": [
+      13,
+      18
+     ],
+     "layout": "fill",
+     "stack": 0.6
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 0.85
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_straw",
+   "name": "Crate: empty, straw only",
+   "category": "Crates",
+   "hint": "An unpacked crate: just the packing straw and the lid. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "bd_straw_e",
+      "bd_straw_f",
+      "bd_straw_g"
+     ],
+     "count": [
+      1,
+      2
+     ],
+     "layout": "center",
+     "scale": [
+      0.55,
+      0.62
+     ],
+     "yaw": "along",
+     "sink": -0.0
+    },
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 1.0
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  },
+  {
+   "id": "crate_lid_only",
+   "name": "Crate: just take the lid off",
+   "category": "Crates",
+   "hint": "Puts a lid beside, against or half across an open crate and nothing else. Select open crates (crate_a_empty, crate_b_empty) to pack them; with nothing selected an open crate is made where you look. The lid ends up leaning on the crate, lying beside it or pushed half across the top.",
+   "ground": [
+    1.0,
+    0.8
+   ],
+   "groups": [
+    {
+     "items": [
+      "crate_a_lid",
+      "crate_b_lid"
+     ],
+     "count": [
+      1,
+      1
+     ],
+     "layout": "lid",
+     "chance": 1.0
+    }
+   ],
+   "levels": "main",
+   "spawn": [
+    "crate_a_empty",
+    "crate_b_empty"
+   ]
+  }
+ ]
+}

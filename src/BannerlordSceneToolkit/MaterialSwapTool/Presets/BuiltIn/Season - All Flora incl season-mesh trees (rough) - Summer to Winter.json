@@ -1,0 +1,560 @@
+{
+  "Name": "Season - All Flora incl season-mesh trees (rough) - Summer to Winter",
+  "Tags": [
+    "season-swap",
+    "summer",
+    "winter",
+    "flora",
+    "seasonmesh"
+  ],
+  "Rules": [
+    {
+      "FromMaterial": "desert_plant_a",
+      "ToMaterial": "desert_plant_a_winter"
+    },
+    {
+      "FromMaterial": "new_tree_a",
+      "ToMaterial": "new_tree_a_winter"
+    },
+    {
+      "FromMaterial": "new_tree_a2",
+      "ToMaterial": "new_tree_a2_winter"
+    },
+    {
+      "FromMaterial": "new_tree_b",
+      "ToMaterial": "new_tree_b_winter"
+    },
+    {
+      "FromMaterial": "new_tree_b2",
+      "ToMaterial": "new_tree_b2_winter"
+    },
+    {
+      "FromMaterial": "new_tree_sycamore_a",
+      "ToMaterial": "new_tree_sycamore_a_winter"
+    },
+    {
+      "FromMaterial": "olive_tree_branch_a",
+      "ToMaterial": "olive_tree_branch_a_winter"
+    },
+    {
+      "FromMaterial": "tree_beech_b",
+      "ToMaterial": "tree_beech_b_winter"
+    },
+    {
+      "FromMaterial": "tree_beech_c",
+      "ToMaterial": "tree_beech_c_winter"
+    },
+    {
+      "FromMaterial": "tree_far",
+      "ToMaterial": "tree_far_winter"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_2_bark_mat",
+      "ToMaterial": "flora_shrub_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_2_billboard_mat",
+      "ToMaterial": "flora_shrub_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_3_bark_mat",
+      "ToMaterial": "flora_shrub_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_3_billboard_mat",
+      "ToMaterial": "flora_shrub_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_4_bark_mat",
+      "ToMaterial": "flora_shrub_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_4_billboard_mat",
+      "ToMaterial": "flora_shrub_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_bark_mat",
+      "ToMaterial": "flora_shrub_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_billboard_mat",
+      "ToMaterial": "flora_shrub_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "flora_shrub_summer_mat",
+      "ToMaterial": "flora_shrub_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_2_bark_mat",
+      "ToMaterial": "tree_acacia_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_2_billboard_mat",
+      "ToMaterial": "tree_acacia_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_3_bark_mat",
+      "ToMaterial": "tree_acacia_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_3_billboard_mat",
+      "ToMaterial": "tree_acacia_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_bark_mat",
+      "ToMaterial": "tree_acacia_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_billboard_mat",
+      "ToMaterial": "tree_acacia_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_acacia_summer_mat",
+      "ToMaterial": "tree_acacia_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_10_bark_mat",
+      "ToMaterial": "tree_aspen_winter_10_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_10_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_10_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_11_bark_mat",
+      "ToMaterial": "tree_aspen_winter_11_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_11_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_11_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_12_bark_mat",
+      "ToMaterial": "tree_aspen_winter_12_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_12_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_12_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_2_bark_mat",
+      "ToMaterial": "tree_aspen_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_2_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_3_bark_mat",
+      "ToMaterial": "tree_aspen_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_3_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_4_bark_mat",
+      "ToMaterial": "tree_aspen_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_4_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_5_bark_mat",
+      "ToMaterial": "tree_aspen_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_5_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_6_bark_mat",
+      "ToMaterial": "tree_aspen_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_6_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_7_bark_mat",
+      "ToMaterial": "tree_aspen_winter_7_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_7_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_7_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_8_bark_mat",
+      "ToMaterial": "tree_aspen_winter_8_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_8_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_8_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_9_bark_mat",
+      "ToMaterial": "tree_aspen_winter_9_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_9_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_9_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_bark_mat",
+      "ToMaterial": "tree_aspen_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_billboard_mat",
+      "ToMaterial": "tree_aspen_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_aspen_summer_mat",
+      "ToMaterial": "tree_aspen_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_2_bark_mat",
+      "ToMaterial": "tree_beech_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_2_billboard_mat",
+      "ToMaterial": "tree_beech_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_3_bark_mat",
+      "ToMaterial": "tree_beech_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_3_billboard_mat",
+      "ToMaterial": "tree_beech_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_4_bark_mat",
+      "ToMaterial": "tree_beech_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_4_billboard_mat",
+      "ToMaterial": "tree_beech_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_5_bark_mat",
+      "ToMaterial": "tree_beech_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_5_billboard_mat",
+      "ToMaterial": "tree_beech_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_6_bark_mat",
+      "ToMaterial": "tree_beech_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_6_billboard_mat",
+      "ToMaterial": "tree_beech_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_bark_mat",
+      "ToMaterial": "tree_beech_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_billboard_mat",
+      "ToMaterial": "tree_beech_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_summer_mat",
+      "ToMaterial": "tree_beech_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_2_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_2_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_3_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_3_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_4_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_4_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_5_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_5_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_6_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_6_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_bark_mat",
+      "ToMaterial": "tree_beech_young_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_billboard_mat",
+      "ToMaterial": "tree_beech_young_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_beech_young_summer_mat",
+      "ToMaterial": "tree_beech_young_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_2_bark_mat",
+      "ToMaterial": "tree_birch_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_2_billboard_mat",
+      "ToMaterial": "tree_birch_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_3_bark_mat",
+      "ToMaterial": "tree_birch_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_3_billboard_mat",
+      "ToMaterial": "tree_birch_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_bark_mat",
+      "ToMaterial": "tree_birch_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_billboard_mat",
+      "ToMaterial": "tree_birch_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_birch_summer_mat",
+      "ToMaterial": "tree_birch_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_2_bark_mat",
+      "ToMaterial": "tree_high_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_2_billboard_mat",
+      "ToMaterial": "tree_high_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_3_bark_mat",
+      "ToMaterial": "tree_high_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_3_billboard_mat",
+      "ToMaterial": "tree_high_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_4_bark_mat",
+      "ToMaterial": "tree_high_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_4_billboard_mat",
+      "ToMaterial": "tree_high_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_5_bark_mat",
+      "ToMaterial": "tree_high_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_5_billboard_mat",
+      "ToMaterial": "tree_high_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_6_bark_mat",
+      "ToMaterial": "tree_high_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_6_billboard_mat",
+      "ToMaterial": "tree_high_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_7_bark_mat",
+      "ToMaterial": "tree_high_winter_7_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_7_billboard_mat",
+      "ToMaterial": "tree_high_winter_7_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_bark_mat",
+      "ToMaterial": "tree_high_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_billboard_mat",
+      "ToMaterial": "tree_high_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_high_summer_mat",
+      "ToMaterial": "tree_high_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_olive_spring_2_bark_mat",
+      "ToMaterial": "tree_olive_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_olive_spring_2_billboard_mat",
+      "ToMaterial": "tree_olive_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_olive_spring_bark_mat",
+      "ToMaterial": "tree_olive_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_olive_spring_billboard_mat",
+      "ToMaterial": "tree_olive_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_olive_spring_mat",
+      "ToMaterial": "tree_olive_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_2_bark_mat",
+      "ToMaterial": "tree_pines_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_2_billboard_mat",
+      "ToMaterial": "tree_pines_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_3_bark_mat",
+      "ToMaterial": "tree_pines_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_3_billboard_mat",
+      "ToMaterial": "tree_pines_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_4_bark_mat",
+      "ToMaterial": "tree_pines_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_4_billboard_mat",
+      "ToMaterial": "tree_pines_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_5_bark_mat",
+      "ToMaterial": "tree_pines_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_5_billboard_mat",
+      "ToMaterial": "tree_pines_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_6_bark_mat",
+      "ToMaterial": "tree_pines_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_6_billboard_mat",
+      "ToMaterial": "tree_pines_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_bark_mat",
+      "ToMaterial": "tree_pines_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_billboard_mat",
+      "ToMaterial": "tree_pines_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_pines_spring_mat",
+      "ToMaterial": "tree_pines_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_2_bark_mat",
+      "ToMaterial": "tree_plane_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_2_billboard_mat",
+      "ToMaterial": "tree_plane_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_3_bark_mat",
+      "ToMaterial": "tree_plane_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_3_billboard_mat",
+      "ToMaterial": "tree_plane_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_bark_mat",
+      "ToMaterial": "tree_plane_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_billboard_mat",
+      "ToMaterial": "tree_plane_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_plane_summer_mat",
+      "ToMaterial": "tree_plane_winter_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_2_bark_mat",
+      "ToMaterial": "tree_spruce_winter_2_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_2_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_2_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_3_bark_mat",
+      "ToMaterial": "tree_spruce_winter_3_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_3_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_3_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_4_bark_mat",
+      "ToMaterial": "tree_spruce_winter_4_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_4_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_4_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_5_bark_mat",
+      "ToMaterial": "tree_spruce_winter_5_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_5_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_5_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_6_bark_mat",
+      "ToMaterial": "tree_spruce_winter_6_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_6_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_6_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_bark_mat",
+      "ToMaterial": "tree_spruce_winter_bark_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_billboard_mat",
+      "ToMaterial": "tree_spruce_winter_billboard_mat"
+    },
+    {
+      "FromMaterial": "tree_spruce_mat",
+      "ToMaterial": "tree_spruce_winter_mat"
+    }
+  ]
+}

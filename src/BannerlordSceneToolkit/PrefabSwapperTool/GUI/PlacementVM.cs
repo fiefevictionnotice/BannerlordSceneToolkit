@@ -20,6 +20,7 @@ namespace PrefabSwapperTool.GUI
         private string _handleLabel;
         private string _maxLeanInput;
         private string _groundPercentInput;
+        private string _maxHeightInput;
         private string _pileRadiusInput;
         private string _spinLabel;
         private string _childrenLabel;
@@ -36,6 +37,7 @@ namespace PrefabSwapperTool.GUI
             _beginDragAction = beginDragAction;
             _maxLeanInput = PlacementActions.MaxLeanDegrees.ToString("0.##", CultureInfo.InvariantCulture);
             _groundPercentInput = PlacementActions.GroundPercent.ToString("0.#", CultureInfo.InvariantCulture);
+            _maxHeightInput = PlacementActions.MaxHeight > 0f ? PlacementActions.MaxHeight.ToString("0.##", CultureInfo.InvariantCulture) : "";
             _pileRadiusInput = PlacementActions.PileRadius < 0f ? "auto" : PlacementActions.PileRadius.ToString("0.##", CultureInfo.InvariantCulture);
             RefreshLabels();
         }
@@ -112,6 +114,16 @@ namespace PrefabSwapperTool.GUI
                 StatusText = $"To Ground % '{GroundPercentInput}' is not a number between 0 and 100.";
                 return false;
             }
+            // Max Height: empty, 0 or "off" switches it off.
+            float maxHeight = 0f;
+            var heightText = (MaxHeightInput ?? "").Trim().TrimEnd('m', 'M').Trim();
+            if (heightText.Length > 0 && !heightText.Equals("off", StringComparison.OrdinalIgnoreCase)
+                && (!float.TryParse(heightText, NumberStyles.Float, CultureInfo.InvariantCulture, out maxHeight) || maxHeight < 0f || maxHeight > 500f))
+            {
+                StatusText = $"Max Height '{MaxHeightInput}' is not a number of meters between 0 and 500. Leave it empty or 0 to switch it off.";
+                return false;
+            }
+            PlacementActions.MaxHeight = maxHeight;
             PlacementActions.GroundPercent = ground;
             PlacementActions.MaxLeanDegrees = lean;
             PlacementActions.PileRadius = radius;
@@ -235,6 +247,13 @@ namespace PrefabSwapperTool.GUI
         {
             get => _groundPercentInput;
             set { if (value != _groundPercentInput) { _groundPercentInput = value; OnPropertyChangedWithValue(value, nameof(GroundPercentInput)); } }
+        }
+
+        [DataSourceProperty]
+        public string MaxHeightInput
+        {
+            get => _maxHeightInput;
+            set { if (value != _maxHeightInput) { _maxHeightInput = value; OnPropertyChangedWithValue(value, nameof(MaxHeightInput)); } }
         }
 
         [DataSourceProperty]

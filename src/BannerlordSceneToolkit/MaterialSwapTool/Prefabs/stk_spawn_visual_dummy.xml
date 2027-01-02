@@ -1,0 +1,109 @@
+<prefabs>
+	<game_entity name="stk_spawn_visual_dummy" old_prefab_name="" mobility="1">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<skeleton skeleton_model="human_skeleton">
+			<components>
+				<meta_mesh_component name="head_male_a">
+					<mesh name="head_male_a.lod1" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.lod2" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.lod3" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.lod4" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.lod5" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.1" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="head_male_a.2" material="floor_2_skinned" factor="4282008415"/>
+				</meta_mesh_component>
+				<meta_mesh_component name="hands_male_a" _index_="1">
+					<mesh name="hands_male_a.lod5" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="hands_male_a.lod2" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="hands_male_a.lod3" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="hands_male_a.lod4" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="hands_male_a.lod1" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="hands_male_a" material="floor_2_skinned" factor="4282008415"/>
+				</meta_mesh_component>
+				<cloth_simulator>
+					<meta_mesh_component name="empire_short_dress" _index_="2">
+						<mesh name="empire_short_dress" material="floor_2_skinned" factor="4282008415"/>
+						<mesh name="empire_short_dress.lod1" material="floor_2_skinned" factor="4282008415"/>
+						<mesh name="empire_short_dress.lod2" material="floor_2_skinned" factor="4282008415"/>
+						<mesh name="empire_short_dress.lod3" material="floor_2_skinned" factor="4282008415"/>
+						<mesh name="empire_short_dress.lod4" material="floor_2_skinned" factor="4282008415"/>
+						<mesh name="empire_short_dress.lod5" material="floor_2_skinned" factor="4282008415"/>
+					</meta_mesh_component>
+				</cloth_simulator>
+				<meta_mesh_component name="body_male_a" _index_="3">
+					<mesh name="body_male_a" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="body_male_a.lod2" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="body_male_a.lod3" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="body_male_a.lod4" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="body_male_a.lod5" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="body_male_a.lod1" material="floor_2_skinned" factor="4282008415"/>
+				</meta_mesh_component>
+				<meta_mesh_component name="feet_male_a" _index_="4">
+					<mesh name="feet_male_a" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="feet_male_a.lod1" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="feet_male_a.lod2" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="feet_male_a.lod3" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="feet_male_a.lod4" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="feet_male_a.lod5" material="floor_2_skinned" factor="4282008415"/>
+				</meta_mesh_component>
+				<meta_mesh_component name="woman_shoe_a" position="0.000, -0.030, 0.000" rotation="0.000, 0.000, 0.000" scale="1.060, 1.070, 1.080" _index_="5">
+					<mesh name="woman_shoe_a.lod0.gen" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="woman_shoe_a.lod1.gen" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="woman_shoe_a.lod2.gen" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="woman_shoe_a.lod3.gen" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="woman_shoe_a.lod4.gen" material="floor_2_skinned" factor="4282008415"/>
+					<mesh name="woman_shoe_a.lod5.gen" material="floor_2_skinned" factor="4282008415"/>
+				</meta_mesh_component>
+				<cloth_simulator>
+					<meta_mesh_component name="empire_battle_crown_west" _index_="6">
+						<mesh name="empire_battle_crown_west" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+						<mesh name="empire_battle_crown_west.lod1" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+						<mesh name="empire_battle_crown_west.lod2" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+						<mesh name="empire_battle_crown_west.lod3" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+						<mesh name="empire_battle_crown_west.lod4" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+						<mesh name="empire_battle_crown_west.lod5" material="floor_2_skinned" factor="4282008415" factor2="4282008415"/>
+					</meta_mesh_component>
+				</cloth_simulator>
+			</components>
+			<bones>
+				<bone frame="0.026139, -0.006326, 0.999638, 0.000000, -0.451164, 0.892271, 0.017444, 0.000000, -0.892058, -0.451456, 0.020469, 0.000000, 0.000000, 0.020170, 0.914520, 1.000000"/>
+				<bone frame="-0.998132, -0.058575, 0.017329, 0.000000, -0.056336, 0.992382, 0.109563, 0.000000, -0.023614, 0.108382, -0.993829, 0.000000, 0.000662, -0.000038, 0.100084, 1.000000" _index_="1"/>
+				<bone frame="0.990766, -0.135584, -0.000000, 0.000000, 0.135584, 0.990766, 0.000000, 0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.418810, 0.000555, -0.000550, 1.000000" _index_="2"/>
+				<bone frame="0.990223, 0.138106, 0.019606, 0.000000, -0.133496, 0.979023, -0.153925, 0.000000, -0.040453, 0.149803, 0.987888, 0.000000, 0.409857, -0.000000, -0.000002, 1.000000" _index_="3"/>
+				<bone frame="-0.998601, 0.006248, -0.052499, 0.000000, 0.012305, 0.993190, -0.115859, 0.000000, 0.051417, -0.116342, -0.991877, 0.000000, -0.000663, 0.000036, -0.100084, 1.000000" _index_="5"/>
+				<bone frame="0.983787, -0.179343, -0.000000, 0.000000, 0.179343, 0.983787, 0.000000, 0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.418809, 0.000553, -0.000556, 1.000000" _index_="6"/>
+				<bone frame="0.989652, 0.135190, -0.048088, 0.000000, -0.120119, 0.963880, 0.237711, 0.000000, 0.078487, -0.229475, 0.970145, 0.000000, 0.409856, -0.000000, 0.000003, 1.000000" _index_="7"/>
+				<bone frame="0.997348, 0.069598, -0.021303, 0.000000, -0.069824, 0.997509, -0.010018, 0.000000, 0.020553, 0.011479, 0.999723, 0.000000, 0.094392, -0.000500, -0.000125, 1.000000" _index_="9"/>
+				<bone frame="0.999825, 0.015487, 0.010481, 0.000000, -0.015210, 0.999545, -0.026055, 0.000000, -0.010880, 0.025891, 0.999606, 0.000000, 0.156861, -0.000111, 0.000000, 1.000000" _index_="10"/>
+				<bone frame="0.994037, -0.084369, -0.069076, 0.000000, 0.082731, 0.996226, -0.026249, 0.000000, 0.071030, 0.020378, 0.997266, 0.000000, 0.139449, -0.000026, 0.000000, 1.000000" _index_="11"/>
+				<bone frame="0.963749, 0.266284, 0.016767, 0.000000, -0.264857, 0.947210, 0.180679, 0.000000, 0.032230, -0.178570, 0.983399, 0.000000, 0.161071, -0.000000, -0.000000, 1.000000" _index_="12"/>
+				<bone frame="0.987967, -0.129390, 0.084728, 0.000000, 0.149782, 0.936978, -0.315653, 0.000000, -0.038546, 0.324546, 0.945084, 0.000000, 0.108340, 0.000000, -0.000000, 1.000000" _index_="13"/>
+				<bone frame="0.049290, 0.073091, 0.996106, 0.000000, -0.000717, -0.997316, 0.073215, 0.000000, 0.998784, -0.004323, -0.049105, 0.000000, 0.109134, -0.022392, 0.047146, 1.000000" _index_="14"/>
+				<bone frame="0.129387, 0.090304, -0.987474, 0.000000, 0.320624, 0.938540, 0.127839, 0.000000, 0.938328, -0.333148, 0.092482, 0.000000, 0.139126, 0.000000, 0.000000, 1.000000" _index_="15"/>
+				<bone frame="1.000000, 0.000000, -0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.144439, -0.000000, -0.000000, 1.000000" _index_="16"/>
+				<bone frame="0.157056, -0.987589, -0.000164, 0.000000, 0.949917, 0.151020, 0.273587, 0.000000, -0.270167, -0.043124, 0.961847, 0.000000, 0.144439, 0.000000, 0.000000, 1.000000" _index_="17"/>
+				<bone frame="1.000000, -0.000000, 0.000000, 0.000000, 0.000000, 0.961808, 0.273727, 0.000000, -0.000000, -0.273727, 0.961808, 0.000000, 0.133823, -0.000000, -0.000000, 1.000000" _index_="18"/>
+				<bone frame="0.659088, 0.182683, -0.729541, 0.000000, -0.751194, 0.206607, -0.626914, 0.000000, 0.036202, 0.961218, 0.273402, 0.000000, 0.133823, -0.000000, 0.000000, 1.000000" _index_="19"/>
+				<bone frame="0.012168, -0.932912, 0.359898, 0.000000, 0.884367, 0.178006, 0.431519, 0.000000, -0.466634, 0.313031, 0.827203, 0.000000, 0.076286, 0.022895, 0.007271, 1.000000" _index_="20"/>
+				<bone frame="0.041143, 0.225502, -0.973374, 0.000000, -0.000763, -0.974191, -0.225724, 0.000000, -0.999153, 0.010029, -0.039909, 0.000000, 0.109134, -0.022392, -0.047146, 1.000000" _index_="21"/>
+				<bone frame="0.245847, 0.302745, 0.920818, 0.000000, 0.257343, 0.895496, -0.363127, 0.000000, -0.934523, 0.326240, 0.142246, 0.000000, 0.139126, 0.000001, -0.000001, 1.000000" _index_="22"/>
+				<bone frame="1.000000, 0.000000, -0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.000000, 0.000000, -0.000000, 1.000000, 0.000000, 0.144439, 0.000000, 0.000024, 1.000000" _index_="23"/>
+				<bone frame="0.844100, -0.536186, 0.000011, 0.000000, 0.529160, 0.833042, 0.161343, 0.000000, -0.086520, -0.136184, 0.986898, 0.000000, 0.144439, -0.000000, -0.000000, 1.000000" _index_="24"/>
+				<bone frame="1.000000, -0.000000, 0.000000, 0.000000, 0.000000, 0.986899, 0.161341, 0.000000, -0.000000, -0.161341, 0.986899, 0.000000, 0.133823, 0.000000, -0.000000, 1.000000" _index_="25"/>
+				<bone frame="0.960927, 0.147572, 0.234184, 0.000000, -0.203662, -0.196032, 0.959215, 0.000000, 0.187461, -0.969430, -0.158318, 0.000000, 0.133823, -0.000001, -0.000024, 1.000000" _index_="26"/>
+				<bone frame="-0.780477, 0.437537, 0.446561, 0.000000, -0.410318, -0.897412, 0.162144, 0.000000, 0.471693, -0.056682, 0.879939, 0.000000, 0.083821, 0.015469, -0.008345, 1.000000" _index_="27"/>
+			</bones>
+		</skeleton>
+		<scripts>
+			<script name="skinned_mesh_viewer">
+				<variables>
+					<variable name="MeshName" value=""/>
+					<variable name="SkeletonName" value=""/>
+					<variable name="AnimationName" value="stand_non_combat"/>
+				</variables>
+			</script>
+			<script name="disable_cloth_script"/>
+		</scripts>
+	</game_entity>
+</prefabs>

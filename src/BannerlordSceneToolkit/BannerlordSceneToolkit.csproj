@@ -23,6 +23,8 @@
     <RootNamespace>BannerlordSceneToolkit</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Keeps the build folder path (which holds the Windows user name) out of the shipped DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=BannerlordSceneToolkit</PathMap>
     <!-- Bannerlord itself is 64-bit only. -->
     <PlatformTarget>x64</PlatformTarget>
     <!-- Where the game/editor install lives, so backups/dev builds can find it. -->

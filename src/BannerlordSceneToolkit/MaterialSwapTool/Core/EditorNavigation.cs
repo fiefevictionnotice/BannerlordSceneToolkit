@@ -69,5 +69,88 @@ namespace MaterialSwapTool.Core
 
             return distance <= MatchTolerance ? best : null;
         }
-    }
+    
+        // ---- Numpad . : frame the selection.
+        // Moves the camera along the direction it already looks, so that the selection sits in
+        // the middle of the view and its bounding sphere spans about FrameFill of the screen
+        // height (0.7 of the height is a little over 20% of a 16:9 screen's area). The view
+        // direction is not changed: the editor only lets us shift its camera, not turn it.
+        public static float FrameFill = 0.95f;
+        public static float FrameHalfFovDeg = 30f;   // editor view, vertical half angle (assumed)
+
+        public static string FrameSelection(List<GameEntity> selection)
+        {
+            try
+            {
+                var scene = MBEditor.GetEditorSceneView()?.GetScene();
+                if (scene == null) return "Frame: no scene.";
+                if (selection == null || selection.Count == 0) return "Frame: nothing selected.";
+                bool any = false; Vec3 min = default, max = default;
+                var stack = new Stack<GameEntity>(selection); int guard = 0;
+                while (stack.Count > 0 && guard++ < 20000)
+                {
+                    var e = stack.Pop();
+                    if (e == null) continue;
+                    try
+                    {
+                        Vec3 a = e.GlobalBoxMin, b = e.GlobalBoxMax;
+                        if (!Ok(a) || !Ok(b) || (b - a).Length < 1e-4f || (b - a).Length > 20000f) { a = e.GlobalPosition; b = a; }
+                        if (Ok(a) && Ok(b))
+                        {
+                            if (!any) { min = a; max = b; any = true; }
+                            else
+                            {
+                                min = new Vec3(Math.Min(min.x, a.x), Math.Min(min.y, a.y), Math.Min(min.z, a.z));
+                                max = new Vec3(Math.Max(max.x, b.x), Math.Max(max.y, b.y), Math.Max(max.z, b.z));
+                            }
+                        }
+                        for (int c = 0; c < e.ChildCount; c++) stack.Push(e.GetChild(c));
+                    }
+                    catch { }
+                }
+                if (!any) return "Frame: could not measure the selection.";
+                Vec3 center = (min + max) * 0.5f;
+                float radius = Math.Max(0.25f, (max - min).Length * 0.5f);
+                var cam = scene.LastFinalRenderCameraFrame;
+                Vec3 look = -cam.rotation.u;                       // the camera looks along -u
+                float ll = look.Length;
+                if (!Ok(look) || ll < 1e-4f) return "Frame: could not read the camera.";
+                look = look * (1f / ll);
+                double half = FrameHalfFovDeg * Math.PI / 180.0;
+                float dist = (float)(radius / Math.Sin(Math.Atan(FrameFill * Math.Tan(half))));
+                dist = Math.Max(1f, dist);
+                Vec3 target = center - look * dist;
+                Vec3 delta = target - cam.origin;
+                if (!Ok(delta) || delta.Length > 100000f) return "Frame: the move was out of range.";
+                MBEditor.ApplyDeltaToEditorCamera(delta);
+                Log.Info($"[Frame] {selection.Count} selected, size {(max - min).Length:0.0} m, camera {dist:0.0} m away.");
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("[Frame] failed: " + ex.Message);
+                return "Frame failed: " + ex.Message;
+            }
+        }
+
+        private static bool Ok(Vec3 v) =>
+            !(float.IsNaN(v.x) || float.IsNaN(v.y) || float.IsNaN(v.z) || float.IsInfinity(v.x) || float.IsInfinity(v.y) || float.IsInfinity(v.z));
+
+        // True while a text box of any open panel has the keyboard, so a typed "." stays a ".".
+        public static bool TextFieldHasFocus()
+        {
+            try
+            {
+                var layers = TaleWorlds.ScreenSystem.ScreenManager.SortedLayers;
+                if (layers == null) return false;
+                foreach (var layer in layers)
+                {
+                    var g = layer as TaleWorlds.Engine.GauntletUI.GauntletLayer;
+                    if (g?.UIContext?.EventManager?.FocusedWidget is TaleWorlds.GauntletUI.BaseTypes.EditableTextWidget) return true;
+                }
+            }
+            catch { }
+            return false;
+        }
+}
 }

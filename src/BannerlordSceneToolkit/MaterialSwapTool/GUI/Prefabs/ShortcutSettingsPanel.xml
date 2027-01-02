@@ -1,6 +1,6 @@
 <Prefab>
   <Window>
-    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="700" SuggestedHeight="700" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Widget Id="PanelRoot" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="700" SuggestedHeight="812" HorizontalAlignment="Center" VerticalAlignment="Center">
       <Children>
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas" IsEnabled="false" />
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas_gradient" IsEnabled="false" />
@@ -15,7 +15,7 @@
               </Children>
             </Widget>
 
-            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="36" Text="Optional shortcuts only. The F5-F9 panel keys are not listed on purpose - disabling the key that opens a panel from inside that panel is a way to lock yourself out. Use tool_toggles.txt to switch whole tools off." Brush="Popup.Description.Text" HorizontalAlignment="Center" CanBreakWords="true" MarginBottom="12" DoNotAcceptEvents="true" />
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="56" Text="HELP IS ON F2: every key on a keyboard picture, rebinding, and links to the docs. This panel only has the on/off switches. The F5-F9 panel keys are not listed on purpose - disabling the key that opens a panel from inside that panel is a way to lock yourself out. Use tool_toggles.txt to switch whole tools off." Brush="Popup.Description.Text" HorizontalAlignment="Center" CanBreakWords="true" MarginBottom="12" DoNotAcceptEvents="true" />
 
             <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="36" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
               <Children>
@@ -68,6 +68,22 @@
                   <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@SelectRootLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="ON: Ctrl+Shift+P replaces the selection with the top-level prefab of each selected part. Selection only, nothing in the scene changes. OFF: the key does nothing." /></Children>
                 </ButtonWidget>
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Ctrl+Shift+P - select the top-level prefab(s) of the selected part(s)" Brush="Popup.Description.Text" HorizontalAlignment="Left" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+              </Children>
+            </ListPanel>
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="36" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="10">
+              <Children>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="220" Brush="Popup.Done.Button.NineGrid" Color="@FrameSelColor" Command.Click="ExecuteToggleFrameSel" MarginRight="10">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@FrameSelLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="ON: Numpad . moves the camera to the selection. It keeps the direction you are looking and does not work while you type in a text box." /></Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Numpad . - move the camera to the selection so it fills the view" Brush="Popup.Description.Text" HorizontalAlignment="Left" VerticalAlignment="Center" DoNotAcceptEvents="true" />
+              </Children>
+            </ListPanel>
+            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="36" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="10">
+              <Children>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="220" Brush="Popup.Done.Button.NineGrid" Color="@SpawnVisualColor" Command.Click="ExecuteToggleSpawnVisual" MarginRight="10">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@SpawnVisualLabel" Brush="Popup.Button.Text" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" /><TextWidget Id="Hint" IsVisible="false" DoNotAcceptEvents="true" Text="ON: Ctrl+Shift+K stands a figure on every sp_visual point and puts the camera where the game's class-select camera is, in front of point 0. It turns the view with a short right-mouse drag, so leave the mouse alone for a moment. Press again for attacker / defender line-ups or off. Ctrl+Shift+Alt+K removes the figures. They are never saved." /></Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="Ctrl+Shift+K - spawn visual preview: figures on the points, game camera at point 0" Brush="Popup.Description.Text" HorizontalAlignment="Left" VerticalAlignment="Center" DoNotAcceptEvents="true" />
               </Children>
             </ListPanel>
 

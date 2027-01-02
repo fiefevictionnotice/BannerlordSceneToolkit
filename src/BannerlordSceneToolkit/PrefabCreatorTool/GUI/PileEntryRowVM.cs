@@ -55,6 +55,30 @@ namespace PrefabCreatorTool.GUI
             set { if (value != _scaleText) { _scaleText = value; OnPropertyChangedWithValue(value, nameof(ScaleText)); } }
         }
 
+        // This row's own sink. Blank = the pile's Sink box.
+        [DataSourceProperty]
+        public string SinkText
+        {
+            get => _sinkText;
+            set { if (value != _sinkText) { _sinkText = value; OnPropertyChangedWithValue(value, nameof(SinkText)); } }
+        }
+        private string _sinkText = "";
+
+        // Tip this row's pieces onto their side before they fall.
+        public bool LayDown
+        {
+            get => _layDown;
+            set { if (value != _layDown) { _layDown = value; OnPropertyChangedWithValue(LayLabel, nameof(LayLabel)); } }
+        }
+        private bool _layDown;
+
+        [DataSourceProperty]
+        public string LayLabel
+        {
+            get => _layDown ? "Lay Down: On" : "Lay Down: Off";
+            set { }
+        }
+
         public string PresetName
         {
             get => _presetName;
@@ -106,5 +130,6 @@ namespace PrefabCreatorTool.GUI
         public void ExecuteCyclePreset() => _onCyclePreset?.Invoke(this);
         public void ExecuteToggleSnap() => SnapToSurface = !SnapToSurface;
         public void ExecuteTogglePhysics() => DeletePhysics = !DeletePhysics;
+        public void ExecuteToggleLay() => LayDown = !LayDown;
     }
 }

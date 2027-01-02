@@ -43,6 +43,14 @@ namespace MaterialSwapTool.Core
         // so it defaults on.
         public bool SelectRootEnabled { get; set; } = true;
 
+        // Numpad . moves the camera so the selection fills a good part of the view. Camera only.
+        public bool FrameSelectionEnabled { get; set; } = true;
+
+        // Ctrl+Shift+K shows the multiplayer spawn visual line-up from the game's camera spot
+        // (figures on the sp_visual_* points, camera in front of point 0). The figures are never
+        // saved; the view is turned with a short right-mouse drag the tool sends itself.
+        public bool SpawnVisualEnabled { get; set; } = true;
+
         // Ctrl+Numpad+ opens the proximity grow/shrink modal. Selection-only, and Esc puts the
         // original selection back, so it defaults on.
         public bool SelectionGrowEnabled { get; set; } = true;
@@ -90,7 +98,7 @@ namespace MaterialSwapTool.Core
                 if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
                 File.WriteAllText(SettingsPath, JsonConvert.SerializeObject(this, Formatting.Indented));
                 _current = this;
-                Log.Info($"ShortcutSettings saved: clearField={ClearFieldEnabled} isolate={IsolateEnabled} repeat={RepeatLastEnabled} numeric={NumericTransformEnabled} selectRoot={SelectRootEnabled} grow={SelectionGrowEnabled} nativeCursor={NativeCursorEnabled}");
+                Log.Info($"ShortcutSettings saved: clearField={ClearFieldEnabled} isolate={IsolateEnabled} repeat={RepeatLastEnabled} numeric={NumericTransformEnabled} selectRoot={SelectRootEnabled} grow={SelectionGrowEnabled} spawnVisual={SpawnVisualEnabled} nativeCursor={NativeCursorEnabled}");
             }
             catch (Exception ex) { Log.Error("ShortcutSettings save failed: " + ex); }
         }

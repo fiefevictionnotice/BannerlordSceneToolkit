@@ -1,0 +1,1274 @@
+{
+ "_about": "Season variants of materials. One entry per family: summer / fall / spring / winter name the material used in that season; base is the unsuffixed material, used for summer when no summer entry exists. group is flora (materials made to be swapped on the same mesh), seasonmesh (trees that have a separate mesh per season, so a material swap is only a rough match), outer (outer meshes, mountain and desert borders) or timber (log timber used by buildings). Edit freely; the Seasons tab of the Culture Preset Generator reads this file each time it generates.",
+ "families": [
+  {
+   "family": "desert_plant_a",
+   "group": "flora",
+   "winter": "desert_plant_a_winter",
+   "base": "desert_plant_a"
+  },
+  {
+   "family": "new_tree_a",
+   "group": "flora",
+   "fall": "new_tree_a_fall",
+   "spring": "new_tree_a_spring",
+   "winter": "new_tree_a_winter",
+   "base": "new_tree_a"
+  },
+  {
+   "family": "new_tree_a2",
+   "group": "flora",
+   "fall": "new_tree_a2_fall",
+   "spring": "new_tree_a2_spring",
+   "winter": "new_tree_a2_winter",
+   "base": "new_tree_a2"
+  },
+  {
+   "family": "new_tree_b",
+   "group": "flora",
+   "fall": "new_tree_b_fall",
+   "spring": "new_tree_b_spring",
+   "winter": "new_tree_b_winter",
+   "base": "new_tree_b"
+  },
+  {
+   "family": "new_tree_b2",
+   "group": "flora",
+   "fall": "new_tree_b2_fall",
+   "spring": "new_tree_b2_spring",
+   "winter": "new_tree_b2_winter",
+   "base": "new_tree_b2"
+  },
+  {
+   "family": "new_tree_sycamore_a",
+   "group": "flora",
+   "fall": "new_tree_sycamore_a_fall",
+   "spring": "new_tree_sycamore_a_spring",
+   "winter": "new_tree_sycamore_a_winter",
+   "base": "new_tree_sycamore_a"
+  },
+  {
+   "family": "olive_tree_branch_a",
+   "group": "flora",
+   "fall": "olive_tree_branch_a_fall",
+   "spring": "olive_tree_branch_a_spring",
+   "winter": "olive_tree_branch_a_winter",
+   "base": "olive_tree_branch_a"
+  },
+  {
+   "family": "tree_beech_b",
+   "group": "flora",
+   "fall": "tree_beech_b_fall",
+   "spring": "tree_beech_b_spring",
+   "winter": "tree_beech_b_winter",
+   "base": "tree_beech_b"
+  },
+  {
+   "family": "tree_beech_c",
+   "group": "flora",
+   "fall": "tree_beech_c_fall",
+   "spring": "tree_beech_c_spring",
+   "winter": "tree_beech_c_winter",
+   "base": "tree_beech_c"
+  },
+  {
+   "family": "tree_far",
+   "group": "flora",
+   "fall": "tree_far_fall",
+   "spring": "tree_far_spring",
+   "winter": "tree_far_winter",
+   "base": "tree_far"
+  },
+  {
+   "family": "wheat_group",
+   "group": "flora",
+   "fall": "wheat_group_fall",
+   "spring": "wheat_group_spring",
+   "summer": "wheat_group_summer"
+  },
+  {
+   "family": "wheat_group_4x",
+   "group": "flora",
+   "spring": "wheat_group_spring_4x",
+   "summer": "wheat_group_summer_4x"
+  },
+  {
+   "family": "wheat_group_flax_4x",
+   "group": "flora",
+   "spring": "wheat_group_spring_flax_4x",
+   "summer": "wheat_group_summer_flax_4x"
+  },
+  {
+   "family": "desert_border_mat_a",
+   "group": "outer",
+   "winter": "desert_border_mat_a_winter",
+   "base": "desert_border_mat_a"
+  },
+  {
+   "family": "desert_border_mat_b",
+   "group": "outer",
+   "winter": "desert_border_mat_b_winter",
+   "base": "desert_border_mat_b"
+  },
+  {
+   "family": "desert_border_mat_d",
+   "group": "outer",
+   "winter": "desert_border_mat_d_winter",
+   "base": "desert_border_mat_d"
+  },
+  {
+   "family": "fake_houses",
+   "group": "outer",
+   "winter": "fake_houses_snowy",
+   "base": "fake_houses"
+  },
+  {
+   "family": "mountain_border_mat_b",
+   "group": "outer",
+   "winter": "mountain_border_mat_b_winter",
+   "base": "mountain_border_mat_b"
+  },
+  {
+   "family": "mountain_border_mat_c",
+   "group": "outer",
+   "winter": "mountain_border_mat_c_winter",
+   "base": "mountain_border_mat_c"
+  },
+  {
+   "family": "mountain_border_mat_d",
+   "group": "outer",
+   "winter": "mountain_border_mat_d_winter",
+   "base": "mountain_border_mat_d"
+  },
+  {
+   "family": "mountain_border_mat_e",
+   "group": "outer",
+   "winter": "mountain_border_mat_e_winter",
+   "base": "mountain_border_mat_e"
+  },
+  {
+   "family": "mountain_border_mat_long_a",
+   "group": "outer",
+   "winter": "mountain_border_mat_long_a_winter",
+   "base": "mountain_border_mat_long_a"
+  },
+  {
+   "family": "mountain_border_mat_long_b",
+   "group": "outer",
+   "winter": "mountain_border_mat_long_b_winter",
+   "base": "mountain_border_mat_long_b"
+  },
+  {
+   "family": "nord_ls_02",
+   "group": "outer",
+   "winter": "nord_ls_02_winter",
+   "base": "nord_ls_02"
+  },
+  {
+   "family": "nord_ls_02_im",
+   "group": "outer",
+   "fall": "nord_ls_02_fall_im",
+   "spring": "nord_ls_02_spring_im",
+   "winter": "nord_ls_02_winter_im",
+   "base": "nord_ls_02_im"
+  },
+  {
+   "family": "nord_ls_03",
+   "group": "outer",
+   "winter": "nord_ls_03_winter",
+   "base": "nord_ls_03"
+  },
+  {
+   "family": "nord_ls_03_im",
+   "group": "outer",
+   "fall": "nord_ls_03_fall_im",
+   "spring": "nord_ls_03_spring_im",
+   "winter": "nord_ls_03_winter_im",
+   "base": "nord_ls_03_im"
+  },
+  {
+   "family": "nord_ls_04",
+   "group": "outer",
+   "winter": "nord_ls_04_winter",
+   "base": "nord_ls_04"
+  },
+  {
+   "family": "nord_ls_04_im",
+   "group": "outer",
+   "fall": "nord_ls_04_fall_im",
+   "spring": "nord_ls_04_spring_im",
+   "winter": "nord_ls_04_winter_im",
+   "base": "nord_ls_04_im"
+  },
+  {
+   "family": "outer_ls_05",
+   "group": "outer",
+   "winter": "outer_ls_05_winter",
+   "base": "outer_ls_05"
+  },
+  {
+   "family": "outer_ls_05_im",
+   "group": "outer",
+   "fall": "outer_ls_05_fall_im",
+   "spring": "outer_ls_05_spring_im",
+   "winter": "outer_ls_05_winter_im",
+   "base": "outer_ls_05_im"
+  },
+  {
+   "family": "outer_mesh_desert_a",
+   "group": "outer",
+   "winter": "outer_mesh_desert_a_winter",
+   "base": "outer_mesh_desert_a"
+  },
+  {
+   "family": "outermesh_001",
+   "group": "outer",
+   "winter": "outermesh_001_winter",
+   "base": "outermesh_001"
+  },
+  {
+   "family": "outermesh_002",
+   "group": "outer",
+   "winter": "outermesh_002_winter",
+   "base": "outermesh_002"
+  },
+  {
+   "family": "outermesh_003",
+   "group": "outer",
+   "winter": "outermesh_003_winter",
+   "base": "outermesh_003"
+  },
+  {
+   "family": "outermesh_004",
+   "group": "outer",
+   "winter": "outermesh_004_winter",
+   "base": "outermesh_004"
+  },
+  {
+   "family": "outermesh_006",
+   "group": "outer",
+   "winter": "outermesh_006_winter",
+   "base": "outermesh_006"
+  },
+  {
+   "family": "outermesh_007",
+   "group": "outer",
+   "winter": "outermesh_007_winter",
+   "base": "outermesh_007"
+  },
+  {
+   "family": "outermesh_008",
+   "group": "outer",
+   "winter": "outermesh_008_winter",
+   "base": "outermesh_008"
+  },
+  {
+   "family": "outermesh_009",
+   "group": "outer",
+   "winter": "outermesh_009_winter",
+   "base": "outermesh_009"
+  },
+  {
+   "family": "outermesh_010",
+   "group": "outer",
+   "winter": "outermesh_010_winter",
+   "base": "outermesh_010"
+  },
+  {
+   "family": "outermesh_011",
+   "group": "outer",
+   "winter": "outermesh_011_winter",
+   "base": "outermesh_011"
+  },
+  {
+   "family": "outermesh_012",
+   "group": "outer",
+   "winter": "outermesh_012_winter",
+   "base": "outermesh_012"
+  },
+  {
+   "family": "outermesh_mountains_a_mat",
+   "group": "outer",
+   "winter": "outermesh_mountains_a_winter_mat",
+   "base": "outermesh_mountains_a_mat"
+  },
+  {
+   "family": "outermesh_mountains_c_mat",
+   "group": "outer",
+   "winter": "outermesh_mountains_c_winter_mat",
+   "base": "outermesh_mountains_c_mat"
+  },
+  {
+   "family": "outermesh_steppe_a_mat",
+   "group": "outer",
+   "winter": "outermesh_steppe_a_winter_mat",
+   "base": "outermesh_steppe_a_mat"
+  },
+  {
+   "family": "rockymountain_outermesh_b",
+   "group": "outer",
+   "winter": "rockymountain_outermesh_b_snow",
+   "base": "rockymountain_outermesh_b"
+  },
+  {
+   "family": "flora_shrub_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_2_bark_mat",
+   "spring": "flora_shrub_spring_2_bark_mat",
+   "summer": "flora_shrub_summer_2_bark_mat",
+   "winter": "flora_shrub_winter_2_bark_mat"
+  },
+  {
+   "family": "flora_shrub_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_2_billboard_mat",
+   "spring": "flora_shrub_spring_2_billboard_mat",
+   "summer": "flora_shrub_summer_2_billboard_mat",
+   "winter": "flora_shrub_winter_2_billboard_mat"
+  },
+  {
+   "family": "flora_shrub_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_3_bark_mat",
+   "spring": "flora_shrub_spring_3_bark_mat",
+   "summer": "flora_shrub_summer_3_bark_mat",
+   "winter": "flora_shrub_winter_3_bark_mat"
+  },
+  {
+   "family": "flora_shrub_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_3_billboard_mat",
+   "spring": "flora_shrub_spring_3_billboard_mat",
+   "summer": "flora_shrub_summer_3_billboard_mat",
+   "winter": "flora_shrub_winter_3_billboard_mat"
+  },
+  {
+   "family": "flora_shrub_4_bark_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_4_bark_mat",
+   "spring": "flora_shrub_spring_4_bark_mat",
+   "summer": "flora_shrub_summer_4_bark_mat",
+   "winter": "flora_shrub_winter_4_bark_mat"
+  },
+  {
+   "family": "flora_shrub_4_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_4_billboard_mat",
+   "spring": "flora_shrub_spring_4_billboard_mat",
+   "summer": "flora_shrub_summer_4_billboard_mat",
+   "winter": "flora_shrub_winter_4_billboard_mat"
+  },
+  {
+   "family": "flora_shrub_bark_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_bark_mat",
+   "spring": "flora_shrub_spring_bark_mat",
+   "summer": "flora_shrub_summer_bark_mat",
+   "winter": "flora_shrub_winter_bark_mat"
+  },
+  {
+   "family": "flora_shrub_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_billboard_mat",
+   "spring": "flora_shrub_spring_billboard_mat",
+   "summer": "flora_shrub_summer_billboard_mat",
+   "winter": "flora_shrub_winter_billboard_mat"
+  },
+  {
+   "family": "flora_shrub_mat",
+   "group": "seasonmesh",
+   "fall": "flora_shrub_fall_mat",
+   "spring": "flora_shrub_spring_mat",
+   "summer": "flora_shrub_summer_mat",
+   "winter": "flora_shrub_winter_mat"
+  },
+  {
+   "family": "tree_acacia_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_2_bark_mat",
+   "spring": "tree_acacia_spring_2_bark_mat",
+   "summer": "tree_acacia_summer_2_bark_mat",
+   "winter": "tree_acacia_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_acacia_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_2_billboard_mat",
+   "spring": "tree_acacia_spring_2_billboard_mat",
+   "summer": "tree_acacia_summer_2_billboard_mat",
+   "winter": "tree_acacia_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_acacia_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_3_bark_mat",
+   "spring": "tree_acacia_spring_3_bark_mat",
+   "summer": "tree_acacia_summer_3_bark_mat",
+   "winter": "tree_acacia_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_acacia_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_3_billboard_mat",
+   "spring": "tree_acacia_spring_3_billboard_mat",
+   "summer": "tree_acacia_summer_3_billboard_mat",
+   "winter": "tree_acacia_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_acacia_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_bark_mat",
+   "spring": "tree_acacia_spring_bark_mat",
+   "summer": "tree_acacia_summer_bark_mat",
+   "winter": "tree_acacia_winter_bark_mat"
+  },
+  {
+   "family": "tree_acacia_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_billboard_mat",
+   "spring": "tree_acacia_spring_billboard_mat",
+   "summer": "tree_acacia_summer_billboard_mat",
+   "winter": "tree_acacia_winter_billboard_mat"
+  },
+  {
+   "family": "tree_acacia_mat",
+   "group": "seasonmesh",
+   "fall": "tree_acacia_fall_mat",
+   "spring": "tree_acacia_spring_mat",
+   "summer": "tree_acacia_summer_mat",
+   "winter": "tree_acacia_winter_mat"
+  },
+  {
+   "family": "tree_aspen_10_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_10_bark_mat",
+   "spring": "tree_aspen_spring_10_bark_mat",
+   "summer": "tree_aspen_summer_10_bark_mat",
+   "winter": "tree_aspen_winter_10_bark_mat"
+  },
+  {
+   "family": "tree_aspen_10_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_10_billboard_mat",
+   "spring": "tree_aspen_spring_10_billboard_mat",
+   "summer": "tree_aspen_summer_10_billboard_mat",
+   "winter": "tree_aspen_winter_10_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_11_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_11_bark_mat",
+   "spring": "tree_aspen_spring_11_bark_mat",
+   "summer": "tree_aspen_summer_11_bark_mat",
+   "winter": "tree_aspen_winter_11_bark_mat"
+  },
+  {
+   "family": "tree_aspen_11_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_11_billboard_mat",
+   "spring": "tree_aspen_spring_11_billboard_mat",
+   "summer": "tree_aspen_summer_11_billboard_mat",
+   "winter": "tree_aspen_winter_11_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_12_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_12_bark_mat",
+   "spring": "tree_aspen_spring_12_bark_mat",
+   "summer": "tree_aspen_summer_12_bark_mat",
+   "winter": "tree_aspen_winter_12_bark_mat"
+  },
+  {
+   "family": "tree_aspen_12_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_12_billboard_mat",
+   "spring": "tree_aspen_spring_12_billboard_mat",
+   "summer": "tree_aspen_summer_12_billboard_mat",
+   "winter": "tree_aspen_winter_12_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_2_bark_mat",
+   "spring": "tree_aspen_spring_2_bark_mat",
+   "summer": "tree_aspen_summer_2_bark_mat",
+   "winter": "tree_aspen_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_aspen_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_2_billboard_mat",
+   "spring": "tree_aspen_spring_2_billboard_mat",
+   "summer": "tree_aspen_summer_2_billboard_mat",
+   "winter": "tree_aspen_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_3_bark_mat",
+   "spring": "tree_aspen_spring_3_bark_mat",
+   "summer": "tree_aspen_summer_3_bark_mat",
+   "winter": "tree_aspen_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_aspen_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_3_billboard_mat",
+   "spring": "tree_aspen_spring_3_billboard_mat",
+   "summer": "tree_aspen_summer_3_billboard_mat",
+   "winter": "tree_aspen_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_4_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_4_bark_mat",
+   "spring": "tree_aspen_spring_4_bark_mat",
+   "summer": "tree_aspen_summer_4_bark_mat",
+   "winter": "tree_aspen_winter_4_bark_mat"
+  },
+  {
+   "family": "tree_aspen_4_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_4_billboard_mat",
+   "spring": "tree_aspen_spring_4_billboard_mat",
+   "summer": "tree_aspen_summer_4_billboard_mat",
+   "winter": "tree_aspen_winter_4_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_5_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_5_bark_mat",
+   "spring": "tree_aspen_spring_5_bark_mat",
+   "summer": "tree_aspen_summer_5_bark_mat",
+   "winter": "tree_aspen_winter_5_bark_mat"
+  },
+  {
+   "family": "tree_aspen_5_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_5_billboard_mat",
+   "spring": "tree_aspen_spring_5_billboard_mat",
+   "summer": "tree_aspen_summer_5_billboard_mat",
+   "winter": "tree_aspen_winter_5_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_6_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_6_bark_mat",
+   "spring": "tree_aspen_spring_6_bark_mat",
+   "summer": "tree_aspen_summer_6_bark_mat",
+   "winter": "tree_aspen_winter_6_bark_mat"
+  },
+  {
+   "family": "tree_aspen_6_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_6_billboard_mat",
+   "spring": "tree_aspen_spring_6_billboard_mat",
+   "summer": "tree_aspen_summer_6_billboard_mat",
+   "winter": "tree_aspen_winter_6_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_7_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_7_bark_mat",
+   "spring": "tree_aspen_spring_7_bark_mat",
+   "summer": "tree_aspen_summer_7_bark_mat",
+   "winter": "tree_aspen_winter_7_bark_mat"
+  },
+  {
+   "family": "tree_aspen_7_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_7_billboard_mat",
+   "spring": "tree_aspen_spring_7_billboard_mat",
+   "summer": "tree_aspen_summer_7_billboard_mat",
+   "winter": "tree_aspen_winter_7_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_8_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_8_bark_mat",
+   "spring": "tree_aspen_spring_8_bark_mat",
+   "summer": "tree_aspen_summer_8_bark_mat",
+   "winter": "tree_aspen_winter_8_bark_mat"
+  },
+  {
+   "family": "tree_aspen_8_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_8_billboard_mat",
+   "spring": "tree_aspen_spring_8_billboard_mat",
+   "summer": "tree_aspen_summer_8_billboard_mat",
+   "winter": "tree_aspen_winter_8_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_9_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_9_bark_mat",
+   "spring": "tree_aspen_spring_9_bark_mat",
+   "summer": "tree_aspen_summer_9_bark_mat",
+   "winter": "tree_aspen_winter_9_bark_mat"
+  },
+  {
+   "family": "tree_aspen_9_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_9_billboard_mat",
+   "spring": "tree_aspen_spring_9_billboard_mat",
+   "summer": "tree_aspen_summer_9_billboard_mat",
+   "winter": "tree_aspen_winter_9_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_bark_mat",
+   "spring": "tree_aspen_spring_bark_mat",
+   "summer": "tree_aspen_summer_bark_mat",
+   "winter": "tree_aspen_winter_bark_mat"
+  },
+  {
+   "family": "tree_aspen_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_billboard_mat",
+   "spring": "tree_aspen_spring_billboard_mat",
+   "summer": "tree_aspen_summer_billboard_mat",
+   "winter": "tree_aspen_winter_billboard_mat"
+  },
+  {
+   "family": "tree_aspen_mat",
+   "group": "seasonmesh",
+   "fall": "tree_aspen_fall_mat",
+   "spring": "tree_aspen_spring_mat",
+   "summer": "tree_aspen_summer_mat",
+   "winter": "tree_aspen_winter_mat"
+  },
+  {
+   "family": "tree_beech_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_2_bark_mat",
+   "spring": "tree_beech_spring_2_bark_mat",
+   "summer": "tree_beech_summer_2_bark_mat",
+   "winter": "tree_beech_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_beech_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_2_billboard_mat",
+   "spring": "tree_beech_spring_2_billboard_mat",
+   "summer": "tree_beech_summer_2_billboard_mat",
+   "winter": "tree_beech_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_beech_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_3_bark_mat",
+   "spring": "tree_beech_spring_3_bark_mat",
+   "summer": "tree_beech_summer_3_bark_mat",
+   "winter": "tree_beech_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_beech_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_3_billboard_mat",
+   "spring": "tree_beech_spring_3_billboard_mat",
+   "summer": "tree_beech_summer_3_billboard_mat",
+   "winter": "tree_beech_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_beech_4_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_4_bark_mat",
+   "spring": "tree_beech_spring_4_bark_mat",
+   "summer": "tree_beech_summer_4_bark_mat",
+   "winter": "tree_beech_winter_4_bark_mat"
+  },
+  {
+   "family": "tree_beech_4_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_4_billboard_mat",
+   "spring": "tree_beech_spring_4_billboard_mat",
+   "summer": "tree_beech_summer_4_billboard_mat",
+   "winter": "tree_beech_winter_4_billboard_mat"
+  },
+  {
+   "family": "tree_beech_5_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_5_bark_mat",
+   "spring": "tree_beech_spring_5_bark_mat",
+   "summer": "tree_beech_summer_5_bark_mat",
+   "winter": "tree_beech_winter_5_bark_mat"
+  },
+  {
+   "family": "tree_beech_5_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_5_billboard_mat",
+   "spring": "tree_beech_spring_5_billboard_mat",
+   "summer": "tree_beech_summer_5_billboard_mat",
+   "winter": "tree_beech_winter_5_billboard_mat"
+  },
+  {
+   "family": "tree_beech_6_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_6_bark_mat",
+   "spring": "tree_beech_spring_6_bark_mat",
+   "summer": "tree_beech_summer_6_bark_mat",
+   "winter": "tree_beech_winter_6_bark_mat"
+  },
+  {
+   "family": "tree_beech_6_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_6_billboard_mat",
+   "spring": "tree_beech_spring_6_billboard_mat",
+   "summer": "tree_beech_summer_6_billboard_mat",
+   "winter": "tree_beech_winter_6_billboard_mat"
+  },
+  {
+   "family": "tree_beech_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_bark_mat",
+   "spring": "tree_beech_spring_bark_mat",
+   "summer": "tree_beech_summer_bark_mat",
+   "winter": "tree_beech_winter_bark_mat"
+  },
+  {
+   "family": "tree_beech_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_billboard_mat",
+   "spring": "tree_beech_spring_billboard_mat",
+   "summer": "tree_beech_summer_billboard_mat",
+   "winter": "tree_beech_winter_billboard_mat"
+  },
+  {
+   "family": "tree_beech_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_fall_mat",
+   "spring": "tree_beech_spring_mat",
+   "summer": "tree_beech_summer_mat",
+   "winter": "tree_beech_winter_mat"
+  },
+  {
+   "family": "tree_beech_young_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_2_bark_mat",
+   "spring": "tree_beech_young_spring_2_bark_mat",
+   "summer": "tree_beech_young_summer_2_bark_mat",
+   "winter": "tree_beech_young_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_2_billboard_mat",
+   "spring": "tree_beech_young_spring_2_billboard_mat",
+   "summer": "tree_beech_young_summer_2_billboard_mat",
+   "winter": "tree_beech_young_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_3_bark_mat",
+   "spring": "tree_beech_young_spring_3_bark_mat",
+   "summer": "tree_beech_young_summer_3_bark_mat",
+   "winter": "tree_beech_young_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_3_billboard_mat",
+   "spring": "tree_beech_young_spring_3_billboard_mat",
+   "summer": "tree_beech_young_summer_3_billboard_mat",
+   "winter": "tree_beech_young_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_4_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_4_bark_mat",
+   "spring": "tree_beech_young_spring_4_bark_mat",
+   "summer": "tree_beech_young_summer_4_bark_mat",
+   "winter": "tree_beech_young_winter_4_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_4_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_4_billboard_mat",
+   "spring": "tree_beech_young_spring_4_billboard_mat",
+   "summer": "tree_beech_young_summer_4_billboard_mat",
+   "winter": "tree_beech_young_winter_4_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_5_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_5_bark_mat",
+   "spring": "tree_beech_young_spring_5_bark_mat",
+   "summer": "tree_beech_young_summer_5_bark_mat",
+   "winter": "tree_beech_young_winter_5_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_5_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_5_billboard_mat",
+   "spring": "tree_beech_young_spring_5_billboard_mat",
+   "summer": "tree_beech_young_summer_5_billboard_mat",
+   "winter": "tree_beech_young_winter_5_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_6_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_6_bark_mat",
+   "spring": "tree_beech_young_spring_6_bark_mat",
+   "summer": "tree_beech_young_summer_6_bark_mat",
+   "winter": "tree_beech_young_winter_6_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_6_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_6_billboard_mat",
+   "spring": "tree_beech_young_spring_6_billboard_mat",
+   "summer": "tree_beech_young_summer_6_billboard_mat",
+   "winter": "tree_beech_young_winter_6_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_bark_mat",
+   "spring": "tree_beech_young_spring_bark_mat",
+   "summer": "tree_beech_young_summer_bark_mat",
+   "winter": "tree_beech_young_winter_bark_mat"
+  },
+  {
+   "family": "tree_beech_young_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_billboard_mat",
+   "spring": "tree_beech_young_spring_billboard_mat",
+   "summer": "tree_beech_young_summer_billboard_mat",
+   "winter": "tree_beech_young_winter_billboard_mat"
+  },
+  {
+   "family": "tree_beech_young_mat",
+   "group": "seasonmesh",
+   "fall": "tree_beech_young_fall_mat",
+   "spring": "tree_beech_young_spring_mat",
+   "summer": "tree_beech_young_summer_mat",
+   "winter": "tree_beech_young_winter_mat"
+  },
+  {
+   "family": "tree_birch_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_2_bark_mat",
+   "spring": "tree_birch_spring_2_bark_mat",
+   "summer": "tree_birch_summer_2_bark_mat",
+   "winter": "tree_birch_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_birch_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_2_billboard_mat",
+   "spring": "tree_birch_spring_2_billboard_mat",
+   "summer": "tree_birch_summer_2_billboard_mat",
+   "winter": "tree_birch_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_birch_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_3_bark_mat",
+   "spring": "tree_birch_spring_3_bark_mat",
+   "summer": "tree_birch_summer_3_bark_mat",
+   "winter": "tree_birch_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_birch_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_3_billboard_mat",
+   "spring": "tree_birch_spring_3_billboard_mat",
+   "summer": "tree_birch_summer_3_billboard_mat",
+   "winter": "tree_birch_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_birch_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_bark_mat",
+   "spring": "tree_birch_spring_bark_mat",
+   "summer": "tree_birch_summer_bark_mat",
+   "winter": "tree_birch_winter_bark_mat"
+  },
+  {
+   "family": "tree_birch_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_billboard_mat",
+   "spring": "tree_birch_spring_billboard_mat",
+   "summer": "tree_birch_summer_billboard_mat",
+   "winter": "tree_birch_winter_billboard_mat"
+  },
+  {
+   "family": "tree_birch_mat",
+   "group": "seasonmesh",
+   "fall": "tree_birch_fall_mat",
+   "spring": "tree_birch_spring_mat",
+   "summer": "tree_birch_summer_mat",
+   "winter": "tree_birch_winter_mat"
+  },
+  {
+   "family": "tree_high_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_2_bark_mat",
+   "spring": "tree_high_spring_2_bark_mat",
+   "summer": "tree_high_summer_2_bark_mat",
+   "winter": "tree_high_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_high_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_2_billboard_mat",
+   "spring": "tree_high_spring_2_billboard_mat",
+   "summer": "tree_high_summer_2_billboard_mat",
+   "winter": "tree_high_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_high_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_3_bark_mat",
+   "spring": "tree_high_spring_3_bark_mat",
+   "summer": "tree_high_summer_3_bark_mat",
+   "winter": "tree_high_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_high_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_3_billboard_mat",
+   "spring": "tree_high_spring_3_billboard_mat",
+   "summer": "tree_high_summer_3_billboard_mat",
+   "winter": "tree_high_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_high_4_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_4_bark_mat",
+   "spring": "tree_high_spring_4_bark_mat",
+   "summer": "tree_high_summer_4_bark_mat",
+   "winter": "tree_high_winter_4_bark_mat"
+  },
+  {
+   "family": "tree_high_4_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_4_billboard_mat",
+   "spring": "tree_high_spring_4_billboard_mat",
+   "summer": "tree_high_summer_4_billboard_mat",
+   "winter": "tree_high_winter_4_billboard_mat"
+  },
+  {
+   "family": "tree_high_5_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_5_bark_mat",
+   "spring": "tree_high_spring_5_bark_mat",
+   "summer": "tree_high_summer_5_bark_mat",
+   "winter": "tree_high_winter_5_bark_mat"
+  },
+  {
+   "family": "tree_high_5_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_5_billboard_mat",
+   "spring": "tree_high_spring_5_billboard_mat",
+   "summer": "tree_high_summer_5_billboard_mat",
+   "winter": "tree_high_winter_5_billboard_mat"
+  },
+  {
+   "family": "tree_high_6_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_6_bark_mat",
+   "spring": "tree_high_spring_6_bark_mat",
+   "summer": "tree_high_summer_6_bark_mat",
+   "winter": "tree_high_winter_6_bark_mat"
+  },
+  {
+   "family": "tree_high_6_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_6_billboard_mat",
+   "spring": "tree_high_spring_6_billboard_mat",
+   "summer": "tree_high_summer_6_billboard_mat",
+   "winter": "tree_high_winter_6_billboard_mat"
+  },
+  {
+   "family": "tree_high_7_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_7_bark_mat",
+   "spring": "tree_high_spring_7_bark_mat",
+   "summer": "tree_high_summer_7_bark_mat",
+   "winter": "tree_high_winter_7_bark_mat"
+  },
+  {
+   "family": "tree_high_7_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_7_billboard_mat",
+   "spring": "tree_high_spring_7_billboard_mat",
+   "summer": "tree_high_summer_7_billboard_mat",
+   "winter": "tree_high_winter_7_billboard_mat"
+  },
+  {
+   "family": "tree_high_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_bark_mat",
+   "spring": "tree_high_spring_bark_mat",
+   "summer": "tree_high_summer_bark_mat",
+   "winter": "tree_high_winter_bark_mat"
+  },
+  {
+   "family": "tree_high_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_billboard_mat",
+   "spring": "tree_high_spring_billboard_mat",
+   "summer": "tree_high_summer_billboard_mat",
+   "winter": "tree_high_winter_billboard_mat"
+  },
+  {
+   "family": "tree_high_mat",
+   "group": "seasonmesh",
+   "fall": "tree_high_fall_mat",
+   "spring": "tree_high_spring_mat",
+   "summer": "tree_high_summer_mat",
+   "winter": "tree_high_winter_mat"
+  },
+  {
+   "family": "tree_olive_2_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_olive_spring_2_bark_mat",
+   "winter": "tree_olive_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_olive_2_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_olive_spring_2_billboard_mat",
+   "winter": "tree_olive_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_olive_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_olive_spring_bark_mat",
+   "winter": "tree_olive_winter_bark_mat"
+  },
+  {
+   "family": "tree_olive_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_olive_spring_billboard_mat",
+   "winter": "tree_olive_winter_billboard_mat"
+  },
+  {
+   "family": "tree_olive_mat",
+   "group": "seasonmesh",
+   "spring": "tree_olive_spring_mat",
+   "winter": "tree_olive_winter_mat"
+  },
+  {
+   "family": "tree_pines_2_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_2_bark_mat",
+   "winter": "tree_pines_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_pines_2_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_2_billboard_mat",
+   "winter": "tree_pines_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_pines_3_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_3_bark_mat",
+   "winter": "tree_pines_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_pines_3_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_3_billboard_mat",
+   "winter": "tree_pines_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_pines_4_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_4_bark_mat",
+   "winter": "tree_pines_winter_4_bark_mat"
+  },
+  {
+   "family": "tree_pines_4_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_4_billboard_mat",
+   "winter": "tree_pines_winter_4_billboard_mat"
+  },
+  {
+   "family": "tree_pines_5_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_5_bark_mat",
+   "winter": "tree_pines_winter_5_bark_mat"
+  },
+  {
+   "family": "tree_pines_5_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_5_billboard_mat",
+   "winter": "tree_pines_winter_5_billboard_mat"
+  },
+  {
+   "family": "tree_pines_6_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_6_bark_mat",
+   "winter": "tree_pines_winter_6_bark_mat"
+  },
+  {
+   "family": "tree_pines_6_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_6_billboard_mat",
+   "winter": "tree_pines_winter_6_billboard_mat"
+  },
+  {
+   "family": "tree_pines_bark_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_bark_mat",
+   "winter": "tree_pines_winter_bark_mat"
+  },
+  {
+   "family": "tree_pines_billboard_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_billboard_mat",
+   "winter": "tree_pines_winter_billboard_mat"
+  },
+  {
+   "family": "tree_pines_mat",
+   "group": "seasonmesh",
+   "spring": "tree_pines_spring_mat",
+   "winter": "tree_pines_winter_mat"
+  },
+  {
+   "family": "tree_plane_2_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_2_bark_mat",
+   "spring": "tree_plane_spring_2_bark_mat",
+   "summer": "tree_plane_summer_2_bark_mat",
+   "winter": "tree_plane_winter_2_bark_mat"
+  },
+  {
+   "family": "tree_plane_2_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_2_billboard_mat",
+   "spring": "tree_plane_spring_2_billboard_mat",
+   "summer": "tree_plane_summer_2_billboard_mat",
+   "winter": "tree_plane_winter_2_billboard_mat"
+  },
+  {
+   "family": "tree_plane_3_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_3_bark_mat",
+   "spring": "tree_plane_spring_3_bark_mat",
+   "summer": "tree_plane_summer_3_bark_mat",
+   "winter": "tree_plane_winter_3_bark_mat"
+  },
+  {
+   "family": "tree_plane_3_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_3_billboard_mat",
+   "spring": "tree_plane_spring_3_billboard_mat",
+   "summer": "tree_plane_summer_3_billboard_mat",
+   "winter": "tree_plane_winter_3_billboard_mat"
+  },
+  {
+   "family": "tree_plane_bark_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_bark_mat",
+   "spring": "tree_plane_spring_bark_mat",
+   "summer": "tree_plane_summer_bark_mat",
+   "winter": "tree_plane_winter_bark_mat"
+  },
+  {
+   "family": "tree_plane_billboard_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_billboard_mat",
+   "spring": "tree_plane_spring_billboard_mat",
+   "summer": "tree_plane_summer_billboard_mat",
+   "winter": "tree_plane_winter_billboard_mat"
+  },
+  {
+   "family": "tree_plane_mat",
+   "group": "seasonmesh",
+   "fall": "tree_plane_fall_mat",
+   "spring": "tree_plane_spring_mat",
+   "summer": "tree_plane_summer_mat",
+   "winter": "tree_plane_winter_mat"
+  },
+  {
+   "family": "tree_spruce_2_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_2_bark_mat",
+   "base": "tree_spruce_2_bark_mat"
+  },
+  {
+   "family": "tree_spruce_2_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_2_billboard_mat",
+   "base": "tree_spruce_2_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_3_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_3_bark_mat",
+   "base": "tree_spruce_3_bark_mat"
+  },
+  {
+   "family": "tree_spruce_3_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_3_billboard_mat",
+   "base": "tree_spruce_3_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_4_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_4_bark_mat",
+   "base": "tree_spruce_4_bark_mat"
+  },
+  {
+   "family": "tree_spruce_4_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_4_billboard_mat",
+   "base": "tree_spruce_4_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_5_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_5_bark_mat",
+   "base": "tree_spruce_5_bark_mat"
+  },
+  {
+   "family": "tree_spruce_5_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_5_billboard_mat",
+   "base": "tree_spruce_5_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_6_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_6_bark_mat",
+   "base": "tree_spruce_6_bark_mat"
+  },
+  {
+   "family": "tree_spruce_6_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_6_billboard_mat",
+   "base": "tree_spruce_6_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_bark_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_bark_mat",
+   "base": "tree_spruce_bark_mat"
+  },
+  {
+   "family": "tree_spruce_billboard_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_billboard_mat",
+   "base": "tree_spruce_billboard_mat"
+  },
+  {
+   "family": "tree_spruce_mat",
+   "group": "seasonmesh",
+   "winter": "tree_spruce_winter_mat",
+   "base": "tree_spruce_mat"
+  },
+  {
+   "family": "trunks",
+   "group": "timber",
+   "winter": "trunks_snowy",
+   "base": "trunks"
+  }
+ ]
+}

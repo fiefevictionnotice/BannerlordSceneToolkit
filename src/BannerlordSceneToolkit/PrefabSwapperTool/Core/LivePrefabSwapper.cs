@@ -47,7 +47,7 @@ namespace PrefabSwapperTool.Core
         // Scale") normalizes the basis so the new entity gets the prefab's own authored scale;
         // true ("Inherit Scale") keeps the old entity's scale in the frame - what the code
         // always actually did. Applies to swap, add, and live-reference paths alike.
-        public static bool InheritSourceScale = false;
+        public static bool InheritSourceScale = true;   // default flipped 2026-12-30 (owner: a swap must keep the scale of the thing it replaces)
 
         // Optional extra transform applied to every swapped-in entity (2026-08-23, "i need an
         // option to apply a z-axis rotation during the swapper mode ... scale overall"):
@@ -201,6 +201,71 @@ namespace PrefabSwapperTool.Core
             // same-named child - see the "obliterates half the object" note below.
             public int ChildrenSuperseded;
             public int MeshOverridesRestored;
+            // The old entity's complete material/color state, slot by slot, taken before the swap.
+            // Undo puts exactly this back (RestoreMeshState) instead of re-deriving it from the
+            // swapped-in entity.
+            public MeshState OriginalMeshState;
+        }
+
+        public class MeshState
+        {
+            internal List<MeshOverride> Meshes = new List<MeshOverride>();
+            internal List<MetaMeshColorOverride> MetaColors = new List<MetaMeshColorOverride>();
+        }
+
+        // Undo: put the pre-swap materials and colors back on the restored entity, slot by slot.
+        public static int RestoreMeshState(GameEntity target, MeshState state)
+        {
+            if (target == null || state == null) return 0;
+            return ApplyMeshOverrides(target, state.Meshes) + ApplyMetaMeshColors(target, state.MetaColors);
+        }
+
+        // What a pristine instance of the old prefab looks like, filled by the reinstantiability
+        // probe (which builds one anyway). Keyed by prefab name.
+        private static readonly Dictionary<string, MeshState> _pristine =
+            new Dictionary<string, MeshState>(StringComparer.OrdinalIgnoreCase);
+
+        // 2026-12-30 ("did a swap and undid it, all the materials broke"): the capture used to
+        // carry EVERY slot of the old entity, matched by mesh name. The parts of a multi-material
+        // mesh share one name, so the first part's material landed on all of them, and a prefab
+        // with its own materials (fief_*) had them overwritten by the old entity's defaults.
+        // Now only slots that differ from the old prefab's pristine state are carried, matched
+        // by position inside the meta mesh.
+        private static List<MeshOverride> OnlyRealOverrides(List<MeshOverride> full, string oldPrefab)
+        {
+            if (string.IsNullOrEmpty(oldPrefab) || !_pristine.TryGetValue(oldPrefab, out var basis)) return new List<MeshOverride>();
+            var byKey = new Dictionary<string, MeshOverride>(StringComparer.OrdinalIgnoreCase);
+            foreach (var b in basis.Meshes) if (!byKey.ContainsKey(b.Key)) byKey[b.Key] = b;
+            // 2026-12-30 (second "lost all the materials" report): a slot whose COLOR differed by one
+            // step of rounding was carried whole, material name included, and writing that name gave
+            // default_regular on all 98 stairs. Each part is now carried only if that part differs.
+            var result = new List<MeshOverride>();
+            foreach (var o in full)
+            {
+                bool known = byKey.TryGetValue(o.Key, out var b);
+                bool mat = !known || !string.Equals(b.Material ?? "", o.Material ?? "", StringComparison.OrdinalIgnoreCase);
+                bool col = !known || !SameColor(b.Color, o.Color);
+                if (!mat && !col) continue;
+                result.Add(new MeshOverride { MetaName = o.MetaName, Index = o.Index, SlotName = o.SlotName, Material = o.Material, Color = o.Color, CarryMaterial = mat, CarryColor = col });
+            }
+            return result;
+        }
+
+        // Colors that differ by at most 2 per channel are the same color after a save/load round trip.
+        private static bool SameColor(uint a, uint b)
+        {
+            for (int shift = 0; shift < 32; shift += 8)
+                if (Math.Abs((int)((a >> shift) & 0xFF) - (int)((b >> shift) & 0xFF)) > 2) return false;
+            return true;
+        }
+
+        private static List<MetaMeshColorOverride> OnlyRealMetaColors(List<MetaMeshColorOverride> full, string oldPrefab)
+        {
+            if (string.IsNullOrEmpty(oldPrefab) || !_pristine.TryGetValue(oldPrefab, out var basis))
+                return full.Where(o => o.Factor1 != DefaultWhite).ToList();
+            var byName = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
+            foreach (var b in basis.MetaColors) if (!byName.ContainsKey(b.MetaMeshName)) byName[b.MetaMeshName] = b.Factor1;
+            return full.Where(o => byName.TryGetValue(o.MetaMeshName, out var f) ? f != o.Factor1 : o.Factor1 != DefaultWhite).ToList();
         }
 
         // CONFIRMED LIVE DATA LOSS, now fixed: Scene.RemoveEntity cascades to an entity's whole
@@ -307,8 +372,10 @@ namespace PrefabSwapperTool.Core
                              "are the old prefab's own definition - removed with it, not carried over.");
             }
 
-            var meshOverrides = CaptureOwnMeshOverrides(oldEntity);
-            var metaMeshColors = CaptureOwnMetaMeshColors(oldEntity);
+            var fullMeshState = CaptureOwnMeshOverrides(oldEntity);
+            var fullMetaColors = CaptureOwnMetaMeshColors(oldEntity, includeDefault: true);
+            var meshOverrides = OnlyRealOverrides(fullMeshState, oldName);
+            var metaMeshColors = OnlyRealMetaColors(fullMetaColors, oldName);
 
             GameEntity newEntity;
             try
@@ -326,6 +393,7 @@ namespace PrefabSwapperTool.Core
             var swapResult = FinishSwap(scene, oldEntity, oldName, newEntity, newPrefabName, frame, existingChildren, meshOverrides, metaMeshColors, nonDefaultScale, runAutoPlace: true,
                 meshBenderSource: oldEntity);
             swapResult.OriginalFrame = originalFrame;
+            swapResult.OriginalMeshState = new MeshState { Meshes = fullMeshState, MetaColors = fullMetaColors };
             return swapResult;
         }
 
@@ -374,8 +442,10 @@ namespace PrefabSwapperTool.Core
             try { existingChildren = oldEntity.GetChildren().Where(EntitySelector.IsValidEntity).ToList(); }
             catch { existingChildren = new List<GameEntity>(); }
 
-            var meshOverrides = CaptureOwnMeshOverrides(oldEntity);
-            var metaMeshColors = CaptureOwnMetaMeshColors(oldEntity);
+            var fullMeshState = CaptureOwnMeshOverrides(oldEntity);
+            var fullMetaColors = CaptureOwnMetaMeshColors(oldEntity, includeDefault: true);
+            var meshOverrides = OnlyRealOverrides(fullMeshState, oldName);
+            var metaMeshColors = OnlyRealMetaColors(fullMetaColors, oldName);
 
             GameEntity newEntity;
             try
@@ -462,6 +532,7 @@ namespace PrefabSwapperTool.Core
                 nonDefaultScale, runAutoPlace: false,
                 meshBenderSource: refHasBender ? null : oldEntity);
             liveResult.OriginalFrame = originalFrame;
+            liveResult.OriginalMeshState = new MeshState { Meshes = fullMeshState, MetaColors = fullMetaColors };
             return liveResult;
         }
 
@@ -618,6 +689,15 @@ namespace PrefabSwapperTool.Core
 
             int meshOverridesRestored = ApplyMeshOverrides(newEntity, meshOverrides) + ApplyMetaMeshColors(newEntity, metaMeshColors);
 
+            // A swapped-in piece is a fresh instance of its prefab, so tilted barrier children
+            // come back sheared when the piece is unevenly scaled (see BarrierSquarer).
+            try
+            {
+                int squared = BannerlordSceneToolkit.BarrierSquarer.FixTree(newEntity);
+                if (squared > 0) Log.Info($"[Barriers] squared {squared} sheared barrier(s) on swapped-in '{newPrefabLabel}'.");
+            }
+            catch (Exception ex) { Log.Warn("[Barriers] post-swap squaring failed: " + ex.Message); }
+
             // Auto-Place is keyed by a real prefab/family name (PrefabCreatorTool's own family
             // data) - doesn't apply to a live-copied entity with no saved prefab identity behind
             // it, so the CopyFrom path skips this entirely (runAutoPlace: false) rather than
@@ -715,6 +795,11 @@ namespace PrefabSwapperTool.Core
                         definitionalChildNames.Add(StripUniqueNameSuffix(child.Name));
             }
             catch { }
+            try
+            {
+                _pristine[name] = new MeshState { Meshes = CaptureOwnMeshOverrides(probe), MetaColors = CaptureOwnMetaMeshColors(probe, includeDefault: true) };
+            }
+            catch { }
             try { scene.RemoveEntity(probe, 0); }
             catch (Exception ex) { Log.Warn($"LivePrefabSwapper: failed to clean up reinstantiability probe for '{name}': {ex.Message}"); }
             return true;
@@ -725,14 +810,19 @@ namespace PrefabSwapperTool.Core
         private static string StripUniqueNameSuffix(string name) =>
             System.Text.RegularExpressions.Regex.Replace(name ?? "", @"_\d+$", "");
 
-        private class MeshOverride
+        internal class MeshOverride
         {
+            public string MetaName;
+            public int Index;
+            public string Key => (MetaName ?? "") + "|" + Index;
             public string SlotName;
             public string Material;
             public uint Color;
+            public bool CarryMaterial = true;
+            public bool CarryColor = true;
         }
 
-        private class MetaMeshColorOverride
+        internal class MetaMeshColorOverride
         {
             public string MetaMeshName;
             public uint Factor1;
@@ -750,7 +840,7 @@ namespace PrefabSwapperTool.Core
         // without this. Matched by MetaMesh name (meta.GetName()), same "best-effort, no match =
         // nothing restored" convention as the mesh-slot version. Skips slots already at default
         // white - nothing to preserve there.
-        private static List<MetaMeshColorOverride> CaptureOwnMetaMeshColors(GameEntity entity)
+        private static List<MetaMeshColorOverride> CaptureOwnMetaMeshColors(GameEntity entity, bool includeDefault = false)
         {
             var result = new List<MetaMeshColorOverride>();
             try
@@ -762,7 +852,7 @@ namespace PrefabSwapperTool.Core
                     var name = meta.GetName();
                     if (string.IsNullOrEmpty(name)) continue;
                     var factor1 = meta.GetFactor1();
-                    if (factor1 == DefaultWhite) continue;
+                    if (factor1 == DefaultWhite && !includeDefault) continue;
                     result.Add(new MetaMeshColorOverride { MetaMeshName = name, Factor1 = factor1 });
                 }
             }
@@ -821,7 +911,7 @@ namespace PrefabSwapperTool.Core
                         var mesh = meta.GetMeshAtIndex(i);
                         if (mesh == null || string.IsNullOrEmpty(mesh.Name)) continue;
                         var material = mesh.GetMaterial()?.Name;
-                        result.Add(new MeshOverride { SlotName = mesh.Name, Material = material, Color = mesh.Color });
+                        result.Add(new MeshOverride { MetaName = meta.GetName(), Index = i, SlotName = mesh.Name, Material = material, Color = mesh.Color });
                     }
                 }
             }
@@ -835,9 +925,9 @@ namespace PrefabSwapperTool.Core
         private static int ApplyMeshOverrides(GameEntity target, List<MeshOverride> overrides)
         {
             if (overrides.Count == 0) return 0;
+            // By position inside the meta mesh, not by mesh name: see OnlyRealOverrides.
             var bySlot = overrides
-                .Where(o => !string.IsNullOrEmpty(o.SlotName))
-                .GroupBy(o => o.SlotName, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(o => o.Key, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
             int restored = 0;
@@ -851,11 +941,28 @@ namespace PrefabSwapperTool.Core
                     {
                         var mesh = meta.GetMeshAtIndex(i);
                         if (mesh == null || string.IsNullOrEmpty(mesh.Name)) continue;
-                        if (!bySlot.TryGetValue(mesh.Name, out var ov)) continue;
+                        if (!bySlot.TryGetValue((meta.GetName() ?? "") + "|" + i, out var ov)) continue;
+                        if (!string.Equals(ov.SlotName, mesh.Name, StringComparison.OrdinalIgnoreCase)) continue;
 
-                        if (!string.IsNullOrWhiteSpace(ov.Material)) mesh.SetMaterial(ov.Material);
-                        mesh.Color = ov.Color;
-                        restored++;
+                        // Write only what is really different from what the slot has now, and check
+                        // the material afterwards: a name the engine cannot resolve becomes
+                        // default_regular, which must never be left on an entity silently.
+                        bool wrote = false;
+                        var before = mesh.GetMaterial()?.Name;
+                        if (ov.CarryMaterial && !string.IsNullOrWhiteSpace(ov.Material)
+                            && !string.Equals(before ?? "", ov.Material, StringComparison.OrdinalIgnoreCase))
+                        {
+                            mesh.SetMaterial(ov.Material);
+                            var after = mesh.GetMaterial()?.Name;
+                            if (!string.Equals(after ?? "", ov.Material, StringComparison.OrdinalIgnoreCase))
+                            {
+                                Log.Warn($"LivePrefabSwapper: material '{ov.Material}' did not take on '{mesh.Name}' (slot {i}), engine gave '{after}'; putting '{before}' back.");
+                                if (!string.IsNullOrWhiteSpace(before)) mesh.SetMaterial(before);
+                            }
+                            else wrote = true;
+                        }
+                        if (ov.CarryColor && !SameColor(mesh.Color, ov.Color)) { mesh.Color = ov.Color; wrote = true; }
+                        if (wrote) restored++;
                     }
                 }
             }

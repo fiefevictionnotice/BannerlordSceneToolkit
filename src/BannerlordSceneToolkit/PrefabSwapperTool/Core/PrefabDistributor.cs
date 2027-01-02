@@ -1343,6 +1343,24 @@ namespace PrefabSwapperTool.Core
             if (anchorLeftHanded.HasValue && anchorFrame.rotation.IsLeftHanded() != anchorLeftHanded.Value)
                 anchorFrame.rotation = ReflectMat3(anchorFrame.rotation, flipNormal);
 
+            // 2026-12-30 (CC_95 module_european_house_end_attick_e_Mirrored): a flipped anchor must
+            // have NO roll. The engine writes a flipped entity's roll (rotation_euler y) with the
+            // sign reversed on every save, and this anchor took its basis from the mirrored piece
+            // (an attic rolled 90 degrees), so the whole group turned upside down on every second
+            // save + reload. A flipped anchor is now upright with only a heading; the pieces keep
+            // their world frames at AddChild, so nothing moves.
+            if (anchorFrame.rotation.IsLeftHanded())
+            {
+                var heading = anchorFrame.rotation.f;
+                float hx = heading.x, hy = heading.y;
+                float hl = (float)Math.Sqrt(hx * hx + hy * hy);
+                if (hl < 0.001f) { hx = 0f; hy = 1f; } else { hx /= hl; hy /= hl; }
+                anchorFrame.rotation = new Mat3(
+                    new Vec3(-hy, hx, 0f, 0f),     // side, negated: this is the flip
+                    new Vec3(hx, hy, 0f, 0f),
+                    new Vec3(0f, 0f, 1f, 0f));
+            }
+
             // Nothing placed = no anchor: an empty _Grid/_Path node left in the scene is clutter.
             if (placed.Count == 0)
             {
@@ -1472,7 +1490,13 @@ namespace PrefabSwapperTool.Core
 
                 var frame = entity.GetGlobalFrame();
                 bool copyLeftHanded = !frame.rotation.IsLeftHanded();
-                if (IsSkewed(frame.rotation)) { if (copyLeftHanded) skewedLeft++; else skewedRight++; }
+                // 2026-12-30 (CC_95 fief_battania_house_01b roofs): EVERY copy counts, not only skewed ones.
+                // The engine writes a flipped entity's roll angle (rotation_euler y) with the sign
+                // reversed, so a flipped piece that has any roll changes on each save + reload
+                // (file history of one roof piece: -0.249, +0.249, -0.249, +0.249 over four saves).
+                // No flipped copy may sit under a right-handed anchor: the anchor takes the flip
+                // (roll 0, so it is safe) and the pieces under it stay right-handed.
+                if (copyLeftHanded) skewedLeft++; else skewedRight++;
                 var reflectedFrame = new MatrixFrame(ReflectMat3(frame.rotation, normal), ReflectPoint(frame.origin, pivot, normal));
 
                 // FIXED v0.7: this used to Instantiate by entity.Name, which broke on any entity
@@ -1579,7 +1603,7 @@ namespace PrefabSwapperTool.Core
             }
             else if (skewedRight == 0)
             {
-                Log.Info($"[Mirror] {skewedLeft} of {pieces.Count} copies are skewed and flipped - the anchor carries the flip so the skew survives saving.");
+                Log.Info($"[Mirror] {skewedLeft} of {pieces.Count} copies are flipped - the anchor carries the flip so their rotation survives saving.");
                 var flipped = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, placed, anchorName, result, true, normal);
                 if (flipped == null) return result;
             }
@@ -1588,7 +1612,7 @@ namespace PrefabSwapperTool.Core
                 var right = new List<GameEntity>();
                 var left = new List<GameEntity>();
                 for (int i = 0; i < placed.Count; i++) (placedLeftHanded[i] ? left : right).Add(placed[i]);
-                Log.Info($"[Mirror] skewed copies of both kinds ({skewedLeft} flipped, {skewedRight} not) - two anchors: " +
+                Log.Info($"[Mirror] copies of both kinds ({skewedLeft} flipped, {skewedRight} not) - two anchors: " +
                          $"'{anchorName}' ({right.Count}) and '{anchorName}_Flipped' ({left.Count}).");
 
                 var main = CreateAnchorAndAdopt(scene, anchorMode, anchorReference, right, anchorName, result, false, normal);
